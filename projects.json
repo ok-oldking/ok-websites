@@ -80,7 +80,9 @@
           { "name": "OK-Manager-v0.1.8-setup.exe", "browser_download_url": "https://github.com/ok-oldking/ok-manager/releases/download/v0.1.8/OK-Manager-v0.1.8-setup.exe" }
         ],
         "mirrors": [
-          { "label": "Mirror酱", "url": "https://mirrorchyan.com/zh/projects?rid=ok-manager" }
+          { "label": "Mirror酱", "url": "https://mirrorchyan.com/zh/projects?rid=ok-manager" },
+          { "label": "百度网盘 · v0.1.8", "url": "https://pan.baidu.com/s/1KIvRZjknFEM3qJGGIbMkPQ?pwd=rvna" },
+          { "label": "夸克网盘 · v0.1.8", "url": "https://pan.quark.cn/s/8ca58ea5fcbc" }
         ]
       },
       "locales": [
@@ -357,7 +359,7 @@
       { "type": "qq-channel", "label": "QQ 频道", "url": "https://pd.qq.com/s/djmm6l44y" },
       { "type": "discord", "label": "Discord", "url": "https://discord.gg/vVyCatEBgA" }
     ] },
-    { "name": "ok-manager", "gameName": { "zh-CN": "OK脚本管家", "zh-TW": "OK腳本管家", "en": "Script Manager" }, "description": { "zh-CN": "一键安装、自动更新、排队执行多个游戏的日常脚本", "zh-TW": "一鍵安裝、自動更新、排隊執行多個遊戲的日常腳本", "en": "Install, update, and queue daily scripts for many games in one app" }, "url": "https://ok-script.com/ok-manager/", "github": "ok-oldking/ok-manager", "status": "active", "stars": 3, "communityLinks": [
+    { "name": "ok-manager", "gameName": { "zh-CN": "OK脚本管家", "zh-TW": "OK腳本管家", "en": "Script Manager" }, "description": { "zh-CN": "一键安装、自动更新、排队执行多个游戏的日常脚本", "zh-TW": "一鍵安裝、自動更新、排隊執行多個遊戲的日常腳本", "en": "Install, update, and queue daily scripts for many games in one app" }, "url": "https://ok-script.com/ok-manager/", "github": "ok-oldking/ok-manager", "status": "active", "bottomOrder": -1, "stars": 3, "communityLinks": [
       { "type": "qq", "label": "QQ 1138599254", "value": "1138599254", "url": "https://qm.qq.com/q/Da11K9ethe" }
     ] },
     { "name": "ok-gf2", "gameName": { "zh-CN": "少女前线2：追放", "zh-TW": "少女前線2：追放", "en": "Girls' Frontline 2: Exilium" }, "description": { "zh-CN": "少女前线 2：追放 PC 版后台一键日常自动化", "en": "Background, one-click daily automation for Girls' Frontline 2: Exilium on PC" }, "url": "https://ok-script.com/ok-gf2/", "github": "ok-oldking/ok-gf2", "status": "active", "stars": 257, "communityLinks": [

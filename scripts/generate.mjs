@@ -587,7 +587,7 @@ async function enrichRelatedProjects(items) {
   return enriched.sort((a, b) => {
     const aLast = a.status === 'archived' || a.stale;
     const bLast = b.status === 'archived' || b.stale;
-    // bottomOrder pins a project after all others; a higher number sits lower.
+    // Negative bottomOrder values pin projects above the default order; positive values pin them below it.
     return (a.bottomOrder || 0) - (b.bottomOrder || 0) || Number(aLast) - Number(bLast) || b.stars - a.stars || a.name.localeCompare(b.name);
   });
 }
