@@ -20,7 +20,7 @@ function diskTarget(href, fromFile) {
   let target;
   if (clean.startsWith('/')) {
     const relativeFile = path.relative(root, fromFile);
-    const projectFolder = ['ok-ww', 'app'].find(folder => relativeFile === folder || relativeFile.startsWith(folder + path.sep));
+    const projectFolder = ['ok-ww'].find(folder => relativeFile === folder || relativeFile.startsWith(folder + path.sep));
     const siteRoot = clean.startsWith('/assets/') ? root : path.join(root, projectFolder || '');
     target = path.join(siteRoot, clean.slice(1));
   } else {
@@ -29,7 +29,7 @@ function diskTarget(href, fromFile) {
   return path.extname(target) ? target : path.join(target, 'index.html');
 }
 
-const mustExist = ['index.html', 'en/index.html', 'ok-ww/index.html', 'ok-ww/en/index.html', 'ok-ww/zh-TW/index.html', 'ok-ww/ja/index.html', 'app/index.html', 'app/en/index.html', 'ok-end-field/index.html', 'ok-end-field/zh-TW/index.html', 'community/index.html', 'en/community/index.html', 'zh-TW/community/index.html', 'assets/site.css', 'assets/site.js', 'assets/github-mark.svg', 'assets/qq.svg', 'assets/discord.svg', 'assets/project-icons/ok-script.svg', 'sitemap.xml', 'ok-ww/sitemap.xml', 'app/sitemap.xml', 'ok-end-field/sitemap.xml', '.nojekyll'];
+const mustExist = ['index.html', 'en/index.html', 'ok-ww/index.html', 'ok-ww/en/index.html', 'ok-ww/zh-TW/index.html', 'ok-ww/ja/index.html', 'ok-manager/index.html', 'ok-manager/en/index.html', 'ok-manager/zh-TW/index.html', 'ok-end-field/index.html', 'ok-end-field/zh-TW/index.html', 'community/index.html', 'en/community/index.html', 'zh-TW/community/index.html', 'assets/site.css', 'assets/site.js', 'assets/github-mark.svg', 'assets/qq.svg', 'assets/discord.svg', 'assets/project-icons/ok-script.svg', 'sitemap.xml', 'ok-ww/sitemap.xml', 'ok-manager/sitemap.xml', 'ok-end-field/sitemap.xml', '.nojekyll'];
 for (const rel of mustExist) {
   try { await fs.access(path.join(root, rel)); } catch { failures.push(`Missing required output: ${rel}`); }
 }
@@ -134,7 +134,7 @@ for (const pathname of ['/ok-ww', '/ok-ww/', '/']) {
 }
 if (/926858895|开发者群/.test(wwLanding)) failures.push('Developer QQ group is still visible.');
 if (/<a\b[^>]*href="https:\/\/(?:ok-script\.com|ok-ww\.ok-script\.com|app\.ok-script\.com)/i.test(wwLanding)) failures.push('Project landing page still contains domain-based internal navigation.');
-if (!wwLanding.includes('href="../"') || !wwLanding.includes('href="../app/"')) failures.push('Project switcher does not use relative sibling paths.');
+if (!wwLanding.includes('href="../"') || !wwLanding.includes('href="../ok-manager/"')) failures.push('Project switcher does not use relative sibling paths.');
 const wwDocs = await fs.readFile(path.join(root, 'ok-ww', 'docs', 'index.html'), 'utf8');
 if (!/<div class="breadcrumb"><a href="\.\.\//.test(wwDocs)) failures.push('Documentation back link is not relative.');
 const wwEnglish = await fs.readFile(path.join(root, 'ok-ww', 'en', 'index.html'), 'utf8');
@@ -142,8 +142,12 @@ if (!/class="button primary download-main"[^>]*href="[^"]*Global(?:-setup)?(?:-v
 if (wwEnglish.includes('data-download-chooser') || !wwEnglish.includes('class="dropdown-menu download-menu"') || !/data-download-control data-downloading-label="Downloading…"/.test(wwEnglish)) failures.push('Non-Chinese locales should keep the direct GitHub download split button.');
 if (/class="section-kicker">Capabilities|From visual perception to input/.test(wwEnglish)) failures.push('Capabilities heading copy is still visible.');
 if (wwEnglish.includes('data-copy=') || !wwEnglish.includes('class="button community-button"')) failures.push('Non-Chinese project page lists QQ groups or lacks the community button.');
-const appChinese = await fs.readFile(path.join(root, 'app', 'index.html'), 'utf8');
-if (!appChinese.includes('data-copy="1097603920"') || /938132715|开发者群/.test(appChinese)) failures.push('App community does not show only its user QQ group.');
+const managerChinese = await fs.readFile(path.join(root, 'ok-manager', 'index.html'), 'utf8');
+const managerEnglish = await fs.readFile(path.join(root, 'ok-manager', 'en', 'index.html'), 'utf8');
+if (!managerChinese.includes('交给 OK脚本管家') || !managerChinese.includes('faq-section') || !managerChinese.includes('href="../community/?project=ok-manager"')) failures.push('ok-manager Chinese landing page is incomplete.');
+if ([managerChinese, managerEnglish].some(html => !/OK-Manager-v[\d.]+-setup\.exe"/.test(html) || /-(?:full|update)\.7z"/.test(html))) failures.push('ok-manager does not offer its installer as the download.');
+if (!/data-community-panel="ok-manager"[\s\S]*?https:\/\/qm\.qq\.com\/q\/Da11K9ethe/.test(communityChinese)) failures.push('Community page does not list the ok-manager QQ group.');
+if (rootChinese.includes('ok-oldking/ok-script-app')) failures.push('Removed ok-script-app project is still listed.');
 const nteChinese = await fs.readFile(path.join(root, 'ok-nte', 'index.html'), 'utf8');
 const nteEnglish = await fs.readFile(path.join(root, 'ok-nte', 'en', 'index.html'), 'utf8');
 const nteTraditional = await fs.readFile(path.join(root, 'ok-nte', 'zh-TW', 'index.html'), 'utf8');

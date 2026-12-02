@@ -26,8 +26,7 @@ echo "certificates=$(find /etc/letsencrypt/live -maxdepth 1 -mindepth 1 -type l 
 echo "dns_root=$(getent ahostsv4 ok-script.com 2>/dev/null | awk 'NR==1{print $1}')"
 echo "dns_ww=$(getent ahostsv4 ok-ww.ok-script.com 2>/dev/null | awk 'NR==1{print $1}')"
 echo "root_http=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 -H 'Host: ok-script.com' http://127.0.0.1/ || true)"
-echo "ww_http=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 -H 'Host: ok-ww.ok-script.com' http://127.0.0.1/ || true)"
-echo "app_http=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 -H 'Host: app.ok-script.com' http://127.0.0.1/ || true)"`;
+echo "ww_http=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 -H 'Host: ok-ww.ok-script.com' http://127.0.0.1/ || true)"`;
 const output = await new Promise((resolve, reject) => client.exec(command, (error, stream) => {
   if (error) return reject(error); let stdout = '', stderr = '';
   stream.on('data', data => stdout += data).stderr.on('data', data => stderr += data);

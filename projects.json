@@ -60,29 +60,27 @@
       ]
     },
     {
-      "id": "ok-script-app",
-      "name": "ok-script-app",
-      "repository": "https://github.com/ok-oldking/ok-script-app.git",
-      "github": "ok-oldking/ok-script-app",
-      "domain": "https://app.ok-script.com",
-      "outputFolder": "app",
+      "id": "ok-manager",
+      "name": "ok-manager",
+      "repository": "https://github.com/ok-oldking/ok-manager.git",
+      "github": "ok-oldking/ok-manager",
+      "domain": "https://ok-script.com/ok-manager",
+      "outputFolder": "ok-manager",
       "mkdocs": "mkdocs.yml",
       "basePath": "",
       "accent": "amber",
-      "type": "template",
-      "icon": "icons/icon.png",
+      "type": "application",
+      "icon": "docs/images/ok-manager.svg",
       "fallbackMetadata": {
-        "stars": 178,
-        "forks": 266,
-        "release": "v1.0.29",
-        "releaseUrl": "https://github.com/ok-oldking/ok-script-app/releases/tag/v1.0.29",
+        "stars": 3,
+        "forks": 1,
+        "release": "v0.1.8",
+        "releaseUrl": "https://github.com/ok-oldking/ok-manager/releases/tag/v0.1.8",
         "releaseAssets": [
-          { "name": "ok-script-app-win32-China-setup.exe", "browser_download_url": "https://github.com/ok-oldking/ok-script-app/releases/download/v1.0.29/ok-script-app-win32-China-setup.exe" },
-          { "name": "ok-script-app-win32-Global-setup.exe", "browser_download_url": "https://github.com/ok-oldking/ok-script-app/releases/download/v1.0.29/ok-script-app-win32-Global-setup.exe" }
+          { "name": "OK-Manager-v0.1.8-setup.exe", "browser_download_url": "https://github.com/ok-oldking/ok-manager/releases/download/v0.1.8/OK-Manager-v0.1.8-setup.exe" }
         ],
         "mirrors": [
-          { "label": "Mirror酱", "url": "https://mirrorchyan.com/zh/projects?rid=ok-script-app&source=ok-script-app-release" },
-          { "label": "夸克网盘", "url": "https://pan.quark.cn/s/a1052cec4d13" }
+          { "label": "Mirror酱", "url": "https://mirrorchyan.com/zh/projects?rid=ok-manager" }
         ]
       },
       "locales": [
@@ -359,9 +357,8 @@
       { "type": "qq-channel", "label": "QQ 频道", "url": "https://pd.qq.com/s/djmm6l44y" },
       { "type": "discord", "label": "Discord", "url": "https://discord.gg/vVyCatEBgA" }
     ] },
-    { "name": "ok-script-app", "description": { "zh-CN": "基于 ok-script 开发的 Python 版按键精灵", "en": "A Python automation toolkit built with ok-script" }, "url": "https://app.ok-script.com/", "github": "ok-oldking/ok-script-app", "status": "active", "bottomOrder": 2, "stars": 178, "communityLinks": [
-      { "type": "qq", "label": "QQ 1097603920", "value": "1097603920" },
-      { "type": "discord", "label": "Discord", "url": "https://discord.gg/vVyCatEBgA" }
+    { "name": "ok-manager", "gameName": { "zh-CN": "OK脚本管家", "zh-TW": "OK腳本管家", "en": "Script Manager" }, "description": { "zh-CN": "一键安装、自动更新、排队执行多个游戏的日常脚本", "zh-TW": "一鍵安裝、自動更新、排隊執行多個遊戲的日常腳本", "en": "Install, update, and queue daily scripts for many games in one app" }, "url": "https://ok-script.com/ok-manager/", "github": "ok-oldking/ok-manager", "status": "active", "stars": 3, "communityLinks": [
+      { "type": "qq", "label": "QQ 1138599254", "value": "1138599254", "url": "https://qm.qq.com/q/Da11K9ethe" }
     ] },
     { "name": "ok-gf2", "gameName": { "zh-CN": "少女前线2：追放", "zh-TW": "少女前線2：追放", "en": "Girls' Frontline 2: Exilium" }, "description": { "zh-CN": "少女前线 2：追放 PC 版后台一键日常自动化", "en": "Background, one-click daily automation for Girls' Frontline 2: Exilium on PC" }, "url": "https://ok-script.com/ok-gf2/", "github": "ok-oldking/ok-gf2", "status": "active", "stars": 257, "communityLinks": [
       { "type": "qq", "label": "QQ 1033950808", "value": "1033950808" }

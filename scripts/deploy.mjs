@@ -74,8 +74,7 @@ nginx -t
 systemctl enable nginx
 systemctl restart nginx
 curl --fail --silent --show-error --max-time 15 -H 'Host: ok-script.com' http://127.0.0.1/ >/dev/null
-curl --fail --silent --show-error --max-time 15 -H 'Host: ok-ww.ok-script.com' http://127.0.0.1/ >/dev/null
-curl --fail --silent --show-error --max-time 15 -H 'Host: app.ok-script.com' http://127.0.0.1/ >/dev/null`);
+curl --fail --silent --show-error --max-time 15 -H 'Host: ok-ww.ok-script.com' http://127.0.0.1/ >/dev/null`);
   console.log(`Deployed release ${release} to ${config.host}.`);
 } finally {
   connection.end(); await fs.rm(temp, { recursive: true, force: true });

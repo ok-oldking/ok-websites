@@ -26,7 +26,7 @@ function resolveFile(urlPath, siteRoot = root) {
 
 const server = http.createServer((request, response) => {
   const requestHost = (request.headers.host || '').split(':')[0].toLowerCase();
-  const projectHosts = { 'ok-ww.ok-script.com': 'ok-ww', 'app.ok-script.com': 'app' };
+  const projectHosts = { 'ok-ww.ok-script.com': 'ok-ww' };
   const projectFolder = projectHosts[requestHost];
   const siteRoot = request.url.startsWith('/assets/') ? root : path.join(root, projectFolder || '');
   const file = resolveFile(request.url, siteRoot);

@@ -43,8 +43,8 @@ const copy = {
     bd2Lead: '基于图像识别的《棕色尘埃2》PC 版自动化工具，一键完成狩猎、跑商、跑图与每日奖励，不读取游戏内存、不修改游戏文件。',
     apEyebrow: '蓝色星原：旅谣 · 视觉自动化 · Windows', apTitle: '星原旅途，\n日常交给 ok-ap。',
     apLead: '基于 ok-script 的《蓝色星原：旅谣》图像识别自动化工具，支持一键日常、家园任务、小游戏与交互辅助。',
-    templateEyebrow: '项目模板 · Python · 可视化工具', templateTitle: '从可运行模板，\n开始自动化。',
-    templateLead: '基于 ok-script 的完整自动化项目模板，包含 GUI、任务示例、OCR、模板匹配、测试与打包配置。',
+    managerEyebrow: 'OK脚本管家 · 多游戏日常 · Windows', managerTitle: '所有游戏日常，\n交给 OK脚本管家。',
+    managerLead: '把你的游戏日常脚本放在一起：一键安装、自动更新、排队执行。支持在 Windows 子会话中运行，不占用你的桌面，也支持安卓模拟器。',
     getStarted: 'MCP 快速开始', download: '下载最新版本', downloadGithub: '从 GitHub 下载', downloading: '正在下载…', downloadGuide: '下载已开始，请查看浏览器右上角', viewSource: '查看源码', readDocs: '阅读文档',
     githubUnavailable: 'GitHub 下载不可用？', communityLabel: '加入社区',
     faqKicker: '常见问题',
@@ -80,8 +80,8 @@ const copy = {
     bd2Lead: 'Image-recognition automation for BrownDust II on PC: hunts, trading, map runs, and daily rewards in one click, without reading game memory or modifying game files.',
     apEyebrow: 'Azur Promilia · Visual automation · Windows', apTitle: 'Enjoy Azur Promilia.\nLeave the routine to ok-ap.',
     apLead: 'Image-recognition automation for Azur Promilia built with ok-script, covering daily routines, home tasks, minigames, and interaction assistance.',
-    templateEyebrow: 'Project template · Python · Visual tools', templateTitle: 'Start with a working template.\nBuild your automation.',
-    templateLead: 'A complete ok-script application template with a GUI, task examples, OCR, template matching, tests, and release packaging.',
+    managerEyebrow: 'Script manager · Many games · Windows', managerTitle: 'Every game routine,\nin one OK-Manager queue.',
+    managerLead: 'Keep your daily game scripts in one place: install with one click, update automatically, and run them in a queue, in a Windows child session that keeps your desktop free or on Android emulators.',
     getStarted: 'Start with MCP', download: 'Download latest', downloadGithub: 'Download from GitHub', downloading: 'Downloading…', downloadGuide: 'Download started — check the top-right of your browser', viewSource: 'View source', readDocs: 'Read docs',
     githubUnavailable: 'GitHub download unavailable?', communityLabel: 'Join the community',
     faqKicker: 'FAQ',
@@ -98,7 +98,7 @@ const copy = {
     frameworkEyebrow: '開源 · Python · MCP · Vibe Coding', frameworkTitle: '許個願，\n得到可部署的自動化程式。', frameworkLead: '在 Codex、Claude Code 或任何支援 MCP 的程式設計代理中描述需求。代理透過 MCP 觀察 Windows 應用、遊戲或 Android 裝置，撰寫 Python 任務，在真實目標上執行並修復失敗；ok-script 再將任務連同桌面 GUI 打包成可獨立執行的 Windows 安裝程式。',
     onmyojiEyebrow: '陰陽師 · 背景自動化 · Windows', onmyojiTitle: '陰陽師的日常，\n交給 ok-Onmyoji。', onmyojiLead: '基於圖像辨識的陰陽師自動化工具，支援背景執行、多開、排程與常用戰鬥、日常流程。',
     appEyebrow: '鳴潮 · 背景自動化 · Windows', appTitle: '重複的日常，\n交給 ok-ww。', appLead: '基於電腦視覺的鳴潮自動化工具，支援背景執行、智慧角色辨識與 4K 解析度，不讀取記憶體、不修改遊戲檔案。',
-    templateEyebrow: '專案範本 · Python · 視覺工具', templateTitle: '從可執行範本，\n開始自動化。', templateLead: '包含 GUI、任務範例、OCR、模板比對、測試與打包設定的完整 ok-script 應用範本。',
+    managerEyebrow: 'OK腳本管家 · 多遊戲日常 · Windows', managerTitle: '所有遊戲日常，\n交給 OK腳本管家。', managerLead: '把你的遊戲日常腳本放在一起：一鍵安裝、自動更新、排隊執行。支援在 Windows 子工作階段中執行，不佔用你的桌面，也支援 Android 模擬器。',
     getStarted: 'MCP 快速開始', download: '下載最新版本', downloadGithub: '從 GitHub 下載', downloading: '正在下載…', downloadGuide: '下載已開始，請查看瀏覽器右上角', viewSource: '查看原始碼', readDocs: '閱讀文件', githubUnavailable: 'GitHub 無法下載？', communityLabel: '加入社群', faqKicker: '常見問題', stars: 'GitHub Stars', release: '最新版本', updated: '程式更新', online: '開源可用',
     capabilities: '核心能力', capabilitiesTitle: '為實際自動化場景而生', capabilitiesLead: '完整涵蓋辨識、執行與日常使用。', projectsKicker: '專案', projectsTitle: '一個框架，多個專案', projectsLead: '每個專案都有獨立入口與多語言文件。',
     explore: '前往專案 →', active: '活躍', community: '社群', archived: '封存', ctaTitle: '連接程式設計代理，開發你的第一個自動化任務。', ctaLead: '安裝 ok-script，啟動 MCP 執行環境，讓代理在你的 Windows 視窗或 ADB 裝置上觀察、執行並修復任務。', ctaButton: 'MCP 快速開始',
@@ -108,7 +108,6 @@ const copy = {
     skip: '本文へ移動', navDocs: 'ドキュメント', navProjects: 'プロジェクト', navGithub: 'GitHub', theme: 'テーマを切り替え', menu: 'メニューを開く',
     frameworkEyebrow: 'オープンソース · Python · MCP · Vibe Coding', frameworkTitle: '願いを伝えれば、\n配布できる自動化アプリに。', frameworkLead: 'MCP 対応のコーディングエージェントに要望を伝えるだけ。エージェントが MCP 経由で対象アプリやデバイスを観察し、Python タスクを作成・実行・修正します。',
     appEyebrow: '鳴潮 · バックグラウンド自動化 · Windows', appTitle: '毎日のルーティンは、\nok-ww に。', appLead: 'コンピュータービジョンを活用した鳴潮自動化ツール。バックグラウンド動作、キャラクター自動認識、4K 解像度に対応し、メモリ読み取りやゲームファイルの変更は行いません。',
-    templateEyebrow: 'プロジェクトテンプレート · Python · ビジュアルツール', templateTitle: '動くテンプレートから、\n自動化を始めよう。', templateLead: 'GUI、タスク例、OCR、テンプレートマッチング、テスト、配布設定を含む ok-script アプリテンプレート。',
     getStarted: '開発を始める', download: '最新版をダウンロード', downloadGithub: 'GitHub からダウンロード', downloading: 'ダウンロード中…', viewSource: 'ソースを見る', readDocs: 'ドキュメント', githubUnavailable: 'GitHub から取得できない場合', communityLabel: 'コミュニティ', faqKicker: 'よくある質問', stars: 'GitHub Stars', release: '最新リリース', updated: '最終更新', online: 'オープンソース',
     capabilities: '主な機能', capabilitiesTitle: '実用的な自動化のために', capabilitiesLead: '認識から操作、日常の実行までを一つのツールで。', projectsKicker: 'プロジェクト', projectsTitle: '一つの基盤、多彩なプロジェクト', projectsLead: 'プロジェクトごとに独立した入口と多言語ドキュメントを提供します。',
     explore: 'プロジェクトへ →', active: '開発中', community: 'コミュニティ', archived: 'アーカイブ', ctaTitle: '最新版をダウンロードして始めましょう。', ctaLead: '説明とリスクに関する注意事項を確認してからご利用ください。', ctaButton: '開発を始める',
@@ -147,9 +146,9 @@ const features = {
     'zh-CN': [['✓','一键日常','编排家园、委托与奖励领取任务，追踪日常执行状态。'],['⌂','家园任务','自动处理烹饪制作、牧场作物收获等家园流程。'],['♪','小游戏自动化','支持祖赞卡之梯自动放置与花瓣音游时序预测。'],['◎','交互辅助','支持自动跳过剧情、星结契约命中与宝箱开锁。']],
     en: [['✓','One-click dailies','Coordinate home tasks, commissions, and reward collection with task tracking.'],['⌂','Home tasks','Automate cooking, harvesting, and other home routines.'],['♪','Minigame automation','Automate Jenga placement and rhythm-game input timing.'],['◎','Interaction assistance','Skip dialogue and assist with Star Link targets and treasure unlocking.']]
   },
-  template: {
-    'zh-CN': [['GUI','可运行界面','内置任务、配置控件与调试工具示例。'],['OCR','视觉能力','演示 OCR、相对区域识别和模板匹配。'],['{ }','任务模板','一次性任务、触发任务与自动化测试开箱即用。'],['↗','发布流程','包含打包配置与 GitHub Actions 发布工作流。']],
-    en: [['GUI','Working interface','Task, configuration control, and diagnostic examples included.'],['OCR','Computer vision','Examples for OCR, relative regions, and template matching.'],['{ }','Task templates','One-time tasks, triggers, and automated tests ready to extend.'],['↗','Release workflow','Packaging configuration and GitHub Actions are included.']]
+  'ok-manager': {
+    'zh-CN': [['↓','一处管理','选好游戏就能安装、更新和启动，支持 GitHub 与 Mirror酱。'],['✓','排队清日常','多个游戏依次自动完成，今天已完成的自动跳过。'],['◫','不占用桌面','支持的项目在 Windows 子会话中运行，你可以继续用电脑。'],['◎','运行报告','带截图的报告标出画面卡住、日志停滞和报错的地方。']],
+    en: [['↓','One place','Install, update, and start scripts from GitHub or MirrorChyan.'],['✓','Queued dailies','Run several games in turn and skip those already completed today.'],['◫','Desktop stays free','Run supported projects in a Windows child session while you work.'],['◎','Run reports','Screenshots mark frozen screens, stalled logs, and errors.']]
   }
 };
 
@@ -210,7 +209,8 @@ function cleanSlug(value) { return value.toLowerCase().replace(/<[^>]+>/g, '').r
 function formatDate(iso, locale) { try { return new Intl.DateTimeFormat(locale, { year:'numeric', month:'short', day:'numeric' }).format(new Date(iso)); } catch { return iso?.slice(0,10) || '—'; } }
 function localizedGithubDescription(item, githubDescription) {
   const description = githubDescription?.trim();
-  if (!description) return { values: item.description || {}, source: 'fallback' };
+  // A description that only repeats the name shown in the card title says nothing new.
+  if (!description || Object.values(item.gameName || {}).includes(description)) return { values: item.description || {}, source: 'fallback' };
   const values = { ...(item.description || {}) };
   if (/\p{Script=Han}/u.test(description)) values['zh-CN'] = description;
   else values.en = description;
@@ -705,14 +705,15 @@ function githubIcon(project, currentUrl) {
 }
 
 function releaseDownloads(meta) {
-  const fallbackAsset = meta.releaseAssets?.find(asset => /\.(?:exe|7z)$/i.test(asset.name))?.browser_download_url;
   // Installer names may carry the release version, e.g. ok-ww-win32-China-setup-3.7.19.exe.
   // Some releases ship 7z packages instead, e.g. ok-ww-win32-China-3.8.0.7z; prefer the setup .exe.
   const find = (...patterns) => patterns.map(pattern => meta.releaseAssets?.find(asset => pattern.test(asset.name))?.browser_download_url).find(Boolean);
   const china = find(/China-setup(?:-v?[\d.]+)?\.exe$/i, /China(?:-v?[\d.]+)?\.7z$/i);
   const global = find(/Global-setup(?:-v?[\d.]+)?\.exe$/i, /Global(?:-v?[\d.]+)?\.7z$/i);
-  const fallback = fallbackAsset || meta.releaseUrl;
-  return { china: china || global || fallback, global: global || china || fallback, hasChina: Boolean(china), hasGlobal: Boolean(global) };
+  // Single-build releases (ok-manager) also list portable and updater packages; prefer the installer.
+  const installer = find(/-setup(?:-v?[\d.]+)?\.exe$/i, /\.exe$/i, /\.7z$/i);
+  const fallback = installer || meta.releaseUrl;
+  return { china: china || global || fallback, global: global || china || fallback, hasChina: Boolean(china), hasGlobal: Boolean(global), single: Boolean(installer && !china && !global) };
 }
 
 function communityLinks(links = [], label = '', compact = false, localeCode = 'en', project, currentUrl, ownerId = project?.id) {
@@ -781,7 +782,7 @@ async function faqFromMarkdown(project, locale) {
 function marketingContent(project, locale) {
   const t = localeCopy(locale.code);
   const isFramework = project.type === 'framework';
-  const key = project.id === 'ok-ap' ? 'ap' : project.id === 'ok-onmyoji' ? 'onmyoji' : project.id === 'ok-nte' ? 'nte' : project.id === 'ok-star-resonance' ? 'star' : project.id === 'ok-kes' ? 'kes' : project.id === 'ok-end-field' ? 'end' : project.id === 'ok-gf2' ? 'gf2' : project.id === 'ok-duet-night-abyss' ? 'dna' : project.id === 'ok-bd2' ? 'bd2' : isFramework ? 'framework' : project.type === 'template' ? 'template' : 'app';
+  const key = project.id === 'ok-ap' ? 'ap' : project.id === 'ok-onmyoji' ? 'onmyoji' : project.id === 'ok-nte' ? 'nte' : project.id === 'ok-star-resonance' ? 'star' : project.id === 'ok-kes' ? 'kes' : project.id === 'ok-end-field' ? 'end' : project.id === 'ok-gf2' ? 'gf2' : project.id === 'ok-duet-night-abyss' ? 'dna' : project.id === 'ok-bd2' ? 'bd2' : project.id === 'ok-manager' ? 'manager' : isFramework ? 'framework' : 'app';
   const localized = name => t[name] || (locale.autoTranslated ? simplifiedToTraditional(copy['zh-CN'][name]) : copy.en[name]);
   const [titleA, titleB] = localized(`${key}Title`).split('\n');
   return { key, eyebrow: localized(`${key}Eyebrow`), titleA, titleB, lead: localized(`${key}Lead`) };
@@ -981,11 +982,12 @@ function landingPage(project, locale, meta, faq = null) {
   const sourceButton = `<a class="button" href="https://github.com/${project.github}">${githubIcon(project, currentUrl)}${t.viewSource}</a>`;
   const chinaLabel = locale.code === 'zh-CN' ? '大陆版' : 'China';
   const globalLabel = 'Global';
-  const defaultDownloadLabel = chinaDefault ? chinaLabel : globalLabel;
-  const downloadOptions = [
+  const singleLabel = locale.code === 'zh-CN' ? '安装包' : locale.code === 'zh-TW' ? '安裝程式' : 'Installer';
+  const defaultDownloadLabel = downloads.single ? singleLabel : chinaDefault ? chinaLabel : globalLabel;
+  const downloadOptions = (downloads.single ? [{ label: singleLabel, url: downloads.global, show: true }] : [
     { label: chinaLabel, url: downloads.china, show: downloads.hasChina || !downloads.hasGlobal },
     { label: globalLabel, url: downloads.global, show: downloads.hasGlobal || !downloads.hasChina }
-  ].filter(option => option.show).map(option => `<a class="dropdown-option download-option" role="menuitem" target="_blank" rel="noopener" href="${escapeHtml(option.url)}" data-download-link><span>${option.label}</span><strong>${escapeHtml(meta.release)}</strong></a>`).join('');
+  ]).filter(option => option.show).map(option => `<a class="dropdown-option download-option" role="menuitem" target="_blank" rel="noopener" href="${escapeHtml(option.url)}" data-download-link><span>${option.label}</span><strong>${escapeHtml(meta.release)}</strong></a>`).join('');
   const downloadControl = `<div class="custom-dropdown download-split" data-dropdown data-download-control data-downloading-label="${escapeHtml(t.downloading)}" data-download-guide="${escapeHtml(t.downloadGuide || copy.en.downloadGuide)}">
     <a class="button primary download-main" target="_blank" rel="noopener" href="${escapeHtml(primaryUrl)}" data-download-link>${githubIcon(project, currentUrl)}<span data-download-label>${t.downloadGithub}</span><strong>${escapeHtml(meta.release)}</strong><small>${defaultDownloadLabel}</small><span aria-hidden="true">↓</span></a>
     <button class="download-toggle" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Choose download version"><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
@@ -997,7 +999,7 @@ function landingPage(project, locale, meta, faq = null) {
   const assetFor = url => meta.releaseAssets?.find(asset => asset.browser_download_url === url);
   const formatSize = bytes => bytes ? `${(bytes / 1024 / 1024).toFixed(bytes >= 100 * 1024 * 1024 ? 0 : 1)} MB` : '';
   const githubSources = [
-    { label: 'GitHub · 大陆版', url: downloads.china, show: downloads.hasChina || !downloads.hasGlobal },
+    { label: downloads.single ? 'GitHub · 安装包' : 'GitHub · 大陆版', url: downloads.china, show: downloads.hasChina || !downloads.hasGlobal },
     { label: 'GitHub · 国际版 Global', url: downloads.global, show: downloads.hasGlobal && downloads.global !== downloads.china }
   ].filter(source => source.show).map(source => {
     const asset = assetFor(source.url);
