@@ -54,6 +54,10 @@ for (const file of htmlFiles) {
     const target = diskTarget(value, file); if (!target) continue;
     try { await fs.access(target); } catch { failures.push(`Broken internal link in ${path.relative(root, file)}: ${value}`); }
   }
+  for (const [, , href] of html.matchAll(/<a\b[^>]*?\shref\s*=\s*(["'])(https?:\/\/(?:[\w-]+\.)*mirrorchyan\.com(?:[/?#][^"']*)?)\1/gi)) {
+    const source = new URL(href.replaceAll('&amp;', '&')).searchParams.getAll('source');
+    if (source.length !== 1 || source[0] !== 'okscriptcom') failures.push(`Incorrect MirrorChyan source in ${path.relative(root, file)}: ${href}`);
+  }
 }
 
 const rootLanding = await fs.readFile(path.join(root, 'en', 'index.html'), 'utf8');

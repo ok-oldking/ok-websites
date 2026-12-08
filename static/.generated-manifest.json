@@ -112,7 +112,7 @@
         "mirrors": [
           {
             "label": "Mirror酱",
-            "url": "https://mirrorchyan.com/zh/projects?rid=ok-manager"
+            "url": "https://mirrorchyan.com/zh/projects?rid=ok-manager&source=okscriptcom"
           },
           {
             "label": "百度网盘 · v0.1.27",
@@ -183,7 +183,7 @@
         "mirrors": [
           {
             "label": "Mirror酱",
-            "url": "https://mirrorchyan.com/zh/projects?rid=ok-nte-zip&channel=stable"
+            "url": "https://mirrorchyan.com/zh/projects?rid=ok-nte-zip&channel=stable&source=okscriptcom"
           },
           {
             "label": "百度网盘 · v1.5.18",
@@ -281,7 +281,7 @@
         "mirrors": [
           {
             "label": "Mirror酱",
-            "url": "https://mirrorchyan.com/zh/projects?rid=ok-kes"
+            "url": "https://mirrorchyan.com/zh/projects?rid=ok-kes&source=okscriptcom"
           },
           {
             "label": "夸克网盘",
@@ -336,7 +336,7 @@
         "mirrors": [
           {
             "label": "Mirror酱",
-            "url": "https://mirrorchyan.com/zh/projects?rid=ok-end-field&source=ok-ef-release"
+            "url": "https://mirrorchyan.com/zh/projects?rid=ok-end-field&source=okscriptcom"
           },
           {
             "label": "百度网盘 · v2.0.36",
@@ -386,7 +386,7 @@
         "mirrors": [
           {
             "label": "Mirror酱",
-            "url": "https://mirrorchyan.com/zh/projects?rid=ok-Onmyoji"
+            "url": "https://mirrorchyan.com/zh/projects?rid=ok-Onmyoji&source=okscriptcom"
           },
           {
             "label": "百度网盘 · v1.4.6",
@@ -446,7 +446,7 @@
         "mirrors": [
           {
             "label": "Mirror酱",
-            "url": "https://mirrorchyan.com/zh/projects?rid=OK-AzurPromilia"
+            "url": "https://mirrorchyan.com/zh/projects?rid=OK-AzurPromilia&source=okscriptcom"
           },
           {
             "label": "夸克网盘",
@@ -511,7 +511,7 @@
         "mirrors": [
           {
             "label": "Mirror酱",
-            "url": "https://mirrorchyan.com/zh/projects?rid=okgf&source=ok-gf-release"
+            "url": "https://mirrorchyan.com/zh/projects?rid=okgf&source=okscriptcom"
           },
           {
             "label": "百度网盘 · v1.3.3",

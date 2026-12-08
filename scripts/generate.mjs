@@ -358,6 +358,18 @@ function mirrorHost({ url }) {
   try { return new URL(url).hostname; } catch { return ''; }
 }
 
+function withMirrorChyanSource(url) {
+  if (!/^https?:\/\/(?:[\w-]+\.)*mirrorchyan\.com(?:[/?#]|$)/i.test(url)) return url;
+  const parsed = new URL(url);
+  parsed.searchParams.set('source', 'okscriptcom');
+  return parsed.href;
+}
+
+function tagMirrorChyanLinks(html) {
+  return html.replace(/(<a\b[^>]*?\shref\s*=\s*)(["'])(https?:\/\/(?:[\w-]+\.)*mirrorchyan\.com(?:[/?#][^"']*)?)\2/gi,
+    (_, prefix, quote, url) => `${prefix}${quote}${escapeHtml(withMirrorChyanSource(url.replaceAll('&amp;', '&')))}${quote}`);
+}
+
 function withoutMirrorHosts(mirrors, hosts) {
   return mirrors.filter(mirror => {
     const host = mirrorHost(mirror);
@@ -369,10 +381,11 @@ function projectMirrors(project, releaseMirrors = []) {
   const netdisk = project.netdiskMirrors || [];
   // Curated netdisk shares override links from the same providers in release notes and fallbacks.
   const netdiskHosts = netdisk.map(mirrorHost);
-  const upstream = withoutMirrorHosts(releaseMirrors, netdiskHosts);
-  const fallback = withoutMirrorHosts(project.fallbackMetadata?.mirrors || [], netdiskHosts).filter(link =>
-    !upstream.some(mirror => mirror.label === link.label || mirror.url === link.url)
-  );
+  const normalize = mirrors => withoutMirrorHosts(mirrors, netdiskHosts)
+    .map(link => ({ ...link, url: withMirrorChyanSource(link.url) }));
+  const upstream = normalize(releaseMirrors).filter((link, index, all) => all.findIndex(mirror => mirror.url === link.url) === index);
+  const fallback = normalize(project.fallbackMetadata?.mirrors || [])
+    .filter(link => !upstream.some(mirror => mirror.label === link.label || mirror.url === link.url));
   const hidden = (project.hideMirrors || []).map(host => host.toLowerCase());
   return withoutMirrorHosts([...upstream, ...fallback, ...netdisk], hidden);
 }
@@ -947,7 +960,7 @@ function documentShell({ title, description, project, locale, body, destination 
   ${languageRouting}
   <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="${asset(`site.css?v=${assetVersion}`)}">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
-  </head><body>${header(project, locale, destination, currentUrl)}${body}
+  </head><body>${header(project, locale, destination, currentUrl)}${tagMirrorChyanLinks(body)}
   <footer class="site-footer"><div class="container footer-row"><span>${t.footer}</span><div class="footer-links"><a class="github-link" href="https://github.com/${project.github}">${githubIcon(project, currentUrl)}GitHub</a><a href="${allProjectsUrl}">${t.allProjects}</a></div></div></footer>
   <script src="${asset(`site.js?v=${assetVersion}`)}" defer></script></body></html>`;
 }
