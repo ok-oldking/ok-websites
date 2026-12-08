@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'static');
+const { projects } = JSON.parse(await fs.readFile(path.join(root, '..', 'projects.json'), 'utf8'));
 let failures = [];
 
 async function walk(dir) {
@@ -155,6 +156,22 @@ if (!nteChinese.includes('探索海特洛市') || !nteChinese.includes('https://
 const nteMirrors = [...nteChinese.matchAll(/href="([^"]+)" data-download-source="mirror"[^]*?<strong>([^<]+)<\/strong>/g)];
 const nteMirrorLabels = new Set(nteMirrors.map(([, , label]) => label));
 if (!nteMirrors.length || nteMirrors.length !== nteMirrorLabels.size || nteMirrors.some(([, url]) => /mirrorchyan\.com\/[^/]*\/get-start/.test(url))) failures.push('ok-nte download chooser has missing or duplicate mirrors, or links to the MirrorChyan setup guide.');
+
+for (const { id, outputFolder, netdiskMirrors } of projects.filter(project => project.netdiskMirrors?.length)) {
+  const html = await fs.readFile(path.join(root, outputFolder, 'index.html'), 'utf8');
+  const chooser = html.match(/<dialog class="download-dialog"[\s\S]*?<\/dialog>/)?.[0] || '';
+  const links = [...chooser.matchAll(/href="([^"]+)" data-download-source="mirror">[^]*?<strong>([^<]+)<\/strong>/g)];
+  for (const { url, label } of netdiskMirrors) {
+    const host = new URL(url).hostname;
+    const matching = links.filter(([, href]) => {
+      const hostname = new URL(href).hostname;
+      return hostname === host || hostname.endsWith(`.${host}`);
+    });
+    if (matching.length !== 1 || matching[0][1].replaceAll('&amp;', '&') !== url || matching[0][2] !== label) {
+      failures.push(`${id} download chooser does not use the configured ${host} share exactly once.`);
+    }
+  }
+}
 // Upstream may publish only the China installer; non-Chinese locales then fall back to it.
 if (!nteEnglish.includes('Explore Hethereau') || !/ok-nte-win32-(?:Global|China)-setup(?:-v?[\d.]+)?\.exe/.test(nteEnglish)) failures.push('ok-nte English landing page is incomplete.');
 if (!nteChinese.includes('faq-section') || !nteEnglish.includes('faq-section')) failures.push('ok-nte FAQ content was not generated from MkDocs.');

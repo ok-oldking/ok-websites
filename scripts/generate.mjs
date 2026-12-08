@@ -354,15 +354,27 @@ function extractCommunity(markdown = '') {
   return links;
 }
 
-// projects.json `hideMirrors` lists hosts whose download mirrors a project does not
-// offer on the site, even when its release notes link them.
-function visibleMirrors(project, mirrors) {
-  const hidden = (project.hideMirrors || []).map(host => host.toLowerCase());
+function mirrorHost({ url }) {
+  try { return new URL(url).hostname; } catch { return ''; }
+}
+
+function withoutMirrorHosts(mirrors, hosts) {
   return mirrors.filter(mirror => {
-    let host = '';
-    try { host = new URL(mirror.url).hostname.toLowerCase(); } catch {}
-    return !hidden.some(item => host === item || host.endsWith(`.${item}`));
+    const host = mirrorHost(mirror);
+    return !hosts.some(item => host === item || host.endsWith(`.${item}`));
   });
+}
+
+function projectMirrors(project, releaseMirrors = []) {
+  const netdisk = project.netdiskMirrors || [];
+  // Curated netdisk shares override links from the same providers in release notes and fallbacks.
+  const netdiskHosts = netdisk.map(mirrorHost);
+  const upstream = withoutMirrorHosts(releaseMirrors, netdiskHosts);
+  const fallback = withoutMirrorHosts(project.fallbackMetadata?.mirrors || [], netdiskHosts).filter(link =>
+    !upstream.some(mirror => mirror.label === link.label || mirror.url === link.url)
+  );
+  const hidden = (project.hideMirrors || []).map(host => host.toLowerCase());
+  return withoutMirrorHosts([...upstream, ...fallback, ...netdisk], hidden);
 }
 
 async function githubMetadata(project, fallback) {
@@ -373,10 +385,6 @@ async function githubMetadata(project, fallback) {
       githubGet(`/repos/${project.github}/releases/latest`).catch(() => null),
       project.pypi ? fetch(`https://pypi.org/pypi/${encodeURIComponent(project.pypi)}/json`).then(response => response.ok ? response.json() : null).catch(() => null) : null
     ]);
-    const releaseMirrors = extractReleaseMirrors(release?.body ?? '');
-    const fallbackMirrors = (configured.mirrors || []).filter(fallbackMirror =>
-      !releaseMirrors.some(link => link.label === fallbackMirror.label || link.url === fallbackMirror.url)
-    );
     return {
       stars: repo.stargazers_count, forks: repo.forks_count, description: repo.description,
       release: release?.tag_name || pypi?.info?.version || configured.release || '—', releaseUrl: release?.html_url || configured.releaseUrl || `https://github.com/${project.github}/releases`,
@@ -384,7 +392,7 @@ async function githubMetadata(project, fallback) {
       // accepted by pip (for example, a leading "v").
       pypiVersion: pypi?.info?.version || configured.release || null,
       releaseAssets: release ? release.assets.map(asset => ({ name: asset.name, browser_download_url: asset.browser_download_url, size: asset.size })) : (configured.releaseAssets || []),
-      mirrors: visibleMirrors(project, [...releaseMirrors, ...fallbackMirrors]),
+      mirrors: projectMirrors(project, extractReleaseMirrors(release?.body ?? '')),
       releaseWarning: release ? extractReleaseWarning(release.body ?? '') : (configured.releaseWarning || ''),
       updated: repo.pushed_at || fallback.updated
     };
@@ -393,7 +401,7 @@ async function githubMetadata(project, fallback) {
     return {
       stars: configured.stars || 0, forks: configured.forks || 0, description: configured.description || '',
       release: configured.release || '—', pypiVersion: configured.release || null, releaseUrl: configured.releaseUrl || `https://github.com/${project.github}/releases`,
-      releaseAssets: configured.releaseAssets || [], mirrors: visibleMirrors(project, configured.mirrors || []), releaseWarning: configured.releaseWarning || '', updated: fallback.updated
+      releaseAssets: configured.releaseAssets || [], mirrors: projectMirrors(project), releaseWarning: configured.releaseWarning || '', updated: fallback.updated
     };
   }
 }
