@@ -38,8 +38,8 @@
       "type": "application",
       "icon": "icons/icon.png",
       "netdiskMirrors": [
-        { "label": "百度网盘 · v3.8.21", "url": "https://pan.baidu.com/s/1FjTWHBocgrjTKKvj1ibguQ?pwd=388r" },
-        { "label": "夸克网盘 · v3.8.21", "url": "https://pan.quark.cn/s/bf6b7b5bf34a" }
+        { "label": "百度网盘 · 下载文件夹", "url": "https://pan.baidu.com/s/1-Hi0nBcLW9dZvg3zSpENng?pwd=vjg2" },
+        { "label": "夸克网盘 · 下载文件夹", "url": "https://pan.quark.cn/s/1315d900b582" }
       ],
       "fallbackMetadata": {
         "stars": 6971,
@@ -72,8 +72,8 @@
       "type": "application",
       "icon": "docs/images/ok-manager.svg",
       "netdiskMirrors": [
-        { "label": "百度网盘 · v0.1.27", "url": "https://pan.baidu.com/s/1j68lElVCta4rlGf4U7X0-Q?pwd=s87t" },
-        { "label": "夸克网盘 · v0.1.27", "url": "https://pan.quark.cn/s/97a3a3e5cad1" }
+        { "label": "百度网盘 · 下载文件夹", "url": "https://pan.baidu.com/s/11YqrgJnz6R07uhFeL9Ay9Q?pwd=2b7c" },
+        { "label": "夸克网盘 · 下载文件夹", "url": "https://pan.quark.cn/s/dc3d3d611082" }
       ],
       "fallbackMetadata": {
         "stars": 3,
@@ -105,8 +105,8 @@
       "type": "application",
       "icon": "icons/icon.png",
       "netdiskMirrors": [
-        { "label": "百度网盘 · v1.5.18", "url": "https://pan.baidu.com/s/1ISNSppQrnePS-EbexEqULA?pwd=8h4g" },
-        { "label": "夸克网盘 · v1.5.18", "url": "https://pan.quark.cn/s/142a775e6511" }
+        { "label": "百度网盘 · 下载文件夹", "url": "https://pan.baidu.com/s/1WadapD27VbugXpSLE5H0Mw?pwd=a3ed" },
+        { "label": "夸克网盘 · 下载文件夹", "url": "https://pan.quark.cn/s/044c6509265b" }
       ],
       "fallbackMetadata": {
         "stars": 1097,
@@ -199,8 +199,8 @@
       "type": "application",
       "icon": "icons/icon.png",
       "netdiskMirrors": [
-        { "label": "百度网盘 · v2.0.36", "url": "https://pan.baidu.com/s/1A9r_8VbxRhxUKwyECamoYw?pwd=aci2" },
-        { "label": "夸克网盘 · v2.0.36", "url": "https://pan.quark.cn/s/93acf7ff1a0b" }
+        { "label": "百度网盘 · 下载文件夹", "url": "https://pan.baidu.com/s/1OsmM-8plxFhUzdCCFbK0eg?pwd=c4x8" },
+        { "label": "夸克网盘 · 下载文件夹", "url": "https://pan.quark.cn/s/3c5b7874cf0e" }
       ],
       "fallbackMetadata": {
         "stars": 348,
@@ -228,8 +228,8 @@
       "type": "application",
       "icon": "icons/icon.png",
       "netdiskMirrors": [
-        { "label": "百度网盘 · v1.4.6", "url": "https://pan.baidu.com/s/1Jcy5goeAQcmCbHNMW4hFXA?pwd=8eam" },
-        { "label": "夸克网盘 · v1.4.6", "url": "https://pan.quark.cn/s/bb4a97b79233" }
+        { "label": "百度网盘 · 下载文件夹", "url": "https://pan.baidu.com/s/1MpjOr3UrsMJZls4jJpexyw?pwd=ects" },
+        { "label": "夸克网盘 · 下载文件夹", "url": "https://pan.quark.cn/s/6ef61947c04a" }
       ],
       "fallbackMetadata": {
         "stars": 8,
@@ -282,8 +282,8 @@
       "type": "application",
       "icon": "icons/icon.png",
       "netdiskMirrors": [
-        { "label": "百度网盘 · v1.3.3", "url": "https://pan.baidu.com/s/1u01BPwAg7cWBiXUklySsoQ?pwd=fajz" },
-        { "label": "夸克网盘 · v1.3.3", "url": "https://pan.quark.cn/s/e89ba16f3552" }
+        { "label": "百度网盘 · 下载文件夹", "url": "https://pan.baidu.com/s/1ap2nMtPt0gSSiEiLWh6RAQ?pwd=bnv1" },
+        { "label": "夸克网盘 · 下载文件夹", "url": "https://pan.quark.cn/s/3cfb0e272afb" }
       ],
       "fallbackMetadata": {
         "stars": 298,
@@ -315,8 +315,8 @@
       "type": "application",
       "icon": "icons/icon.png",
       "netdiskMirrors": [
-        { "label": "百度网盘 · v1.6.8", "url": "https://pan.baidu.com/s/1g4EtCaIfeJ1gn-OuRnvnmQ?pwd=5jdn" },
-        { "label": "夸克网盘 · v1.6.8", "url": "https://pan.quark.cn/s/813833bf9727" }
+        { "label": "百度网盘 · 下载文件夹", "url": "https://pan.baidu.com/s/1qq9TnShH7YbLK35hr6z4fA?pwd=zcvc" },
+        { "label": "夸克网盘 · 下载文件夹", "url": "https://pan.quark.cn/s/86593a5b75b0" }
       ],
       "fallbackMetadata": {
         "stars": 656,
@@ -346,8 +346,8 @@
       "type": "application",
       "icon": "icons/icon.png",
       "netdiskMirrors": [
-        { "label": "百度网盘 · v3.0.0", "url": "https://pan.baidu.com/s/1XZyijYd0WOwB2dQGmfaAAQ?pwd=ndcm" },
-        { "label": "夸克网盘 · v3.0.0", "url": "https://pan.quark.cn/s/e8bbf6fd2b04" }
+        { "label": "百度网盘 · 下载文件夹", "url": "https://pan.baidu.com/s/1IqyXX3c3pLKLF3Dc3o4a6Q?pwd=pw72" },
+        { "label": "夸克网盘 · 下载文件夹", "url": "https://pan.quark.cn/s/3a27e985444e" }
       ],
       "fallbackMetadata": {
         "stars": 137,
