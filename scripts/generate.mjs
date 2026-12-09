@@ -46,7 +46,7 @@ const copy = {
     managerEyebrow: 'OK脚本管家 · 多游戏日常 · Windows', managerTitle: '所有游戏日常，\n交给 OK脚本管家。',
     managerLead: '把你的游戏日常脚本放在一起：一键安装、自动更新、排队执行。支持在 Windows 子会话中运行，不占用你的桌面，也支持安卓模拟器。',
     getStarted: 'MCP 快速开始', download: '下载最新版本', downloadGithub: '从 GitHub 下载', downloading: '正在下载…', downloadGuide: '下载已开始，请查看浏览器右上角', viewSource: '查看源码', readDocs: '阅读文档',
-    githubUnavailable: 'GitHub 下载不可用？', communityLabel: '加入社区',
+    githubUnavailable: 'GitHub 下载不可用？', communityLabel: '加入社区', sponsor: '赞助',
     faqKicker: '常见问题',
     stars: 'GitHub Stars', release: '最新版本', updated: '代码更新', online: '开源可用',
     capabilities: '核心能力', capabilitiesTitle: '为真实自动化场景而生', capabilitiesLead: '从图像感知到输入执行，从开发调试到持续发布，一套工具覆盖完整工作流。',
@@ -83,7 +83,7 @@ const copy = {
     managerEyebrow: 'Script manager · Many games · Windows', managerTitle: 'Every game routine,\nin one OK-Manager queue.',
     managerLead: 'Keep your daily game scripts in one place: install with one click, update automatically, and run them in a queue, in a Windows child session that keeps your desktop free or on Android emulators.',
     getStarted: 'Start with MCP', download: 'Download latest', downloadGithub: 'Download from GitHub', downloading: 'Downloading…', downloadGuide: 'Download started — check the top-right of your browser', viewSource: 'View source', readDocs: 'Read docs',
-    githubUnavailable: 'GitHub download unavailable?', communityLabel: 'Join the community',
+    githubUnavailable: 'GitHub download unavailable?', communityLabel: 'Join the community', sponsor: 'Sponsor',
     faqKicker: 'FAQ',
     stars: 'GitHub stars', release: 'Latest release', updated: 'Code updated', online: 'Open source',
     capabilities: 'Capabilities', capabilitiesTitle: 'Made for real automation work', capabilitiesLead: 'From visual perception to input, development diagnostics to continuous releases—the complete workflow in one toolkit.',
@@ -94,6 +94,7 @@ const copy = {
     footer: 'Open source under AGPL-3.0. Documentation is generated from project sources.', allProjects: 'All projects'
   },
   'zh-TW': {
+    sponsor: '贊助',
     skip: '跳到正文', navDocs: '文件', navProjects: '專案', navGithub: 'GitHub', theme: '切換明暗模式', menu: '開啟選單',
     frameworkEyebrow: '開源 · Python · MCP · Vibe Coding', frameworkTitle: '許個願，\n得到可部署的自動化程式。', frameworkLead: '在 Codex、Claude Code 或任何支援 MCP 的程式設計代理中描述需求。代理透過 MCP 觀察 Windows 應用、遊戲或 Android 裝置，撰寫 Python 任務，在真實目標上執行並修復失敗；ok-script 再將任務連同桌面 GUI 打包成可獨立執行的 Windows 安裝程式。',
     onmyojiEyebrow: '陰陽師 · 背景自動化 · Windows', onmyojiTitle: '陰陽師的日常，\n交給 ok-Onmyoji。', onmyojiLead: '基於圖像辨識的陰陽師自動化工具，支援背景執行、多開、排程與常用戰鬥、日常流程。',
@@ -105,6 +106,7 @@ const copy = {
     docsFor: '文件目錄', onPage: '本頁內容', editGithub: '在 GitHub 查看來源', lastGenerated: '頁面產生時間', footer: '以 AGPL-3.0 授權開源。文件由專案原始碼自動產生。', allProjects: '全部專案'
   },
   ja: {
+    sponsor: 'スポンサー',
     skip: '本文へ移動', navDocs: 'ドキュメント', navProjects: 'プロジェクト', navGithub: 'GitHub', theme: 'テーマを切り替え', menu: 'メニューを開く',
     frameworkEyebrow: 'オープンソース · Python · MCP · Vibe Coding', frameworkTitle: '願いを伝えれば、\n配布できる自動化アプリに。', frameworkLead: 'MCP 対応のコーディングエージェントに要望を伝えるだけ。エージェントが MCP 経由で対象アプリやデバイスを観察し、Python タスクを作成・実行・修正します。',
     appEyebrow: '鳴潮 · バックグラウンド自動化 · Windows', appTitle: '毎日のルーティンは、\nok-ww に。', appLead: 'コンピュータービジョンを活用した鳴潮自動化ツール。バックグラウンド動作、キャラクター自動認識、4K 解像度に対応し、メモリ読み取りやゲームファイルの変更は行いません。',
@@ -312,6 +314,35 @@ async function githubGet(endpoint) {
   if (response.status === 401 && headers.Authorization) response = await fetch(`https://api.github.com${endpoint}`, { headers: githubBaseHeaders });
   if (!response.ok) throw new Error(`GitHub API ${response.status}: ${endpoint}`);
   return response.json();
+}
+
+async function githubSponsorLinks(projects) {
+  const links = new Map();
+  if (!process.env.GITHUB_TOKEN) return links;
+  const fields = projects.map(({ github }, index) => {
+    const [owner, name] = github.split('/').map(value => JSON.stringify(value));
+    return `project${index}: repository(owner: ${owner}, name: ${name}) { hasSponsorshipsEnabled fundingLinks { url } }`;
+  });
+  try {
+    const response = await fetch('https://api.github.com/graphql', {
+      method: 'POST',
+      headers: { ...githubBaseHeaders, Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query: `query { ${fields.join(' ')} }` }),
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!response.ok) throw new Error(`GitHub API ${response.status}`);
+    const { data, errors } = await response.json();
+    if (errors?.length) console.warn(`GitHub sponsorship lookup: ${errors.map(error => error.message).join('; ')}`);
+    projects.forEach(({ id }, index) => {
+      const repo = data?.[`project${index}`];
+      if (!repo?.hasSponsorshipsEnabled) return;
+      const funding = repo.fundingLinks.find(({ url }) => URL.canParse(url) && /^https?:\/\//i.test(url));
+      if (funding) links.set(id, funding.url);
+    });
+  } catch (error) {
+    console.warn(`GitHub sponsorship lookup failed: ${error.message}`);
+  }
+  return links;
 }
 
 function extractReleaseMirrors(body = '') {
@@ -977,6 +1008,9 @@ function projectCommunityHref(project, locale, currentUrl) {
   return project.type === 'framework' ? target : `${target}?project=${encodeURIComponent(entry.id)}`;
 }
 
+const docsIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14M3 4h4a5 5 0 0 1 5 3 5 5 0 0 1 5-3h4v14h-4a5 5 0 0 0-5 3 5 5 0 0 0-5-3H3z"/></svg>';
+const sponsorIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg>';
+
 function landingPage(project, locale, meta, faq = null) {
   const t = localeCopy(locale.code); const isFramework = project.type === 'framework';
   const currentUrl = landingUrl(project, locale);
@@ -1001,6 +1035,9 @@ function landingPage(project, locale, meta, faq = null) {
     return `<article class="project-card${lastGroup ? ' project-last' : ''}" data-description-source="${item.descriptionSource || 'fallback'}"><a class="project-card-link" href="${itemUrl}" aria-label="${escapeHtml(`${t.explore}: ${item.name}${gameName ? ` — ${gameName}` : ''}`)}"></a><div class="project-top"><span class="project-logo">${icon}</span><div class="project-top-meta"><a class="project-stars" href="https://github.com/${item.github}" aria-label="${escapeHtml(`${item.name}: ${Number(item.stars || 0).toLocaleString()} GitHub stars`)}">★ ${formatStars(item.stars)}</a><a class="github-link" href="https://github.com/${item.github}">${githubIcon(project, currentUrl)}GitHub</a></div></div><h3><span>${escapeHtml(item.name)}</span>${gameName ? `<span class="project-game">— ${escapeHtml(gameName)}</span>` : ''}</h3><p class="project-description">${escapeHtml(desc)}</p><div class="project-meta"><span><small>${t.release}</small><strong>${escapeHtml(item.release || '—')}</strong></span><span><small>${t.updated}</small><time datetime="${escapeHtml(item.updatedAt || '')}">${formatDate(item.updatedAt, locale.code)}</time></span></div></article>`;
   }).join('');
   const sourceButton = `<a class="button" href="https://github.com/${project.github}">${githubIcon(project, currentUrl)}${t.viewSource}</a>`;
+  const sponsorButton = project.state.sponsorUrl
+    ? `<a class="button sponsor-button" href="${escapeHtml(project.state.sponsorUrl)}">${sponsorIcon}${t.sponsor}</a>`
+    : '';
   const chinaLabel = locale.code === 'zh-CN' ? '大陆版' : 'China';
   const globalLabel = 'Global';
   const singleLabel = locale.code === 'zh-CN' ? '安装包' : locale.code === 'zh-TW' ? '安裝程式' : 'Installer';
@@ -1054,8 +1091,8 @@ function landingPage(project, locale, meta, faq = null) {
     ? `<a class="button community-button" href="${escapeHtml(communityPageHref)}"><span class="community-button-icons" aria-hidden="true">${communityIcons}</span>${escapeHtml(t.communityLabel)}<span aria-hidden="true">→</span></a>`
     : '';
   const heroActions = isFramework
-    ? `<a class="button primary" href="${primaryUrl}">${primaryLabel} <span aria-hidden="true">→</span></a>${communityButton}<a class="button pip-button" href="${pypiUrl}"><span class="pip-mark" aria-hidden="true">PyPI</span><code>pip install ok-script==${escapeHtml(pypiVersion)}</code></a>${sourceButton}`
-    : `${useSourceChooser ? sourceChooser : downloadControl}${communityButton}<a class="button" href="${docsUrl}">${t.readDocs}</a>${sourceButton}`;
+    ? `<a class="button primary" href="${primaryUrl}">${docsIcon}${primaryLabel} <span aria-hidden="true">→</span></a>${communityButton}<a class="button pip-button" href="${pypiUrl}"><span class="pip-mark" aria-hidden="true">PyPI</span><code>pip install ok-script==${escapeHtml(pypiVersion)}</code></a>${sourceButton}${sponsorButton}`
+    : `${useSourceChooser ? sourceChooser : downloadControl}${communityButton}<a class="button" href="${docsUrl}">${docsIcon}${t.readDocs}</a>${sourceButton}${sponsorButton}`;
   const mirrorLinks = !isFramework && !useSourceChooser && locale.code === 'zh-CN' && meta.mirrors?.length
     ? `<div class="download-alternatives"><span>${t.githubUnavailable}</span>${meta.mirrors.map(link => `<a href="${escapeHtml(link.url)}">${escapeHtml(link.label)}</a>`).join('')}</div>` : '';
   const singleLineHero = locale.code === 'zh-CN' || locale.code === 'zh-TW';
@@ -1287,7 +1324,7 @@ async function generateProject(project) {
       const file = outputPathFromUrl(project, page.url); await fs.mkdir(path.dirname(file), { recursive: true }); await fs.writeFile(file, html);
     }
   }
-  return { id: project.id, commit: project.state.commit, updated: project.state.updated, locales: project.locales.map(locale => locale.code), meta };
+  return { id: project.id, commit: project.state.commit, updated: project.state.updated, locales: project.locales.map(locale => locale.code), sponsorUrl: project.state.sponsorUrl, meta };
 }
 
 async function writeSharedAssets() {
@@ -1315,9 +1352,16 @@ async function listHtml(dir) {
 console.log('Syncing project sources…');
 await fs.rm(staticDir, { recursive: true, force: true });
 await writeSharedAssets();
-config.relatedProjects = await enrichRelatedProjects(config.relatedProjects);
+const [relatedProjects, sponsorLinks] = await Promise.all([
+  enrichRelatedProjects(config.relatedProjects),
+  githubSponsorLinks(config.projects)
+]);
+config.relatedProjects = relatedProjects;
 const manifestProjects = [];
-for (const project of config.projects) await prepareProject(project);
+for (const project of config.projects) {
+  await prepareProject(project);
+  project.state.sponsorUrl = sponsorLinks.get(project.id);
+}
 config.communityProjects = await loadCommunityProjects();
 for (const project of config.projects) manifestProjects.push(await generateProject(project));
 await generateCommunityPages(config.communityProjects);

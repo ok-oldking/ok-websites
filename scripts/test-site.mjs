@@ -5,6 +5,8 @@ import vm from 'node:vm';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'static');
 const { projects } = JSON.parse(await fs.readFile(path.join(root, '..', 'projects.json'), 'utf8'));
+const manifest = JSON.parse(await fs.readFile(path.join(root, '.generated-manifest.json'), 'utf8'));
+const sponsorByRepo = new Map(projects.map(project => [project.github, manifest.projects.find(entry => entry.id === project.id)?.sponsorUrl]));
 let failures = [];
 
 async function walk(dir) {
@@ -57,6 +59,14 @@ for (const file of htmlFiles) {
   for (const [, , href] of html.matchAll(/<a\b[^>]*?\shref\s*=\s*(["'])(https?:\/\/(?:[\w-]+\.)*mirrorchyan\.com(?:[/?#][^"']*)?)\1/gi)) {
     const source = new URL(href.replaceAll('&amp;', '&')).searchParams.getAll('source');
     if (source.length !== 1 || source[0] !== 'okscriptcom') failures.push(`Incorrect MirrorChyan source in ${path.relative(root, file)}: ${href}`);
+  }
+  const actions = html.match(/<div class="hero-actions">([\s\S]*?)<div class="community-meta-row">/)?.[1];
+  if (actions) {
+    const github = actions.match(/<a class="button" href="https:\/\/github\.com\/([^"]+)">[\s\S]*?<\/a>/);
+    const sponsor = actions.match(/<a class="button sponsor-button" href="([^"]+)">/);
+    if (!github || sponsor?.[1].replaceAll('&amp;', '&') !== sponsorByRepo.get(github[1]) || (sponsor && sponsor.index !== github.index + github[0].length)) {
+      failures.push(`Incorrect repository Sponsor button in ${path.relative(root, file)}.`);
+    }
   }
 }
 
@@ -241,7 +251,6 @@ if (!/\.faq-content[^}]*width:\s*100%[^}]*max-width:\s*none/.test(css) || !/<sec
 if (!/\.faq-section \.section-head h2[^}]*color:\s*var\(--accent-strong\)[^}]*font-size:\s*clamp\(24px,\s*2\.4vw,\s*32px\)/.test(css) || !/\.faq-section \.faq-content > h2[^}]*font-size:\s*clamp\(20px,\s*2vw,\s*25px\)/.test(css)) failures.push('FAQ heading hierarchy is not visually distinct and compact.');
 const rootSitemap = await fs.readFile(path.join(root, 'sitemap.xml'), 'utf8');
 if (!/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(rootSitemap)) failures.push('Sitemap entries are missing last-modified dates.');
-const manifest = JSON.parse(await fs.readFile(path.join(root, '.generated-manifest.json'), 'utf8'));
 if (manifest.projects.some(project => !project.locales.includes('zh-TW'))) failures.push('Projects with Simplified Chinese are missing automatic Traditional Chinese output.');
 
 if (failures.length) {
