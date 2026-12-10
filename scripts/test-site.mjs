@@ -205,18 +205,6 @@ if (!starResonance.includes('faq-section') || !starResonance.includes('生活玩
 if (!/data-language-routing[\s\S]*"zh-TW":"\.\/zh-TW\/"/.test(starResonance)) failures.push('Automatically translated projects do not expose Traditional Chinese language routing.');
 if (!rootChinese.includes('href="./ok-star-resonance/"')) failures.push('Project ecosystem does not link to the local ok-star-resonance site.');
 await fs.access(path.join(root, 'ok-star-resonance', 'docs', 'guide', 'troubleshooting', 'index.html')).catch(() => failures.push('ok-star-resonance MkDocs routes are missing.'));
-const kesChinese = await fs.readFile(path.join(root, 'ok-kes', 'index.html'), 'utf8');
-const kesEnglish = await fs.readFile(path.join(root, 'ok-kes', 'en', 'index.html'), 'utf8');
-const kesTraditionalDocs = await fs.readFile(path.join(root, 'ok-kes', 'zh-TW', 'docs', 'index.html'), 'utf8');
-if (!kesChinese.includes('突破卡厄思') || !kesChinese.includes('https://ok-script.com/ok-kes/') || !/ok-kes-win32-China-setup(?:-v?[\d.]+)?\.exe/.test(kesChinese)) failures.push('ok-kes Chinese landing page is incomplete.');
-if (!kesEnglish.includes('Face the Chaos') || !/https:\/\/github\.com\/baoxin1100\/ok-kes\/releases\/(?:tag|download)\/v?\d+(?:\.\d+)+/.test(kesEnglish)) failures.push('ok-kes English landing page is incomplete.');
-if (!kesChinese.includes('faq-section') || !kesChinese.includes('自动卡厄思') || !kesChinese.includes('data-copy="901988096"')) failures.push('ok-kes Chinese project content is incomplete.');
-if (kesEnglish.includes('data-copy=') || /qq\.svg/.test(kesEnglish)) failures.push('ok-kes English landing page exposes QQ links.');
-if (!kesTraditionalDocs.includes('軟體') || !kesTraditionalDocs.includes('遊戲') || kesTraditionalDocs.includes('游戏分辨率')) failures.push('ok-kes documentation was not converted to Traditional Chinese.');
-if (!/<link rel="alternate" hreflang="zh-CN" href="https:\/\/ok-script\.com\/ok-kes\/">/.test(kesChinese) || !/hreflang="en" href="https:\/\/ok-script\.com\/ok-kes\/en\/"/.test(kesChinese)) failures.push('ok-kes locale SEO links are missing.');
-if (!rootChinese.includes('href="./ok-kes/"')) failures.push('Project ecosystem does not link to the local ok-kes site.');
-await fs.access(path.join(root, 'ok-kes', 'docs', 'index.html')).catch(() => failures.push('ok-kes Chinese MkDocs routes are missing.'));
-await fs.access(path.join(root, 'ok-kes', 'en', 'docs', 'index.html')).catch(() => failures.push('ok-kes English MkDocs routes are missing.'));
 if (!rootChinese.includes('href="./ok-end-field/"')) failures.push('Project ecosystem does not link to the local ok-end-field site.');
 await fs.access(path.join(root, 'ok-end-field', 'docs', 'index.html')).catch(() => failures.push('ok-end-field Chinese MkDocs routes are missing.'));
 const workflow = await fs.readFile(path.join(root, '..', '.github', 'workflows', 'deploy.yml'), 'utf8');

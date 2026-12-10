@@ -857,10 +857,10 @@ function localizedGameName(item, locale) {
 
 function rootSeoDescription(project, locale, lead) {
   if (project.type !== 'framework') return lead;
-  if (locale.code === 'zh-CN') return 'ok-script 是 Vibe Coding 自动化框架：编程代理通过 MCP 观察、运行并修复 Python 任务，打包成可部署的自动化程序。汇集 ok-ww、ok-nte、ok-end-field、ok-kes 等开源项目。';
-  if (locale.code === 'zh-TW') return 'ok-script 是 Vibe Coding 自動化框架：程式設計代理透過 MCP 觀察、執行並修復 Python 任務，打包成可部署的自動化程式。匯集 ok-ww、ok-nte、ok-end-field、ok-kes 等開源專案。';
+  if (locale.code === 'zh-CN') return 'ok-script 是 Vibe Coding 自动化框架：编程代理通过 MCP 观察、运行并修复 Python 任务，打包成可部署的自动化程序。汇集 ok-ww、ok-nte、ok-end-field 等开源项目。';
+  if (locale.code === 'zh-TW') return 'ok-script 是 Vibe Coding 自動化框架：程式設計代理透過 MCP 觀察、執行並修復 Python 任務，打包成可部署的自動化程式。匯集 ok-ww、ok-nte、ok-end-field 等開源專案。';
   if (locale.code === 'ja') return 'ok-script は Vibe Coding 自動化フレームワークです。コーディングエージェントが MCP 経由で Python タスクを観察・実行・修正し、配布可能なアプリにします。';
-  return 'ok-script is a vibe coding automation framework: coding agents observe, run, and fix Python tasks over MCP, then ship them as deployable Windows apps. Explore ok-ww, ok-nte, ok-end-field, ok-kes, and more.';
+  return 'ok-script is a vibe coding automation framework: coding agents observe, run, and fix Python tasks over MCP, then ship them as deployable Windows apps. Explore ok-ww, ok-nte, ok-end-field, and more.';
 }
 
 function seoKeywords(project, locale, destination) {

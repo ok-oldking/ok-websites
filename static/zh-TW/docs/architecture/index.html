@@ -1,18 +1,18 @@
 <!doctype html><html lang="zh-TW" data-theme="light"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
-  <title>Runtime architecture · Concepts and tools · ok-script · 繁體中文</title><meta name="description" content="ok-script has one framework-neutral runtime and optional UI — ok-script 繁體中文文件"><meta name="keywords" content="ok-script, okscript, GitHub, ok-oldking/ok-script, ok-oldking, 開源, Python, MCP, Vibe Coding, Model Context Protocol, Codex, Claude Code, 程式設計代理, AI 自動化開發, 遊戲自動化, 圖像辨識, Windows 自動化, documentation, 文件, ok-ww, okww, 鳴潮, ok-oldking/ok-wuthering-waves, ok-wuthering-waves, okwutheringwaves, 鳴潮 後臺自動戰鬥 自動刷聲骸 一鍵日常  Automation for Wuthering Waves, ok-nte, oknte, 異環, BnanZ0/ok-nte, 異環 後臺副本掛機 Automation for Neverness to Everness, ok-end-field, okendfield, 明日方舟：終末地, AliceJump/ok-end-field, 終末地 End Field Automation 基於ok-script開發的自動化, ok-gf2, okgf2, 少女前線2：追放, ok-oldking/ok-gf2, 少女前線2 追放 PC版 後臺一鍵收菜 自動化指令碼 Girls' Frontline 2: Exilium Automation Tool, ok-ap, okap, 藍色星原：旅謠, longer-sausage/ok-ap, 藍色星原：旅謠自動化指令碼 | Automation for Azur Promilia, ok-bd2, okbd2, 棕色塵埃2, GodRaymond233/ok-bd2, 棕色塵埃2 PC 版狩獵、跑商、跑圖與日常獎勵自動化, ok-kes, okkes, 卡厄思夢境, baoxin1100/ok-kes, ok框架卡厄思夢境自動化工具，包含自動出擊模式和自動卡厄思模式功能, ok-star-resonance, okstarresonance, 星痕共鳴, Sanheiii/ok-star-resonance, 基於ok-script的星痕共鳴自動工具, ok-Onmyoji, okOnmyoji, 陰陽師, YunLiuZ/ok-Onmyoji, 陰陽師(Onmyoji)自動化戰鬥基於ok-script開發, ok-manager, okmanager, OK腳本管家, ok-oldking/ok-manager, 一鍵安裝、自動更新、排隊執行多個遊戲的日常腳本, ok-duet-night-abyss, okduetnightabyss, 二重螺旋, BnanZ0/ok-duet-night-abyss, 二重螺旋 後臺副本掛機 Automation for Duet Night Abyss"><meta name="author" content="ok-oldking">
+  <title>Runtime architecture · Concepts and tools · ok-script · 繁體中文</title><meta name="description" content="ok-script has one framework-neutral runtime and optional UI — ok-script 繁體中文文件"><meta name="keywords" content="ok-script, okscript, GitHub, ok-oldking/ok-script, ok-oldking, 開源, Python, MCP, Vibe Coding, Model Context Protocol, Codex, Claude Code, 程式設計代理, AI 自動化開發, 遊戲自動化, 圖像辨識, Windows 自動化, documentation, 文件, ok-manager, okmanager, OK腳本管家, ok-oldking/ok-manager, 一鍵安裝、自動更新、排隊執行多個遊戲的日常腳本, ok-ww, okww, 鳴潮, ok-oldking/ok-wuthering-waves, ok-wuthering-waves, okwutheringwaves, 鳴潮 後臺自動戰鬥 自動刷聲骸 一鍵日常  Automation for Wuthering Waves, ok-nte, oknte, 異環, BnanZ0/ok-nte, 異環 後臺副本掛機 Automation for Neverness to Everness, ok-end-field, okendfield, 明日方舟：終末地, AliceJump/ok-end-field, 終末地 End Field Automation 基於ok-script開發的自動化, ok-ap, okap, 藍色星原：旅謠, longer-sausage/ok-ap, 藍色星原：旅謠自動化指令碼 | Automation for Azur Promilia, ok-gf2, okgf2, 少女前線2：追放, ok-oldking/ok-gf2, 少女前線2 追放 PC版 後臺一鍵收菜 自動化指令碼 Girls' Frontline 2: Exilium Automation Tool, ok-bd2, okbd2, 棕色塵埃2, GodRaymond233/ok-bd2, 棕色塵埃2 PC 版狩獵、跑商、跑圖與日常獎勵自動化, ok-star-resonance, okstarresonance, 星痕共鳴, Sanheiii/ok-star-resonance, 基於ok-script的星痕共鳴自動工具, ok-Onmyoji, okOnmyoji, 陰陽師, YunLiuZ/ok-Onmyoji, 陰陽師(Onmyoji)自動化戰鬥基於ok-script開發, ok-duet-night-abyss, okduetnightabyss, 二重螺旋, BnanZ0/ok-duet-night-abyss, 二重螺旋 後臺副本掛機 Automation for Duet Night Abyss"><meta name="author" content="ok-oldking">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="googlebot" content="index,follow"><link rel="canonical" href="https://ok-script.com/zh-TW/docs/architecture/">
   <meta property="og:type" content="article"><meta property="og:site_name" content="OK Automation"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="en"><meta property="og:title" content="Runtime architecture · Concepts and tools · ok-script · 繁體中文"><meta property="og:description" content="ok-script has one framework-neutral runtime and optional UI — ok-script 繁體中文文件"><meta property="og:url" content="https://ok-script.com/zh-TW/docs/architecture/"><meta property="og:image" content="https://ok-script.com/assets/social/ok-script-zh-tw.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-script — 開源 · Python · MCP · Vibe Coding">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Runtime architecture · Concepts and tools · ok-script · 繁體中文"><meta name="twitter:description" content="ok-script has one framework-neutral runtime and optional UI — ok-script 繁體中文文件"><meta name="twitter:image" content="https://ok-script.com/assets/social/ok-script-zh-tw.png"><meta name="twitter:image:alt" content="ok-script — 開源 · Python · MCP · Vibe Coding">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Runtime architecture · Concepts and tools · ok-script · 繁體中文","description":"ok-script has one framework-neutral runtime and optional UI — ok-script 繁體中文文件","url":"https://ok-script.com/zh-TW/docs/architecture/","inLanguage":"zh-TW","dateModified":"2026-12-01T21:24:55+08:00","author":{"@type":"Organization","name":"ok-script","url":"https://github.com/ok-oldking/ok-script"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Runtime architecture · Concepts and tools · ok-script · 繁體中文","description":"ok-script has one framework-neutral runtime and optional UI — ok-script 繁體中文文件","url":"https://ok-script.com/zh-TW/docs/architecture/","inLanguage":"zh-TW","dateModified":"2026-12-10T09:36:09+08:00","author":{"@type":"Organization","name":"ok-script","url":"https://github.com/ok-oldking/ok-script"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}}</script>
   
-  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=20261202162708">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=20261210025509">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
   </head><body><a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header"><nav class="container nav" aria-label="Primary">
     <div class="custom-dropdown project-switcher" data-dropdown>
     <button class="dropdown-trigger project-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false"><span class="dropdown-current-icon"><img src="../../../assets/project-icons/ok-script.svg" alt=""></span><span>ok-script</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
-    <div class="dropdown-menu project-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option" role="menuitem" href="../../" aria-current="page"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-script.svg" alt=""></span><span>ok-script</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-ww/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-ww.png" alt=""></span><span>ok-ww</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-manager/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-manager.png" alt=""></span><span>ok-manager</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-nte/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-nte.png" alt=""></span><span>ok-nte</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-star-resonance/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-star-resonance.png" alt=""></span><span>ok-star-resonance</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-kes/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-kes.png" alt=""></span><span>ok-kes</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-end-field/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-end-field.png" alt=""></span><span>ok-end-field</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-onmyoji/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-onmyoji.png" alt=""></span><span>ok-Onmyoji</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-ap/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-ap.png" alt=""></span><span>ok-ap</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-gf2/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-gf2.png" alt=""></span><span>ok-gf2</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-duet-night-abyss/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-duet-night-abyss.png" alt=""></span><span>ok-duet-night-abyss</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-bd2/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-bd2.png" alt=""></span><span>ok-bd2</span></a></div>
+    <div class="dropdown-menu project-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option" role="menuitem" href="../../" aria-current="page"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-script.svg" alt=""></span><span>ok-script</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-ww/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-ww.png" alt=""></span><span>ok-ww</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-manager/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-manager.png" alt=""></span><span>ok-manager</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-nte/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-nte.png" alt=""></span><span>ok-nte</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-star-resonance/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-star-resonance.png" alt=""></span><span>ok-star-resonance</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-end-field/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-end-field.png" alt=""></span><span>ok-end-field</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-onmyoji/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-onmyoji.png" alt=""></span><span>ok-Onmyoji</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-ap/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-ap.png" alt=""></span><span>ok-ap</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-gf2/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-gf2.png" alt=""></span><span>ok-gf2</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-duet-night-abyss/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-duet-night-abyss.png" alt=""></span><span>ok-duet-night-abyss</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-bd2/zh-TW/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-bd2.png" alt=""></span><span>ok-bd2</span></a></div>
   </div>
     <div class="nav-links" data-nav-links>
       <a href="../" aria-current="page">文件</a>
@@ -43,6 +43,66 @@ thread.</p>
 owns page creation and disposal; the core loader and release downloader remain
 independent of Qt. See <a href="../../../en/docs/plugins/">imported plugins</a> for the opt-in manager,
 package format, and task-owned page factories.</p>
+<h2 id="operating-systems">Operating systems</h2>
+<p>The core (tasks, features, config, executor, device manager, CLI, and MCP
+server) imports on any OS. Windows-only code is kept at the edges:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Shared</th>
+<th>Windows back end</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OS detection</td>
+<td><code>ok/util/os_support.py</code>: <code>CURRENT_OS</code>, <code>IS_WINDOWS</code>, <code>PlatformNotSupportedError</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Window lookup and geometry</td>
+<td><code>ok/util/window.py</code> pure helpers and fallbacks</td>
+<td><code>ok/util/win32_window.py</code></td>
+</tr>
+<tr>
+<td>Capture</td>
+<td>ADB, nemu IPC, image (<code>ok/device/capture_methods</code>)</td>
+<td>BitBlt, WGC, DXGI, HWND, browser window</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>ADB, Pynput, browser, do-nothing (<code>ok/device/interaction_methods</code>)</td>
+<td>PostMessage, Genshin, PyDirect</td>
+</tr>
+<tr>
+<td>Process and instance lock</td>
+<td><code>ok/util/process.py</code> (<code>flock</code> off Windows)</td>
+<td>named mutex, <code>os.startfile</code>, shortcuts</td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td>providers, <code>TraySystemNotifier</code></td>
+<td>balloon notifier, QQ/WeChat automation</td>
+</tr>
+</tbody></table>
+<p>Rules for platform code:</p>
+<ul>
+<li>Do not import Win32 modules (<code>win32*</code>, <code>pywintypes</code>, <code>ctypes.wintypes</code>,
+<code>pydirectinput</code>, <code>winreg</code>) at module level in shared modules. Gate them with
+<code>ok.util.os_support.IS_WINDOWS</code> or import them inside the function that uses
+them.</li>
+<li>Packages that collect back ends import Windows classes in an <code>if IS_WINDOWS:</code>
+block. Elsewhere they bind <code>unsupported_class</code> / <code>unsupported_function</code>
+stand-ins, so imports and <code>isinstance</code> checks keep working and use raises
+<code>PlatformNotSupportedError</code>.</li>
+<li>Off Windows, <code>DeviceManager</code> ignores the <code>windows</code> capture config with a
+warning; ADB and image targets keep working.</li>
+<li>To add an OS, add its back end next to the Windows one, select it in the same
+<code>IS_*</code> block, and extend <code>tests/test_os_support.py</code>, which imports the core
+with Win32 blocked.</li>
+</ul>
+<p>Windows-only dependencies carry a <code>sys_platform == &#39;win32&#39;</code> marker in
+<code>pyproject.toml</code>.</p>
 <h2 id="install-a-mode">Install a mode</h2>
 <pre><code class="language-bash">pip install ok-script                # headless core including MCP
 pip install &quot;ok-script[default]&quot;     # headless runtime profile
@@ -76,6 +136,6 @@ provides skill discovery, task execution and reloading, status, cancellation,
 screenshots, and runtime shutdown. Installing MCP does not start a server;
 enable it explicitly through the CLI, application config, or GUI settings.
 See <a href="../mcp/">MCP task development</a> for the task contract and local artifacts.</p>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/ok-oldking/ok-script/blob/0a547794f583733b912ee79819a5e499b6e5e926/docs/architecture.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月3日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#install-a-mode" style="margin-left:0px">Install a mode</a><a href="#run-a-mode" style="margin-left:0px">Run a mode</a></nav></aside></main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/ok-oldking/ok-script/blob/b35b25495aa9495e265353c5560c45a27b8fb335/docs/architecture.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月10日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#operating-systems" style="margin-left:0px">Operating systems</a><a href="#install-a-mode" style="margin-left:0px">Install a mode</a><a href="#run-a-mode" style="margin-left:0px">Run a mode</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span>以 AGPL-3.0 授權開源。文件由專案原始碼自動產生。</span><div class="footer-links"><a class="github-link" href="https://github.com/ok-oldking/ok-script"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a><a href="../../">全部專案</a></div></div></footer>
-  <script src="../../../assets/site.js?v=20261202162708" defer></script></body></html>
+  <script src="../../../assets/site.js?v=20261210025509" defer></script></body></html>
