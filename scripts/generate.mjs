@@ -248,10 +248,11 @@ function localeSearchTerms(locale, project) {
     if (locale.code === 'zh-TW') return [...shared, '程式設計代理', 'AI 自動化開發', '遊戲自動化', '圖像辨識', 'Windows 自動化'];
     return [...shared, 'coding agent', 'AI automation development', 'game automation', 'computer vision', 'Python automation'];
   }
-  if (locale.code === 'zh-CN') return ['游戏自动化', '电脑视觉', '计算机视觉', '开源软件', 'Windows 自动化'];
-  if (locale.code === 'zh-TW') return ['遊戲自動化', '電腦視覺', '圖像辨識', '開源軟體', 'Windows 自動化'];
-  if (locale.code === 'ja') return ['ゲーム自動化', 'コンピュータービジョン', '画像認識', 'オープンソース', 'Windows 自動化'];
-  return ['game automation', 'computer vision', 'open source', 'Python automation', 'Windows automation'];
+  const openSource = project?.license?.openSource !== false;
+  if (locale.code === 'zh-CN') return ['游戏自动化', '电脑视觉', '计算机视觉', openSource && '开源软件', 'Windows 自动化'];
+  if (locale.code === 'zh-TW') return ['遊戲自動化', '電腦視覺', '圖像辨識', openSource && '開源軟體', 'Windows 自動化'];
+  if (locale.code === 'ja') return ['ゲーム自動化', 'コンピュータービジョン', '画像認識', openSource && 'オープンソース', 'Windows 自動化'];
+  return ['game automation', 'computer vision', openSource && 'open source', 'Python automation', 'Windows automation'];
 }
 function formatStars(value) {
   const count = Number(value || 0);
@@ -1086,7 +1087,7 @@ function documentShell({ title, description, project, locale, body, destination 
     '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: project.name, description, url: canonical,
     inLanguage: locale.code, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Windows',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    license: project.id === 'ok-kibo' ? 'https://github.com/KaCarl19/ok-kibo/blob/main/LICENSE' : 'https://www.gnu.org/licenses/agpl-3.0.html',
+    license: project.license?.url || 'https://www.gnu.org/licenses/agpl-3.0.html',
     ...(project.state.meta?.release && project.state.meta.release !== '—' ? { softwareVersion: project.state.meta.release } : {}),
     ...(downloadUrl ? { downloadUrl } : {}),
     ...(socialImage ? { image: socialImage } : {}),
@@ -1122,11 +1123,11 @@ function documentShell({ title, description, project, locale, body, destination 
   <meta property="og:type" content="${pageType}"><meta property="og:site_name" content="${escapeHtml(config.site.name)}"><meta property="og:locale" content="${escapeHtml(locale.code.replace('-', '_'))}">${alternateLocales}<meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">${socialImage ? `<meta property="og:image" content="${escapeHtml(socialImage)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escapeHtml(`${project.name} — ${marketingContent(project, locale).eyebrow}`)}">` : ''}
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(title)}"><meta name="twitter:description" content="${escapeHtml(description)}">${socialImage ? `<meta name="twitter:image" content="${escapeHtml(socialImage)}"><meta name="twitter:image:alt" content="${escapeHtml(`${project.name} — ${marketingContent(project, locale).eyebrow}`)}">` : ''}
   <script type="application/ld+json">${structuredData}</script>
-  ${languageRouting}
+${languageRouting}
   <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="${asset(`site.css?v=${assetHashes.css}`)}">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
   </head><body>${header(project, locale, destination, currentUrl)}${tagMirrorChyanLinks(body)}
-  <footer class="site-footer"><div class="container footer-row"><span>${project.id === 'ok-kibo' ? '<a href="https://github.com/KaCarl19/ok-kibo/blob/main/LICENSE">Apache 2.0 + Commons Clause + Additional Terms</a>' : t.footer}</span><div class="footer-links"><a class="github-link" href="https://github.com/${project.github}">${githubIcon(project, currentUrl)}GitHub</a><a href="${allProjectsUrl}">${t.allProjects}</a></div></div></footer>
+  <footer class="site-footer"><div class="container footer-row"><span>${project.license ? `<a href="${escapeHtml(project.license.url)}">${escapeHtml(project.license.label)}</a>` : t.footer}</span><div class="footer-links"><a class="github-link" href="https://github.com/${project.github}">${githubIcon(project, currentUrl)}GitHub</a><a href="${allProjectsUrl}">${t.allProjects}</a></div></div></footer>
   <script src="${asset(`site.js?v=${assetHashes.js}`)}" defer></script></body></html>`;
 }
 

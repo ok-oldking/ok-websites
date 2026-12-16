@@ -241,6 +241,19 @@ if (!/\.hero-framework h1[^}]*font-size:\s*clamp\(36px,\s*4\.5vw,\s*64px\)/.test
 if (!/\.faq-content[^}]*width:\s*100%[^}]*max-width:\s*none/.test(css) || !/<section class="section faq-section"><div class="container landing-container">/.test(wwLanding)) failures.push('FAQ does not share the feature-grid width.');
 if (!/\.faq-section \.section-head h2[^}]*color:\s*var\(--accent-strong\)[^}]*font-size:\s*clamp\(24px,\s*2\.4vw,\s*32px\)/.test(css) || !/\.faq-section \.faq-content > h2[^}]*font-size:\s*clamp\(20px,\s*2vw,\s*25px\)/.test(css)) failures.push('FAQ heading hierarchy is not visually distinct and compact.');
 const rootSitemap = await fs.readFile(path.join(root, 'sitemap.xml'), 'utf8');
+const kiboLicense = 'https://github.com/KaCarl19/ok-kibo/blob/main/LICENSE';
+for (const locale of ['', 'en/', 'zh-TW/']) {
+  for (const section of ['', 'docs/']) {
+    const route = `ok-kibo/${locale}${section}`;
+    const html = await fs.readFile(path.join(root, route, 'index.html'), 'utf8');
+    const keywords = html.match(/name="keywords" content="([^"]*)"/)?.[1] || '';
+    if (/open source|开源软件|開源軟體|オープンソース/i.test(keywords)) failures.push(`Incorrect open source keyword in ${route}`);
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] || '';
+    if (!footer.includes(`href="${kiboLicense}"`)) failures.push(`Missing license link in ${route}`);
+    if (!section && !html.includes(`"license":"${kiboLicense}"`)) failures.push(`Incorrect license metadata in ${route}`);
+    if (!rootSitemap.includes(`<loc>https://ok-script.com/${route}</loc>`)) failures.push(`Missing sitemap entry for ${route}`);
+  }
+}
 if (!/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(rootSitemap)) failures.push('Sitemap entries are missing last-modified dates.');
 if (/<loc>[^<]*\s[^<]*<\/loc>/.test(rootSitemap)) failures.push('Root sitemap contains unencoded whitespace in <loc>.');
 if (!rootSitemap.includes('<loc>https://ok-script.com/ok-nte/</loc>') || !rootSitemap.includes('<loc>https://ok-script.com/ok-ap/</loc>') || !rootSitemap.includes('<loc>https://ok-script.com/ok-manager/</loc>')) failures.push('Root sitemap does not include same-origin sub-project pages.');

@@ -217,6 +217,11 @@
       "name": "ok-kibo",
       "repository": "https://github.com/KaCarl19/ok-kibo.git",
       "github": "KaCarl19/ok-kibo",
+      "license": {
+        "label": "Apache 2.0 + Commons Clause + Additional Terms",
+        "url": "https://github.com/KaCarl19/ok-kibo/blob/main/LICENSE",
+        "openSource": false
+      },
       "domain": "https://ok-script.com/ok-kibo",
       "outputFolder": "ok-kibo",
       "mkdocs": "mkdocs.yml",
