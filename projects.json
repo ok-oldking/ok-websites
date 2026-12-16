@@ -213,6 +213,39 @@
       ]
     },
     {
+      "id": "ok-kibo",
+      "name": "ok-kibo",
+      "repository": "https://github.com/KaCarl19/ok-kibo.git",
+      "github": "KaCarl19/ok-kibo",
+      "domain": "https://ok-script.com/ok-kibo",
+      "outputFolder": "ok-kibo",
+      "mkdocs": "mkdocs.yml",
+      "basePath": "",
+      "accent": "cyan",
+      "type": "application",
+      "icon": "icons/icon.png",
+      "netdiskMirrors": [
+        { "label": "夸克网盘", "url": "https://pan.quark.cn/s/7aa0ce7d0f54" },
+        { "label": "百度网盘", "url": "https://pan.baidu.com/s/1tpqgMSrLvlp39xEDYxCauA?pwd=kbb4" }
+      ],
+      "fallbackMetadata": {
+        "stars": 27,
+        "forks": 2,
+        "release": "v1.0.8",
+        "releaseUrl": "https://github.com/KaCarl19/ok-kibo/releases/tag/v1.0.8",
+        "releaseWarning": "自动跑图会模拟键鼠，可能违反游戏规则并导致封号。只看地图无需开启跑图。",
+        "releaseAssets": [
+          { "name": "ok-kibo-win32-China-setup-1.0.8.exe", "browser_download_url": "https://github.com/KaCarl19/ok-kibo/releases/download/v1.0.8/ok-kibo-win32-China-setup-1.0.8.exe" },
+          { "name": "ok-kibo-win32-Global-setup-1.0.8.exe", "browser_download_url": "https://github.com/KaCarl19/ok-kibo/releases/download/v1.0.8/ok-kibo-win32-Global-setup-1.0.8.exe" }
+        ]
+      },
+      "locales": [
+        { "code": "zh-CN", "label": "简体中文", "source": "docs", "index": "index.md" },
+        { "code": "en", "label": "English", "source": "docs/en", "index": "index.md" },
+        { "code": "zh-TW", "label": "繁體中文", "source": "docs/zh-TW", "index": "index.md" }
+      ]
+    },
+    {
       "id": "ok-ap",
       "name": "ok-ap",
       "repository": "https://github.com/longer-sausage/ok-ap.git",
@@ -334,6 +367,9 @@
   ],
   "relatedProjects": [
     { "name": "ok-bd2", "gameName": { "zh-CN": "棕色尘埃2", "zh-TW": "棕色塵埃2", "en": "BrownDust II" }, "description": { "zh-CN": "棕色尘埃2 PC 版狩猎、跑商、跑图与日常奖励自动化", "en": "BrownDust II PC automation for hunts, trading, map runs, and daily rewards" }, "url": "https://ok-script.com/ok-bd2/", "github": "GodRaymond233/ok-bd2", "status": "community", "stars": 137 },
+    { "name": "ok-kibo", "gameName": { "zh-CN": "蓝色星原：旅谣", "zh-TW": "藍色星原：旅謠", "en": "Azur Promilia" }, "description": { "zh-CN": "大地图定位、自动跑图与异色和闪光奇波记录", "zh-TW": "大地圖定位、自動跑圖與異色和閃光奇波紀錄", "en": "Live map, flight routes and rare Kibo sightings for Azur Promilia" }, "url": "https://ok-script.com/ok-kibo/", "github": "KaCarl19/ok-kibo", "status": "community", "communityLinks": [
+      { "type": "qq", "label": "QQ 1125272810", "value": "1125272810", "url": "https://qm.qq.com/q/8X1QPu2DQc" }
+    ] },
     { "name": "ok-ap", "gameName": { "zh-CN": "蓝色星原：旅谣", "zh-TW": "藍色星原：旅謠", "en": "Azur Promilia" }, "description": { "zh-CN": "蓝色星原：旅谣日常、小游戏与辅助功能自动化", "en": "Azur Promilia automation for daily routines, minigames, and assistance" }, "url": "https://ok-script.com/ok-ap/", "github": "longer-sausage/ok-ap", "status": "community", "communityLinks": [
       { "type": "qq", "label": "QQ 1121173471", "value": "1121173471" }
     ] },

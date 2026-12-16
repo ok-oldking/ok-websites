@@ -80,6 +80,7 @@ const copy = {
     dnaLead: '基于图像识别的《二重螺旋》自动化工具，支持后台副本挂机，不读取游戏内存、不修改游戏文件。',
     bd2Eyebrow: '棕色尘埃2 · PC 自动化 · Windows', bd2Title: '棕尘2日常，\n交给 ok-bd2。',
     bd2Lead: '基于图像识别的《棕色尘埃2》PC 版自动化工具，一键完成狩猎、跑商、跑图与每日奖励，不读取游戏内存、不修改游戏文件。',
+    kiboEyebrow: '蓝色星原：旅谣 · 地图助手 · Windows', kiboTitle: '沿着航线，\n记录每一次相遇。', kiboLead: '用 ok-kibo 查看位置和朝向，探索新芽山谷与弗利斯城邦，把异色与闪光奇波的坐标保存在本机。自动跑图会模拟键鼠，存在封号风险。',
     apEyebrow: '蓝色星原：旅谣 · 视觉自动化 · Windows', apTitle: '星原旅途，\n日常交给 ok-ap。',
     apLead: '基于 ok-script 的《蓝色星原：旅谣》图像识别自动化工具，支持一键日常、家园任务、小游戏与交互辅助。',
     managerEyebrow: 'OK脚本管家 · 多游戏日常 · Windows', managerTitle: '所有游戏日常，\n交给 OK脚本管家。',
@@ -117,6 +118,7 @@ const copy = {
     dnaLead: 'Image-recognition automation for Duet Night Abyss with background dungeon farming, without reading game memory or modifying game files.',
     bd2Eyebrow: 'BrownDust II · PC automation · Windows', bd2Title: 'Leave BrownDust II routines\nto ok-bd2.',
     bd2Lead: 'Image-recognition automation for BrownDust II on PC: hunts, trading, map runs, and daily rewards in one click, without reading game memory or modifying game files.',
+    kiboEyebrow: 'Azur Promilia · Map assistant · Windows', kiboTitle: 'Follow your route.\nRemember each sighting.', kiboLead: 'Track your position with ok-kibo and save rare Kibo coordinates locally. Optional route automation simulates input and carries a risk of account suspension.',
     apEyebrow: 'Azur Promilia · Visual automation · Windows', apTitle: 'Enjoy Azur Promilia.\nLeave the routine to ok-ap.',
     apLead: 'Image-recognition automation for Azur Promilia built with ok-script, covering daily routines, home tasks, minigames, and interaction assistance.',
     managerEyebrow: 'Script manager · Many games · Windows', managerTitle: 'Every game routine,\nin one OK-Manager queue.',
@@ -136,6 +138,7 @@ const copy = {
     sponsor: '贊助',
     skip: '跳到正文', navDocs: '文件', navProjects: '專案', navGithub: 'GitHub', theme: '切換明暗模式', menu: '開啟選單',
     frameworkEyebrow: '開源 · Python · MCP · Vibe Coding', frameworkTitle: '許個願，\n得到可部署的自動化程式。', frameworkLead: '在 Codex、Claude Code 或任何支援 MCP 的程式設計代理中描述需求。代理透過 MCP 觀察 Windows 應用、遊戲或 Android 裝置，撰寫 Python 任務，在真實目標上執行並修復失敗；ok-script 再將任務連同桌面 GUI 打包成可獨立執行的 Windows 安裝程式。',
+    kiboEyebrow: '藍色星原：旅謠 · 地圖助手 · Windows', kiboTitle: '沿著航線，\n記錄每一次相遇。', kiboLead: '使用 ok-kibo 查看位置與朝向，探索新芽山谷與弗利斯城邦，將異色與閃光奇波的座標儲存在本機。自動跑圖會模擬鍵鼠，可能導致帳號遭封鎖。',
     onmyojiEyebrow: '陰陽師 · 背景自動化 · Windows', onmyojiTitle: '陰陽師的日常，\n交給 ok-Onmyoji。', onmyojiLead: '基於圖像辨識的陰陽師自動化工具，支援背景執行、多開、排程與常用戰鬥、日常流程。',
     appEyebrow: '鳴潮 · 背景自動化 · Windows', appTitle: '重複的日常，\n交給 ok-ww。', appLead: '基於電腦視覺的鳴潮自動化工具，支援背景執行、智慧角色辨識與 4K 解析度，不讀取記憶體、不修改遊戲檔案。',
     managerEyebrow: 'OK腳本管家 · 多遊戲日常 · Windows', managerTitle: '所有遊戲日常，\n交給 OK腳本管家。', managerLead: '把你的遊戲日常腳本放在一起：一鍵安裝、自動更新、排隊執行。支援在 Windows 子工作階段中執行，不佔用你的桌面，也支援 Android 模擬器。',
@@ -182,6 +185,11 @@ const features = {
   'ok-end-field': {
     'zh-CN': [['✓','日常任务','自动完成送礼、据点兑换、委托奖励与日常领取。'],['◫','后台运行','游戏窗口置于后台时继续执行自动化任务。'],['◎','图像识别','通过 OCR 与模板识别定位界面和交互目标。'],['↗','自动战斗','进入战斗后自动执行技能循环并识别战斗状态。']],
     en: [['✓','Daily routines','Automate gifts, outpost exchanges, commissions, and daily rewards.'],['◫','Background operation','Keep automation running while the game window stays in the background.'],['◎','Image recognition','Use OCR and template matching to locate interfaces and targets.'],['↗','Auto combat','Run skill cycles and recognize combat state automatically.']]
+  },
+  'ok-kibo': {
+    'zh-CN': [['◎','只读地图','从小地图截图识别位置和朝向，查看周围点位。'],['↗','路线探索','确认风险后沿两张地图的航线前进，可按段续跑。'],['☆','特殊奇波','在本机记录异色与闪光奇波坐标，可在发现后停止。'],['◫','跑图总结','按地图查看执行分段、跳过的航点和扫描覆盖。']],
+    'zh-TW': [['◎','唯讀地圖','從小地圖截圖辨識位置與朝向，查看附近的標記。'],['↗','路線探索','確認風險後沿兩張地圖的航線前進，可按段續跑。'],['☆','特殊奇波','在本機記錄異色與閃光奇波座標，可在發現後停止。'],['◫','跑圖摘要','依地圖查看各段結果、跳過的航點與掃描覆蓋範圍。']],
+    en: [['◎','Read-only map','Check your position, heading and nearby points using minimap screenshots.'],['↗','Flight routes','Opt in to explore two regions and resume at a chosen segment.'],['☆','Rare Kibo','Save sighting coordinates locally and optionally stop on a new record.'],['◫','Run summary','Review segments, skipped waypoints and scan coverage by region.']]
   },
   'ok-ap': {
     'zh-CN': [['✓','一键日常','编排家园、委托与奖励领取任务，追踪日常执行状态。'],['⌂','家园任务','自动处理烹饪制作、牧场作物收获等家园流程。'],['♪','小游戏自动化','支持祖赞卡之梯自动放置与花瓣音游时序预测。'],['◎','交互辅助','支持自动跳过剧情、星结契约命中与宝箱开锁。']],
@@ -920,7 +928,7 @@ async function faqFromMarkdown(project, locale) {
 function marketingContent(project, locale) {
   const t = localeCopy(locale.code);
   const isFramework = project.type === 'framework';
-  const key = project.id === 'ok-ap' ? 'ap' : project.id === 'ok-onmyoji' ? 'onmyoji' : project.id === 'ok-nte' ? 'nte' : project.id === 'ok-star-resonance' ? 'star' : project.id === 'ok-kes' ? 'kes' : project.id === 'ok-end-field' ? 'end' : project.id === 'ok-gf2' ? 'gf2' : project.id === 'ok-duet-night-abyss' ? 'dna' : project.id === 'ok-bd2' ? 'bd2' : project.id === 'ok-manager' ? 'manager' : isFramework ? 'framework' : 'app';
+  const key = project.id === 'ok-kibo' ? 'kibo' : project.id === 'ok-ap' ? 'ap' : project.id === 'ok-onmyoji' ? 'onmyoji' : project.id === 'ok-nte' ? 'nte' : project.id === 'ok-star-resonance' ? 'star' : project.id === 'ok-kes' ? 'kes' : project.id === 'ok-end-field' ? 'end' : project.id === 'ok-gf2' ? 'gf2' : project.id === 'ok-duet-night-abyss' ? 'dna' : project.id === 'ok-bd2' ? 'bd2' : project.id === 'ok-manager' ? 'manager' : isFramework ? 'framework' : 'app';
   const localized = name => t[name] || (locale.autoTranslated ? simplifiedToTraditional(copy['zh-CN'][name]) : copy.en[name]);
   const [titleA, titleB] = localized(`${key}Title`).split('\n');
   return { key, eyebrow: localized(`${key}Eyebrow`), titleA, titleB, lead: localized(`${key}Lead`) };
@@ -1078,7 +1086,7 @@ function documentShell({ title, description, project, locale, body, destination 
     '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: project.name, description, url: canonical,
     inLanguage: locale.code, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Windows',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    license: 'https://www.gnu.org/licenses/agpl-3.0.html',
+    license: project.id === 'ok-kibo' ? 'https://github.com/KaCarl19/ok-kibo/blob/main/LICENSE' : 'https://www.gnu.org/licenses/agpl-3.0.html',
     ...(project.state.meta?.release && project.state.meta.release !== '—' ? { softwareVersion: project.state.meta.release } : {}),
     ...(downloadUrl ? { downloadUrl } : {}),
     ...(socialImage ? { image: socialImage } : {}),
@@ -1118,7 +1126,7 @@ function documentShell({ title, description, project, locale, body, destination 
   <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="${asset(`site.css?v=${assetHashes.css}`)}">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
   </head><body>${header(project, locale, destination, currentUrl)}${tagMirrorChyanLinks(body)}
-  <footer class="site-footer"><div class="container footer-row"><span>${t.footer}</span><div class="footer-links"><a class="github-link" href="https://github.com/${project.github}">${githubIcon(project, currentUrl)}GitHub</a><a href="${allProjectsUrl}">${t.allProjects}</a></div></div></footer>
+  <footer class="site-footer"><div class="container footer-row"><span>${project.id === 'ok-kibo' ? '<a href="https://github.com/KaCarl19/ok-kibo/blob/main/LICENSE">Apache 2.0 + Commons Clause + Additional Terms</a>' : t.footer}</span><div class="footer-links"><a class="github-link" href="https://github.com/${project.github}">${githubIcon(project, currentUrl)}GitHub</a><a href="${allProjectsUrl}">${t.allProjects}</a></div></div></footer>
   <script src="${asset(`site.js?v=${assetHashes.js}`)}" defer></script></body></html>`;
 }
 
@@ -1193,7 +1201,7 @@ function landingPage(project, locale, meta, faq = null) {
   const mirrorSources = (meta.mirrors || []).map(link => `<a class="download-source" target="_blank" rel="noopener" href="${escapeHtml(link.url)}" data-download-source="mirror"><span class="download-source-icon mirror" aria-hidden="true">${escapeHtml([...link.label][0] || '↓')}</span><span class="download-source-text"><strong>${escapeHtml(link.label)}</strong><small>国内镜像 · 在新页面打开</small></span><span class="download-source-action" aria-hidden="true">↗</span></a>`).join('');
   // When the release carries a risk warning, the dialog opens on a confirmation
   // step and only reveals the download sources after the visitor accepts it.
-  const releaseWarning = meta.releaseWarning || '';
+  const releaseWarning = meta.releaseWarning || (project.id === 'ok-kibo' ? project.fallbackMetadata.releaseWarning : '');
   const warningStep = releaseWarning ? `<div class="download-warning" data-download-warning role="alert">
         <div class="download-warning-body"><span class="download-warning-icon" aria-hidden="true">!</span><p>${releaseWarning.split('\n').map(escapeHtml).join('<br>')}</p></div>
         <div class="download-warning-actions"><button class="button" type="button" data-download-chooser-close>取消</button><button class="button primary" type="button" data-download-warning-confirm>我已了解风险，继续下载</button></div>
