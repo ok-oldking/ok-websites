@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-ap">
   <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap-zh-tw.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-ap — 藍色星原：旅謠 · 視覺自動化 · Windows">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="開發指南 · 开发 · ok-ap · 繁體中文"><meta name="twitter:description" content="本專案基於 ok-script。應用配置集中在 src/config.py ，任務與 Tab 均在此註冊。 Python 模組 — ok-ap 繁體中文文件"><meta name="twitter:image" content="https://ok-script.com/assets/social/ok-ap-zh-tw.png"><meta name="twitter:image:alt" content="ok-ap — 藍色星原：旅謠 · 視覺自動化 · Windows">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"開發指南 · 开发 · ok-ap · 繁體中文","description":"本專案基於 ok-script。應用配置集中在 src/config.py ，任務與 Tab 均在此註冊。 Python 模組 — ok-ap 繁體中文文件","url":"https://ok-script.com/ok-ap/zh-TW/docs/dev/development/","inLanguage":"zh-TW","dateModified":"2026-12-18T17:13:43+08:00","image":"https://ok-script.com/assets/social/ok-ap-zh-tw.png","author":{"@type":"Organization","name":"ok-ap","url":"https://github.com/longer-sausage/ok-ap"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-ap","item":"https://ok-script.com/ok-ap/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://ok-script.com/ok-ap/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"開發指南","item":"https://ok-script.com/ok-ap/zh-TW/docs/dev/development/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"開發指南 · 开发 · ok-ap · 繁體中文","description":"本專案基於 ok-script。應用配置集中在 src/config.py ，任務與 Tab 均在此註冊。 Python 模組 — ok-ap 繁體中文文件","url":"https://ok-script.com/ok-ap/zh-TW/docs/dev/development/","inLanguage":"zh-TW","dateModified":"2026-12-19T23:43:34+08:00","image":"https://ok-script.com/assets/social/ok-ap-zh-tw.png","author":{"@type":"Organization","name":"ok-ap","url":"https://github.com/longer-sausage/ok-ap"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-ap","item":"https://ok-script.com/ok-ap/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://ok-script.com/ok-ap/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"開發指南","item":"https://ok-script.com/ok-ap/zh-TW/docs/dev/development/"}]}]}</script>
 
   <link rel="icon" href="../../../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../../../assets/site.css?v=df803d22ad">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -50,7 +50,7 @@
 </tr>
 <tr>
 <td><code>src/config.py</code></td>
-<td>在框架初始化前安裝視窗捕獲和時間戳補丁，配置視窗、OCR、模板匹配、任務與 Tab</td>
+<td>在框架初始化前安裝語言、視窗捕獲和時間戳補丁，配置視窗、OCR、模板匹配、任務與 Tab</td>
 </tr>
 <tr>
 <td><code>cloud/browser.py</code></td>
@@ -79,6 +79,10 @@
 <tr>
 <td><code>src/core/config_migration.py</code></td>
 <td>配置鍵遷移工具（改鍵名時使用，防丟使用者配置）</td>
+</tr>
+<tr>
+<td><code>src/core/i18n.py</code></td>
+<td>模組化 UI 翻譯源（<code>i18n_src/*.json</code>）校驗、格式化與純標準庫 <code>.mo</code> 編譯器（本地啟動/測試按 <code>mtime</code> 自動編）</td>
 </tr>
 <tr>
 <td><code>src/core/game_window.py</code></td>
@@ -134,7 +138,7 @@
 </tr>
 <tr>
 <td><code>src/image/</code></td>
-<td>影像演算法：<code>rotated_template</code>（旋轉模板匹配）、<code>stability</code>（影像指紋）、<code>frame_processes</code>、<code>hsv_config</code>、<code>button_detector</code>（固定 Box 按鈕檢測，無 OCR）、<code>glow_target_detector</code>（可射擊光圈，HSV+圓弧擬合）、<code>treasure_band_detector</code>（開鎖顏色帶，HSV+連通域）、<code>rhythm_detector</code>（音遊音符及長條頭尾）、<code>jenga_detector</code>（祖贊卡之梯的懸掛圖騰與塔頂）</td>
+<td>影像演算法：<code>rotated_template</code>（旋轉模板匹配）、<code>stability</code>（影像指紋）、<code>frame_processes</code>、<code>hsv_config</code>、<code>button_detector</code>（固定 Box 按鈕檢測，無 OCR）、<code>glow_target_detector</code>（可射擊光圈，HSV+圓弧擬合）、<code>treasure_band_detector</code>（開鎖顏色帶，HSV+連通域）、<code>rhythm_detector</code>（音遊音符及長條頭尾）、<code>jenga_detector</code>（祖贊卡之梯的懸掛圖騰與塔頂）、<code>kibo_pair_detector</code> 和 <code>kibo_pair_solver</code>（奇波好夥伴的棋盤識別和配對規劃）</td>
 </tr>
 <tr>
 <td><code>src/yolo/</code></td>
@@ -146,7 +150,7 @@
 </tr>
 <tr>
 <td><code>src/home/</code></td>
-<td><a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/dev/home_refactor.md">家園操作與排程</a>。收菜、孵化、背包、建築導航、生產面板、庫存快照、物品規劃、批次排程、裝備鍛造和共用 OCR。每次執行由宿主任務提供取幀、輸入和活躍時間</td>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/docs/dev/home_refactor.md">家園操作與排程</a>。收菜、孵化、背包、建築導航、生產面板、庫存快照、物品規劃、批次排程、裝備鍛造和共用 OCR。每次執行由宿主任務提供取幀、輸入和活躍時間</td>
 </tr>
 <tr>
 <td><code>src/home/orders/</code></td>
@@ -241,6 +245,10 @@
 <td>孵化樁的蛋格位置、特殊標誌、佔用與選中狀態、捲軸和星結卡用量區域</td>
 </tr>
 <tr>
+<td><code>src/image/raid_notice.py</code></td>
+<td>識別左側「危機討伐」通知的倒計時，供孵化樁和種子小鋪共用</td>
+</tr>
+<tr>
 <td><code>src/data/lang/</code></td>
 <td><code>assets/lang/*.json</code> 的讀取器</td>
 </tr>
@@ -281,12 +289,28 @@
 <td><strong>OCR 匹配文本</strong>（不是 UI 文案）</td>
 </tr>
 <tr>
-<td><code>i18n/</code></td>
-<td>gettext 目錄（<strong>UI 文案</strong>）</td>
+<td><code>i18n_src/</code></td>
+<td>模組化 <strong>UI 文案</strong>源目錄（按功能分 JSON，同文件聚合多語言，不隨發版打包）</td>
 </tr>
 <tr>
-<td><code>scripts/</code> <code>tools/</code></td>
-<td>語言同步、PO 修復、lang 型別樁生成、更新 CDN 下載、地圖和家園資產提取等工具</td>
+<td><code>i18n/</code></td>
+<td>編譯產物目錄（<code>i18n/*/LC_MESSAGES/ok.mo</code>，已忽略入庫，由本地啟動或 CI 從 <code>i18n_src/</code> 生成）</td>
+</tr>
+<tr>
+<td><code>scripts/release/</code></td>
+<td>釋出流程專用指令碼，生成和核對 <code>requirements.txt</code>，通過 Git 鉤子同步更新倉庫的檔案路徑</td>
+</tr>
+<tr>
+<td><code>tools/</code></td>
+<td>開發與維護工具，包括資源提取、OCR 型別樁生成、模型訓練和日誌診斷。CI 也可直接呼叫這些工具</td>
+</tr>
+<tr>
+<td><code>tools/i18n.py</code></td>
+<td><a href="#i18n">UI 翻譯維護</a>的命令列入口，掃描文案、格式化、校驗、編譯和修復譯文</td>
+</tr>
+<tr>
+<td><code>tools/restore_log_screenshots.py</code></td>
+<td>從去重日誌包<a href="#%E6%81%A2%E5%A4%8D%E6%97%A5%E5%BF%97%E6%88%AA%E5%9B%BE">恢復截圖</a>，根據標註資訊重繪識別框</td>
 </tr>
 <tr>
 <td><code>tools/extract_home.py</code></td>
@@ -338,7 +362,7 @@
 兩次取幀間隔達到 1.5 秒時重新計時，防止漏掉兩幀之間的彈窗。
 小月卡通過卡框頂部的寶石識別。每幀先看“獲得”彈窗，彈窗仍在就重試關閉。僅當小月卡仍可見時才補點卡框底部。
 動畫自行結束時，導航也能直接識別“獲得”彈窗。等待期間沿用導航的總超時。</p>
-<p>“牽絆提升”可能遮住任意頁面。<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/image/bond_level_up.py">識別器</a>檢查藍色等級條、
+<p>“牽絆提升”可能遮住任意頁面。<a href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/src/image/bond_level_up.py">識別器</a>檢查藍色等級條、
 新舊等級之間的雙箭頭和底部關閉提示的筆畫，不依賴區服文案、角色立繪或“前往檢視”按鈕。
 導航優先處理遮擋，只點底部空白處。新幀仍顯示同類彈窗時至少間隔 0.5 秒重試，
 關閉後重新識別當前頁面。超級佇列也會在<a href="../super_queue/#%E5%A4%B1%E8%B4%A5%E9%87%8D%E8%AF%95%E4%B8%8E%E8%B7%B3%E8%BF%87">成員異常後</a>檢查這種彈窗。</p>
@@ -587,14 +611,14 @@ uv run --locked python -m unittest discover -s tests -p &quot;test_home*.py&quot
 普通生產、裝備製作和採集的詳情頁分別有自己的建築位置。
 手動請求、自動補貨和訂單共用 <code>ProductionPanel.start_batch()</code> 核驗配方、選料、數量和新增槽位。
 點選前持久化待核對數量，確認後標記為製作中。批次入包前不重複開工。
-同一輪能並行的槽位統一收集和掃描。詳見<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/dev/home_refactor.md">家園操作與排程</a>。</p>
+同一輪能並行的槽位統一收集和掃描。詳見<a href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/docs/dev/home_refactor.md">家園操作與排程</a>。</p>
 <p>生產任務在同一幀核對建築和佇列。工作臺與防具臺共用貼圖，詳情頁按生產型別區分佈局。
 風銅、閃錫、鏡鐵、空鐵礦場也共用貼圖，列表只能定位候選格，詳情頁還要核對採集清單的首項。
 收穫圖示有時顯示副產物，無法據此判斷礦種。</p>
 <p>終端「道具」頁指定星級時按常規背包物品 ID 下單。<code>ITEM_RECIPES</code> 關聯可生產的常規物品和配方，不同星級各佔一項。
 <code>TERMINAL_RECIPES</code> 另為多星級配方提供高、低品質優先兩種請求。
 <code>FOOD_PRIORITIES</code> 記錄遊戲選料方向，<code>output_ids</code> 將請求對映到可核銷的實際成品。
-不限星級的請求鍵不進入背包、庫存差值或看板。選料和核銷規則見<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/dev/home_refactor.md#%E9%A3%9F%E7%89%A9%E6%98%9F%E7%BA%A7%E4%B8%8E%E9%80%89%E6%96%99">家園終端</a>。
+不限星級的請求鍵不進入背包、庫存差值或看板。選料和核銷規則見<a href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/docs/dev/home_refactor.md#%E9%A3%9F%E7%89%A9%E6%98%9F%E7%BA%A7%E4%B8%8E%E9%80%89%E6%96%99">家園終端</a>。
 <code>CRAFTS_BY_BUILDING</code> 按建築和配方 ID 去重，供生產面板核對候選卡片。
 從 <code>RECIPES_BY_ID</code> 提取配方時請檢查建築對映、頁籤、品質控制元件、每次產量和物品譯名。
 同圖物品需要額外核對星級或原料。鍛造掉落和建築等其他型別不進入 <code>ITEM_RECIPES</code>。</p>
@@ -776,7 +800,9 @@ GUI 讀取任務釋出的 <code>Progress</code> 快照。地圖、報告和工�
 <h3 id="路線導航與型別擴充套件">路線導航與型別擴充套件</h3>
 <p>所有路線由 <code>SuperQueueTask</code> 接入遊戲執行器。在「路線管理」中選中路線，
 點選「開啟路線目錄」，即可找到 <strong><code>user_data/route/&lt;路线目录&gt;/meta.py</code></strong>。
-每條路線獨立配置，兩個同為 <code>shiny</code> 的目錄可以使用完全不同的排程器。</p>
+內建刷閃識別確認後先暫停執行器，隨後將已標註並遮擋 UID 的通知圖儲存到
+<code>user_data/reports/shiny/</code>，只保留最近 12 張。普通路線暫停不會留圖，儲存失敗不影響暫停和原有通知。</p>
+<p>每條路線獨立配置，兩個同為 <code>shiny</code> 的目錄可以使用完全不同的排程器。</p>
 <p>路線按目錄名引用。每項啟動時重新載入並建立獨立排程器。
 預設順序排程器在子路線之間讓位。覆蓋 <code>run()</code> 的策略自行決定何時讓位。
 管理頁試跑只執行當前路線一次。連續執行、插隊、冷卻和重試見<a href="../super_queue/">超級佇列實現說明</a>。</p>
@@ -982,7 +1008,7 @@ OpenCV 定位單個清晰圖示，在同一位置核對藍紫主體、粉耳和�
 刷閃與巡遊各自維護 <code>ShinyConfirmation</code>。小地圖和野外分別確認，當前幀須與前兩次有效掃描之一在同一檢視命中，
 間隔不超過 0.65 秒。按 960×540 參考座標計算，
 右耳位移上限為小地圖 16 畫素、野外 48 畫素。
-詳見<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/dev/shiny.md">訓練、回放與標註約定</a>。</p>
+詳見<a href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/docs/dev/shiny.md">訓練、回放與標註約定</a>。</p>
 <h4 id="路線儲存格式-v3">路線儲存格式 V3</h4>
 <p><code>src/route/store.py</code> 只讀寫 V3。
 每條路線佔用 <code>user_data/route/</code> 下的一個目錄，目錄名是任務儲存的選擇。
@@ -1062,7 +1088,7 @@ OpenCV 定位單個清晰圖示，在同一位置核對藍紫主體、粉耳和�
 例如 <code>starborn.py</code> 中的 <code>Starborn</code>。
 <code>CharFactory</code> 啟動時發現這些類。角色管理的下拉框、
 新繫結和戰鬥例項化共用這份名單，類名作為跨語言的穩定標識寫入 JSON。
-在角色類上宣告中文 <code>display_name</code> 屬性並補齊六種語言的 gettext 翻譯。
+在角色類上宣告中文 <code>display_name</code> 屬性並補齊五種語言的 gettext 翻譯。
 如果舊模板繫結的角色缺少內建專屬類，「全部模板」仍顯示原繫結，
 預設戰鬥使用 <code>BaseChar</code>。使用者可以直接在模板所在行編輯並儲存新的繫結，
 當前隊伍中使用同一 UUID 的槽位會同步更新。
@@ -1210,6 +1236,23 @@ OpenCV 定位單個清晰圖示，在同一位置核對藍紫主體、粉耳和�
 遷移已有打法時，把戰前直接賦給 <code>combat.scheduler</code> 的例項改為在
 <code>META[&quot;scheduler&quot;]</code> 中配置類或工廠。移除排程方法原有的 <code>combat</code> 形參，
 方法內通過 <code>self.combat</code> 訪問當前戰鬥。</p>
+<h3 id="自動閃避與彈反">自動閃避與彈反</h3>
+<p>在「自動戰鬥」中分別設定紅光閃避與黃光彈反。兩項預設關閉，僅在戰鬥排程期間生效。
+排程器可通過 <code>CombatPolicy(auto_dodge=False, auto_parry=True)</code> 指定只彈反。
+每項獨立解析，<code>None</code> 繼承宿主設定，<code>True</code> 強制開啟，<code>False</code> 強制關閉。
+兩項都關閉時不啟動監控。兩色同幀出現時，優先響應已啟用的紅光。</p>
+<p>監控執行緒直接發鍵。只有啟用事件收集（<code>CombatPolicy.collect_events=True</code>）時，
+對應的 <code>combat.flash_red</code> 或 <code>combat.flash_yellow</code> 才會在發鍵成功後進入事件佇列。
+關閉事件收集時，監控執行緒仍會發送彈反輸入，自定義排程器不應等待這兩種事件。
+事件表示輸入已傳送，不能證明遊戲內防禦成功。
+<code>DefaultScheduler</code> 繼續當前連招，只有宣告 <code>preempt_on_parry = True</code> 的角色會因黃光在檢查點讓出行動。
+遊戲取消的動作不會自動重試。</p>
+<p>自定義排程器用 <code>with combat.preempt_perform_on_flash() as preempted:</code> 包裹動作時，
+預設兩色都可搶佔。傳入 <code>dodge=False, parry=True</code> 可只允許黃光打斷動作，不影響發鍵和事件。
+使用 <code>from src.combat.combat_events import FlashDefensePreempted</code> 匯入異常。
+<code>src.combat</code> 未匯出該異常。
+在上下文外捕獲 <code>FlashDefensePreempted</code>，按需在動作返回後檢查 <code>preempted.is_set()</code>，
+由排程器決定如何恢復。原有動作保護和 <code>allow_preempt</code> 仍然生效。</p>
 <h3 id="自定義戰鬥後設資料">自定義戰鬥後設資料</h3>
 <p>預設方案直接使用 <code>src/combat/meta.py</code> 的 <code>META</code>。
 自定義方案使用 <code>user_data/combat/&lt;目录名&gt;/meta.py</code>。「戰鬥方案」把所選目錄名寫入
@@ -1264,9 +1307,19 @@ META = {
 <p><code>AutoPickupTask</code> 先定位唯一的 F 提示，再在同一行匹配已啟用類別的圖示。每次按 F 前都會重新檢查選中行，所以相鄰的兩個同名礦物可以依次採集。</p>
 <p>普通拾取通過 OCR 讀取互動名稱，同時檢查 <code>assets/lang/resource_gathering.json</code> 中的內建規則和使用者的拾取黑名單。挖礦、砍樹只在各自的黑名單有規則時讀取名稱。自定義正則支援換行、逗號和頓號分隔。需要讀取名稱時，識別不清或規則無效會跳過當前目標。</p>
 <h2 id="小遊戲觸發任務">小遊戲觸發任務</h2>
-<p>祖贊卡之梯、音遊和寶箱開鎖共用一個觸發任務 <code>AutoMinigameTask</code>。
+<p>祖贊卡之梯、音遊、寶箱開鎖和奇波好夥伴共用一個觸發任務 <code>AutoMinigameTask</code>。
 該任務的 <code>run()</code> 讀取一幀遊戲畫面，只檢查設定中已開啟的玩法。
 識別到對應介面後，任務在本次呼叫中持續處理後續幀。玩法結束或前臺視窗改變時，把執行權交還給框架。</p>
+<h2 id="奇波好夥伴">奇波好夥伴</h2>
+<p>玩家手動開始挑戰。任務識別計時條、重置按鈕和棋盤，並用同一幀的標題或剩餘數量標籤確認玩法。
+<code>KiboPairDetector</code> 以木色底板定位格子，區分白牌、懸停牌和已選中的青綠條紋牌。
+<code>plan_all</code> 規劃兩次轉彎內可連通的同圖案對。未知牌只參與擋路。
+點選前從新幀檢查選中態、可連通性和格子位置。消除後核對剩餘佈局，發生重排就重新規劃。</p>
+<p>盤面連續 2.4 秒無解時，只有所有圖案識別完整、每類都是偶數且右下角數量一致，才允許嘗試重開。
+預設只把棋盤區域儲存到 <code>screenshots/kibo_reset_*.png</code>，儲存後重新核對。
+設定 <code>_最大重置次数</code> 為 0 可停用重開。
+無法確認新局、反覆點選無效或超時時停止當前會話。檢查畫面後，重新啟用「自動小遊戲」可繼續。
+圖案維護和迴歸檢查見倉庫中的 <code>assets/kibo_pair/README.md</code>。</p>
 <h2 id="花瓣音遊-自動演奏">花瓣音遊：自動演奏</h2>
 <p>在「觸發任務 → 自動小遊戲」的設定裡開啟「音遊」，並啟用「自動小遊戲」。
 指令碼執行時，在遊戲前臺按 F 進入花瓣音遊，
@@ -1763,12 +1816,15 @@ box = detector.find(frame, roi)  # 命中的帧坐标 Box，可直接 click()
 才按下一节加迁移表。</p>
 </blockquote>
 <h3 id="调试任务只在-debug-模式露面">调试任务只在 debug 模式露面</h3>
-<p>框架的任务列表和计划任务页（<code>TasksPage</code> / <code>ScheduleTaskTab</code>）都会用
-<code>getattr(task, &#39;visible&#39;, True)</code> 过滤，所以纯调试任务在 <code>__init__</code> 里写：</p>
+<p>框架的普通任务列表（<code>TasksPage</code>）用 <code>getattr(task, &#39;visible&#39;, True)</code> 过滤。
+计划任务页（<code>ScheduleTaskTab</code>）独立按 <code>support_schedule_task</code> 筛选，当前支持「一键日常」和「超级队列」。
+纯调试任务保留默认的 <code>support_schedule_task=False</code>，在 <code>__init__</code> 里写：</p>
 <pre><code class="language-python"># self.debug 來自 executor.debug，執行 main_debug.py 時為 True
 self.visible = self.debug
 </code></pre>
-<p>正式业务任务<strong>不要</strong>设 <code>visible</code>，任何模式下都应可见。当前按此约定归类的调试任务是
+<p>普通业务任务沿用默认的 <code>visible=True</code>。
+超级队列和手动制作有独立管理页，宿主设置 <code>visible=False</code>。
+当前按上述约定归类的调试任务是
 <code>TestScreenshotTask</code>、<code>TestInteractionTask</code>、<code>TestTreasureBandTask</code>、<code>TestUINavigateTask</code>、<code>TestTeleportTask</code>。</p>
 <p>两条契约都由 <code>tests/test_task_config_visibility.py</code> 固化，改配置项时会被它挡住。</p>
 <h2 id="配置键迁移">配置键迁移</h2>
@@ -1779,27 +1835,124 @@ self.visible = self.debug
 <p><code>BaseGameTask.load_config</code> 会沿 MRO 收集所有迁移表并执行，详见 <code>src/core/config_migration.py</code>。
 完整的改键名流程（含 i18n 与文档同步）见 <code>AGENTS.md</code>。</p>
 <h2 id="i18n">i18n</h2>
+<p>语言列表由 <code>src/core/i18n.py</code> 的 <code>SUPPORTED_LOCALES</code> 定义，界面、OCR 和同步工具共用。
+<code>src/patches/language_patch.py</code> 在加载 Qt 翻译前同步框架的语言枚举和设置页名称。
+旧设置中的已移除语言按系统设置处理。若系统语言也已移除，则回退到简体中文。
+修改列表后，同步更新发布流程中的语言检查并验证设置页的语言切换。</p>
 <p>本项目有<strong>两条互不混用</strong>的翻译链路：</p>
-<p><strong>UI 文案</strong>：代码用 <code>self.tr(&quot;中文&quot;)</code>，msgid 写入 <code>i18n/*/LC_MESSAGES/ok.po</code>，
-再编译 <code>.mo</code>：</p>
-<pre><code class="language-bash">python tools/task_i18n_helper.py compile --i18n i18n  # 編譯全部 .mo
-python tools/task_i18n_helper.py check --i18n i18n    # 重複時退出碼為 1
-python scripts/validate_all.py                      # 編譯並檢查空 msgstr
+<p><strong>UI 文案</strong>：代码用 <code>self.tr(&quot;中文&quot;)</code>，按模块写入 <code>i18n_src/&lt;模块&gt;.json</code>（单文件聚合
+<code>zh_TW</code> / <code>en_US</code> / <code>ja_JP</code> / <code>ko_KR</code>，<code>zh_CN</code> 默认等于键名可省略）。
+编译后的 <code>i18n/*/LC_MESSAGES/ok.mo</code> 不提交到 Git。本地启动应用和跑单测会按修改时间自动编译。
+若旧工具清空了某种语言的译文，即使 <code>ok.mo</code> 比源文件新，启动时也会根据源文件恢复。
+GitHub Actions 发布（<code>sync</code> 与 <code>build</code>）和 PR 测试会自动校验并编译。</p>
+<p>每个 <code>msgid</code> 只收录一次，按定义它的功能归类。其他页面引用同一文案时复用原条目。
+例如超级队列也能选择「使用元素石炉转换」，这个配置项和其他家园订单选项一起放在 <code>home.json</code>。</p>
+<table>
+<thead>
+<tr>
+<th>文案来源</th>
+<th><code>i18n_src/</code> 模块</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>通用按钮、运行状态、任务基类和窗口截图提示</td>
+<td><code>common.json</code></td>
+</tr>
+<tr>
+<td>账号切换、多账户设置与任务配置覆盖</td>
+<td><code>account.json</code></td>
+</tr>
+<tr>
+<td>云游戏浏览器设置、登录与串流恢复</td>
+<td><code>cloud.json</code></td>
+</tr>
+<tr>
+<td>按键映射设置</td>
+<td><code>key_mapping.json</code></td>
+</tr>
+<tr>
+<td>角色头像与模板管理</td>
+<td><code>character.json</code></td>
+</tr>
+<tr>
+<td>战斗方案与自动战斗</td>
+<td><code>combat.json</code></td>
+</tr>
+<tr>
+<td>一键日常、每日收菜、委托与汇总</td>
+<td><code>daily.json</code></td>
+</tr>
+<tr>
+<td>源千代活动</td>
+<td><code>chiyo.json</code></td>
+</tr>
+<tr>
+<td>家园日常、终端、库存、订单与生产</td>
+<td><code>home.json</code></td>
+</tr>
+<tr>
+<td>路线录制与回放、路线与巡游共用的子路线编辑和导航提示</td>
+<td><code>route.json</code></td>
+</tr>
+<tr>
+<td>巡游地图、飞行、途径点编辑和巡游报告</td>
+<td><code>patrol.json</code></td>
+</tr>
+<tr>
+<td>队列方案、成员、定时与调度</td>
+<td><code>super_queue.json</code></td>
+</tr>
+<tr>
+<td>创意工坊、投稿与安装</td>
+<td><code>workshop.json</code></td>
+</tr>
+<tr>
+<td>自动收集、小游戏等触发任务及其调参项</td>
+<td><code>trigger.json</code></td>
+</tr>
+<tr>
+<td>开发测试任务</td>
+<td><code>debug.json</code></td>
+</tr>
+<tr>
+<td><a href="#%E5%90%8C%E6%AD%A5%E6%B8%B8%E6%88%8F%E6%96%87%E6%9C%AC">从游戏表同步</a>的角色名、物品名、地图名等</td>
+<td><code>game_text.json</code></td>
+</tr>
+</tbody></table>
+<h3 id="维护-ui-翻译">维护 UI 翻译</h3>
+<p>在仓库根目录运行 <code>tools/i18n.py</code>。新增文案时先扫描任务名称、配置和 <code>self.tr()</code> 中的字符串常量。
+<code>--missing</code> 只列出尚未收录的文案。按上表把译文补到对应模块，再格式化和编译。</p>
+<pre><code class="language-powershell">uv run --locked python tools/i18n.py scan --missing `
+    --task src/tasks/onetime/daily_task.py
+uv run --locked python tools/i18n.py format
+uv run --locked python tools/i18n.py compile --strict-format
 </code></pre>
-<p>新增文案时，先用 <code>scan</code> 把该进 <code>.po</code> 的字符串列出来，避免漏翻：</p>
-<pre><code class="language-bash">python tools/task_i18n_helper.py scan --task src/tasks/onetime/daily_task.py
+<ul>
+<li><code>check --strict-format</code> 检查 JSON 语法、重复键、语言代码、空译文、排序和格式。
+提交钩子和 PR 检查使用此命令，无需写入文件。</li>
+<li><code>format</code> 先校验所有模块的内容，再统一排序、缩进和换行。任一模块校验失败时，所有源文件保持原样。</li>
+<li><code>compile</code> 校验翻译内容并编译全部语言。PR 测试和发布时加 <code>--strict-format</code>，
+格式检查失败时不写入 <code>ok.mo</code>。</li>
+<li><code>repair</code> 默认仅在本地统计疑似语言错用的词条。
+加 <code>--apply --local-only</code> 可用 OpenCC 修复简繁中文并重新编译。
+本地修复和在线翻译都跳过 <code>game_text.json</code>，其中的官方名称通过<a href="#%E5%90%8C%E6%AD%A5%E6%B8%B8%E6%88%8F%E6%96%87%E6%9C%AC">同步游戏文本</a>更新。
+写回后用 <code>git diff -- i18n_src</code> 复核专有名词和占位符。</li>
+</ul>
+<pre><code class="language-powershell">uv run --locked python tools/i18n.py repair
+uv run --locked python tools/i18n.py repair --apply --local-only
 </code></pre>
-<p><strong>OCR 匹配文本</strong>：放进 <code>assets/lang/&lt;模块&gt;.json</code>，每 key 下 6 种语言节点，
-代码用 <code>self.lang.&lt;模块&gt;.&lt;key&gt;</code> 读取。</p>
-<p>其它相关工具：</p>
-<pre><code class="language-bash"># 重新生成 src/data/lang/_lang_typed.py 型別樁
-uv run --locked python tools/gen_lang_stubs.py
-
-# 補全 assets/lang/*.json 缺失語言（--dry-run 可預覽）
-python scripts/lang_fill_missing.py
-
-# 修復 .po 中語言寫錯的條目
-python tools/repair_po_locales.py --apply
+<p>如需同时修复日文和韩文，可运行
+<code>uv run --locked --with deep-translator python tools/i18n.py repair --apply</code>。
+这会把相应候选词条的简中原文发给 Google 翻译。</p>
+<p>调试版「诊断 → 开发者」中的「生成i18n文件」和「编译i18n文件」
+都会从 <code>i18n_src/</code> 重新编译全部语言，忽略旧的 <code>.po</code> 文件。
+「生成i18n文件」还会在资源管理器中定位输出目录。
+缺少翻译源或校验失败时会提示错误并保留已有译文。</p>
+<h3 id="维护-ocr-匹配文本">维护 OCR 匹配文本</h3>
+<p>OCR 匹配文本放在 <code>assets/lang/&lt;模块&gt;.json</code>，每个键包含 5 种语言节点，
+代码用 <code>self.lang.&lt;模块&gt;.&lt;key&gt;</code> 读取。按游戏原文核对各语言的匹配规则，
+改动简中规则后用以下命令重新生成 <code>src/data/lang/_lang_typed.py</code> 类型桩。</p>
+<pre><code class="language-powershell">uv run --locked python tools/gen_lang_stubs.py
 </code></pre>
 <h3 id="同步游戏文本">同步游戏文本</h3>
 <p>在仓库根目录运行。默认核对三服，不修改项目文件。
@@ -1815,13 +1968,13 @@ uv run --locked python -m unittest discover -s tests -p test_game_text.py
 <code>words</code> 按标题定位，保留完整的有符号文本 ID。
 缺少原文、装备引用变化或同一简中名对应不同译名时，先核对差异再同步。</p>
 <ul>
-<li>UI 名称写入 <code>i18n/&lt;语言&gt;/LC_MESSAGES/ok.po</code> 并编译 <code>ok.mo</code>。保留配置键和简中原文。
+<li>UI 名称同步写入 <code>i18n_src/game_text.json</code>（已有词条按原模块原地更新）并编译 <code>ok.mo</code>。保留配置键和简中原文。
 配方和分品质成品分别对照。例如台服「奶香薯泥」的配方叫「乳香薯泥」，成品有「普通奶香薯泥」。
 日服种子商店选项去掉「普通の」，背包中的种子保留完整品质名。</li>
 <li>地区、普通传送点和家园路牌分别使用 <code>world_area</code>、<code>world_filter_mark</code> 和 <code>world_borthpos</code>。
 OCR 文件只自动写入 <code>assets/lang/map_names.json</code> 对应语言的 <code>string</code>。
 其他 OCR 规则逐语言核对，遇到不匹配时会指出模块和键名。
-手工修正规则时保留已验证的 OCR 字形。改动简中规则后重新运行 <code>tools/gen_lang_stubs.py</code>。</li>
+手工修正规则时保留已验证的 OCR 字形，按<a href="#%E7%BB%B4%E6%8A%A4-ocr-%E5%8C%B9%E9%85%8D%E6%96%87%E6%9C%AC">维护 OCR 匹配文本</a>更新类型桩。</li>
 <li><code>tests/fixtures/{cn,jp,tw}_ocr.json</code> 记录版本及各服可见文本。动态提示填入示例数量和道具名，
 按键提示去除按键标签。更换星结卡和资源完整性检查是不能自动确认的反例。
 测试无需联网，本地有对应缓存时还会从原表重新核对名称和样本。</li>
@@ -1836,7 +1989,7 @@ OCR 文件只自动写入 <code>assets/lang/map_names.json</code> 对应语言�
 <code>btnStartCultivation</code> 包含直径 96 的圆钮和独立的重置键。画面缩放到 800×450 后，
 国服截图的启行圆心约为 (580, 289)，日服截图约为 (580, 319)。
 日服客户端切换简中后仍会沿用日服布局。
-<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/image/chiyo.py">识别器</a>按当前帧定位圆钮，首次引导也复用该坐标。
+<a href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/src/image/chiyo.py">识别器</a>按当前帧定位圆钮，首次引导也复用该坐标。
 以下命令可复验两种布局和三服文本。</p>
 <pre><code class="language-powershell">uv run --locked python -m unittest tests.test_chiyo_task tests.test_game_text
 </code></pre>
@@ -1873,6 +2026,13 @@ OCR 另外接受「急熾之禦」和「千錘百錬」等字形。</li>
 </blockquote>
 <p>写视觉/任务逻辑的测试时用框架的 <code>TaskTestCase</code> + <code>set_image()</code>（静态图驱动），
 它可以断言&quot;识别结果&quot;与&quot;决策方向&quot;，但不能断言真实输入效果。</p>
+<h3 id="恢复日志截图">恢复日志截图</h3>
+<p>对于包含 <code>screenshots_dedup_info.json</code> 的日志包，在仓库根目录运行以下命令。</p>
+<pre><code class="language-powershell">uv run --locked python tools/restore_log_screenshots.py logs/example.zip
+</code></pre>
+<p>默认解压到日志包旁的 <code>example_restored/</code>，按原文件名补齐重复截图，并根据
+<code>_boxes.json</code> 重绘 <code>_boxed.png</code>。第二个位置参数可指定输出目录，
+<code>--no-rebuild-boxed</code> 可跳过重绘。</p>
 <h2 id="运行">运行</h2>
 <pre><code class="language-bash">uv sync
 uv run python main.py          # Release
@@ -1947,6 +2107,6 @@ China 支持 Mirror 酱和 GitHub，无 CDK 时可从 GitHub 下载。Global 只
 <li>新增任務類必須註冊進 <code>src/config.py</code>，否則 UI 中不可見。</li>
 <li>任務/配置相關文件與程式碼同步更新。</li>
 </ul>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/dev/development.md"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月19日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#架構" style="margin-left:0px">架構</a><a href="#目錄職責" style="margin-left:10px">目錄職責</a><a href="#頁面導航與載入" style="margin-left:0px">頁面導航與載入</a><a href="#地圖定位與傳送" style="margin-left:0px">地圖定位與傳送</a><a href="#從更新-cdn-提取地圖和家園資產" style="margin-left:10px">從更新 CDN 提取地圖和家園資產</a><a href="#彩色顯示地圖" style="margin-left:10px">彩色顯示地圖</a><a href="#使用者資料與實機配隊" style="margin-left:0px">使用者資料與實機配隊</a><a href="#巡遊排程器" style="margin-left:10px">巡遊排程器</a><a href="#路線導航與型別擴充套件" style="margin-left:10px">路線導航與型別擴充套件</a><a href="#角色模板與賬號資料" style="margin-left:10px">角色模板與賬號資料</a><a href="#戰鬥狀態與排程" style="margin-left:0px">戰鬥狀態與排程</a><a href="#自定義戰鬥後設資料" style="margin-left:10px">自定義戰鬥後設資料</a><a href="#自動收集" style="margin-left:0px">自動收集</a><a href="#小遊戲觸發任務" style="margin-left:0px">小遊戲觸發任務</a><a href="#花瓣音遊-自動演奏" style="margin-left:0px">花瓣音遊：自動演奏</a><a href="#祖贊卡之梯-自動放置圖騰" style="margin-left:0px">祖贊卡之梯：自動放置圖騰</a><a href="#寶箱開鎖-顏色帶檢測與開鎖任務" style="margin-left:0px">寶箱開鎖：顏色帶檢測與開鎖任務</a><a href="#檢測器-src-image-treasure-band-detector-py" style="margin-left:10px">檢測器 src/image/treasure_band_detector.py</a><a href="#存在性判定為什麼不用-find" style="margin-left:10px">存在性判定為什麼不用 find()</a><a href="#開鎖任務-src-tasks-trigger-treasure-unlock-task-py" style="margin-left:10px">開鎖任務 src/tasks/trigger/treasure_unlock_task.py</a><a href="#固定-box-按鈕檢測-中央文本帶-無-ocr" style="margin-left:0px">固定 Box 按鈕檢測（中央文本帶，無 OCR）</a><a href="#迴圈與重試規範-self-loop" style="margin-left:0px">迴圈與重試規範（self.loop）</a><a href="#為什麼使用-self-loop" style="margin-left:10px">為什麼使用 self.loop</a><a href="#輸入重試" style="margin-left:10px">輸入重試</a><a href="#輔助星結-可射擊光圈檢測與輔助任務" style="margin-left:0px">輔助星結：可射擊光圈檢測與輔助任務</a><a href="#檢測器-src-image-glow-target-detector-py" style="margin-left:10px">檢測器 src/image/glow_target_detector.py</a><a href="#任务-src-tasks-trigger-star-link-assist-task-py" style="margin-left:10px">任务 src/tasks/trigger/star_link_assist_task.py</a><a href="#任务配置项的显示与隐藏" style="margin-left:0px">任务配置项的显示与隐藏</a><a href="#用-前缀隐藏调优项" style="margin-left:10px">用 _ 前缀隐藏调优项</a><a href="#调试任务只在-debug-模式露面" style="margin-left:10px">调试任务只在 debug 模式露面</a><a href="#配置键迁移" style="margin-left:0px">配置键迁移</a><a href="#i18n" style="margin-left:0px">i18n</a><a href="#同步游戏文本" style="margin-left:10px">同步游戏文本</a><a href="#源千代活动入口" style="margin-left:10px">源千代活动入口</a><a href="#每日委托名称的来源" style="margin-left:10px">每日委托名称的来源</a><a href="#测试" style="margin-left:0px">测试</a><a href="#运行" style="margin-left:0px">运行</a><a href="#发布" style="margin-left:0px">发布</a><a href="#目錄約定" style="margin-left:0px">目錄約定</a></nav></aside></main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/docs/dev/development.md"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月20日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#架構" style="margin-left:0px">架構</a><a href="#目錄職責" style="margin-left:10px">目錄職責</a><a href="#頁面導航與載入" style="margin-left:0px">頁面導航與載入</a><a href="#地圖定位與傳送" style="margin-left:0px">地圖定位與傳送</a><a href="#從更新-cdn-提取地圖和家園資產" style="margin-left:10px">從更新 CDN 提取地圖和家園資產</a><a href="#彩色顯示地圖" style="margin-left:10px">彩色顯示地圖</a><a href="#使用者資料與實機配隊" style="margin-left:0px">使用者資料與實機配隊</a><a href="#巡遊排程器" style="margin-left:10px">巡遊排程器</a><a href="#路線導航與型別擴充套件" style="margin-left:10px">路線導航與型別擴充套件</a><a href="#角色模板與賬號資料" style="margin-left:10px">角色模板與賬號資料</a><a href="#戰鬥狀態與排程" style="margin-left:0px">戰鬥狀態與排程</a><a href="#自動閃避與彈反" style="margin-left:10px">自動閃避與彈反</a><a href="#自定義戰鬥後設資料" style="margin-left:10px">自定義戰鬥後設資料</a><a href="#自動收集" style="margin-left:0px">自動收集</a><a href="#小遊戲觸發任務" style="margin-left:0px">小遊戲觸發任務</a><a href="#奇波好夥伴" style="margin-left:0px">奇波好夥伴</a><a href="#花瓣音遊-自動演奏" style="margin-left:0px">花瓣音遊：自動演奏</a><a href="#祖贊卡之梯-自動放置圖騰" style="margin-left:0px">祖贊卡之梯：自動放置圖騰</a><a href="#寶箱開鎖-顏色帶檢測與開鎖任務" style="margin-left:0px">寶箱開鎖：顏色帶檢測與開鎖任務</a><a href="#檢測器-src-image-treasure-band-detector-py" style="margin-left:10px">檢測器 src/image/treasure_band_detector.py</a><a href="#存在性判定為什麼不用-find" style="margin-left:10px">存在性判定為什麼不用 find()</a><a href="#開鎖任務-src-tasks-trigger-treasure-unlock-task-py" style="margin-left:10px">開鎖任務 src/tasks/trigger/treasure_unlock_task.py</a><a href="#固定-box-按鈕檢測-中央文本帶-無-ocr" style="margin-left:0px">固定 Box 按鈕檢測（中央文本帶，無 OCR）</a><a href="#迴圈與重試規範-self-loop" style="margin-left:0px">迴圈與重試規範（self.loop）</a><a href="#為什麼使用-self-loop" style="margin-left:10px">為什麼使用 self.loop</a><a href="#輸入重試" style="margin-left:10px">輸入重試</a><a href="#輔助星結-可射擊光圈檢測與輔助任務" style="margin-left:0px">輔助星結：可射擊光圈檢測與輔助任務</a><a href="#檢測器-src-image-glow-target-detector-py" style="margin-left:10px">檢測器 src/image/glow_target_detector.py</a><a href="#任务-src-tasks-trigger-star-link-assist-task-py" style="margin-left:10px">任务 src/tasks/trigger/star_link_assist_task.py</a><a href="#任务配置项的显示与隐藏" style="margin-left:0px">任务配置项的显示与隐藏</a><a href="#用-前缀隐藏调优项" style="margin-left:10px">用 _ 前缀隐藏调优项</a><a href="#调试任务只在-debug-模式露面" style="margin-left:10px">调试任务只在 debug 模式露面</a><a href="#配置键迁移" style="margin-left:0px">配置键迁移</a><a href="#i18n" style="margin-left:0px">i18n</a><a href="#维护-ui-翻译" style="margin-left:10px">维护 UI 翻译</a><a href="#维护-ocr-匹配文本" style="margin-left:10px">维护 OCR 匹配文本</a><a href="#同步游戏文本" style="margin-left:10px">同步游戏文本</a><a href="#源千代活动入口" style="margin-left:10px">源千代活动入口</a><a href="#每日委托名称的来源" style="margin-left:10px">每日委托名称的来源</a><a href="#测试" style="margin-left:0px">测试</a><a href="#恢复日志截图" style="margin-left:10px">恢复日志截图</a><a href="#运行" style="margin-left:0px">运行</a><a href="#发布" style="margin-left:0px">发布</a><a href="#目錄約定" style="margin-left:0px">目錄約定</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span>以 AGPL-3.0 授權開源。文件由專案原始碼自動產生。</span><div class="footer-links"><a class="github-link" href="https://github.com/longer-sausage/ok-ap"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a><a href="../../../../../zh-TW/">全部專案</a></div></div></footer>
   <script src="../../../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

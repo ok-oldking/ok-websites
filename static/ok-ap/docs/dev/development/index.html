@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-ap">
   <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap-zh-cn.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-ap — 蓝色星原：旅谣 · 视觉自动化 · Windows">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="开发指南 · 开发 · ok-ap · 简体中文"><meta name="twitter:description" content="本项目基于 ok-script。应用配置集中在 src/config.py ，任务与 Tab 均在此注册。 Python 模块 — ok-ap 简体中文文档"><meta name="twitter:image" content="https://ok-script.com/assets/social/ok-ap-zh-cn.png"><meta name="twitter:image:alt" content="ok-ap — 蓝色星原：旅谣 · 视觉自动化 · Windows">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"开发指南 · 开发 · ok-ap · 简体中文","description":"本项目基于 ok-script。应用配置集中在 src/config.py ，任务与 Tab 均在此注册。 Python 模块 — ok-ap 简体中文文档","url":"https://ok-script.com/ok-ap/docs/dev/development/","inLanguage":"zh-CN","dateModified":"2026-12-18T17:13:43+08:00","image":"https://ok-script.com/assets/social/ok-ap-zh-cn.png","author":{"@type":"Organization","name":"ok-ap","url":"https://github.com/longer-sausage/ok-ap"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-ap","item":"https://ok-script.com/ok-ap/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://ok-script.com/ok-ap/docs/"},{"@type":"ListItem","position":3,"name":"开发指南","item":"https://ok-script.com/ok-ap/docs/dev/development/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"开发指南 · 开发 · ok-ap · 简体中文","description":"本项目基于 ok-script。应用配置集中在 src/config.py ，任务与 Tab 均在此注册。 Python 模块 — ok-ap 简体中文文档","url":"https://ok-script.com/ok-ap/docs/dev/development/","inLanguage":"zh-CN","dateModified":"2026-12-19T23:43:34+08:00","image":"https://ok-script.com/assets/social/ok-ap-zh-cn.png","author":{"@type":"Organization","name":"ok-ap","url":"https://github.com/longer-sausage/ok-ap"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-ap","item":"https://ok-script.com/ok-ap/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://ok-script.com/ok-ap/docs/"},{"@type":"ListItem","position":3,"name":"开发指南","item":"https://ok-script.com/ok-ap/docs/dev/development/"}]}]}</script>
 
   <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../../assets/site.css?v=df803d22ad">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -50,7 +50,7 @@
 </tr>
 <tr>
 <td><code>src/config.py</code></td>
-<td>在框架初始化前安装窗口捕获和时间戳补丁，配置窗口、OCR、模板匹配、任务与 Tab</td>
+<td>在框架初始化前安装语言、窗口捕获和时间戳补丁，配置窗口、OCR、模板匹配、任务与 Tab</td>
 </tr>
 <tr>
 <td><code>cloud/browser.py</code></td>
@@ -79,6 +79,10 @@
 <tr>
 <td><code>src/core/config_migration.py</code></td>
 <td>配置键迁移工具（改键名时使用，防丢用户配置）</td>
+</tr>
+<tr>
+<td><code>src/core/i18n.py</code></td>
+<td>模块化 UI 翻译源（<code>i18n_src/*.json</code>）校验、格式化与纯标准库 <code>.mo</code> 编译器（本地启动/测试按 <code>mtime</code> 自动编）</td>
 </tr>
 <tr>
 <td><code>src/core/game_window.py</code></td>
@@ -134,7 +138,7 @@
 </tr>
 <tr>
 <td><code>src/image/</code></td>
-<td>图像算法：<code>rotated_template</code>（旋转模板匹配）、<code>stability</code>（图像指纹）、<code>frame_processes</code>、<code>hsv_config</code>、<code>button_detector</code>（固定 Box 按钮检测，无 OCR）、<code>glow_target_detector</code>（可射击光圈，HSV+圆弧拟合）、<code>treasure_band_detector</code>（开锁颜色带，HSV+连通域）、<code>rhythm_detector</code>（音游音符及长条头尾）、<code>jenga_detector</code>（祖赞卡之梯的悬挂图腾与塔顶）</td>
+<td>图像算法：<code>rotated_template</code>（旋转模板匹配）、<code>stability</code>（图像指纹）、<code>frame_processes</code>、<code>hsv_config</code>、<code>button_detector</code>（固定 Box 按钮检测，无 OCR）、<code>glow_target_detector</code>（可射击光圈，HSV+圆弧拟合）、<code>treasure_band_detector</code>（开锁颜色带，HSV+连通域）、<code>rhythm_detector</code>（音游音符及长条头尾）、<code>jenga_detector</code>（祖赞卡之梯的悬挂图腾与塔顶）、<code>kibo_pair_detector</code> 和 <code>kibo_pair_solver</code>（奇波好伙伴的棋盘识别和配对规划）</td>
 </tr>
 <tr>
 <td><code>src/yolo/</code></td>
@@ -146,7 +150,7 @@
 </tr>
 <tr>
 <td><code>src/home/</code></td>
-<td><a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/dev/home_refactor.md">家园操作与调度</a>。收菜、孵化、背包、建筑导航、生产面板、库存快照、物品规划、批次调度、装备锻造和共用 OCR。每次运行由宿主任务提供取帧、输入和活跃时间</td>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/docs/dev/home_refactor.md">家园操作与调度</a>。收菜、孵化、背包、建筑导航、生产面板、库存快照、物品规划、批次调度、装备锻造和共用 OCR。每次运行由宿主任务提供取帧、输入和活跃时间</td>
 </tr>
 <tr>
 <td><code>src/home/orders/</code></td>
@@ -241,6 +245,10 @@
 <td>孵化桩的蛋格位置、特殊标志、占用与选中状态、滚动条和星结卡用量区域</td>
 </tr>
 <tr>
+<td><code>src/image/raid_notice.py</code></td>
+<td>识别左侧「危机讨伐」通知的倒计时，供孵化桩和种子小铺共用</td>
+</tr>
+<tr>
 <td><code>src/data/lang/</code></td>
 <td><code>assets/lang/*.json</code> 的读取器</td>
 </tr>
@@ -281,12 +289,28 @@
 <td><strong>OCR 匹配文本</strong>（不是 UI 文案）</td>
 </tr>
 <tr>
-<td><code>i18n/</code></td>
-<td>gettext 目录（<strong>UI 文案</strong>）</td>
+<td><code>i18n_src/</code></td>
+<td>模块化 <strong>UI 文案</strong>源目录（按功能分 JSON，同文件聚合多语言，不随发版打包）</td>
 </tr>
 <tr>
-<td><code>scripts/</code> <code>tools/</code></td>
-<td>语言同步、PO 修复、lang 类型桩生成、更新 CDN 下载、地图和家园资产提取等工具</td>
+<td><code>i18n/</code></td>
+<td>编译产物目录（<code>i18n/*/LC_MESSAGES/ok.mo</code>，已忽略入库，由本地启动或 CI 从 <code>i18n_src/</code> 生成）</td>
+</tr>
+<tr>
+<td><code>scripts/release/</code></td>
+<td>发布流程专用脚本，生成和核对 <code>requirements.txt</code>，通过 Git 钩子同步更新仓库的文件路径</td>
+</tr>
+<tr>
+<td><code>tools/</code></td>
+<td>开发与维护工具，包括资源提取、OCR 类型桩生成、模型训练和日志诊断。CI 也可直接调用这些工具</td>
+</tr>
+<tr>
+<td><code>tools/i18n.py</code></td>
+<td><a href="#i18n">UI 翻译维护</a>的命令行入口，扫描文案、格式化、校验、编译和修复译文</td>
+</tr>
+<tr>
+<td><code>tools/restore_log_screenshots.py</code></td>
+<td>从去重日志包<a href="#%E6%81%A2%E5%A4%8D%E6%97%A5%E5%BF%97%E6%88%AA%E5%9B%BE">恢复截图</a>，根据标注信息重绘识别框</td>
 </tr>
 <tr>
 <td><code>tools/extract_home.py</code></td>
@@ -338,7 +362,7 @@
 两次取帧间隔达到 1.5 秒时重新计时，防止漏掉两帧之间的弹窗。
 小月卡通过卡框顶部的宝石识别。每帧先看“获得”弹窗，弹窗仍在就重试关闭。仅当小月卡仍可见时才补点卡框底部。
 动画自行结束时，导航也能直接识别“获得”弹窗。等待期间沿用导航的总超时。</p>
-<p>“牵绊提升”可能遮住任意页面。<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/image/bond_level_up.py">识别器</a>检查蓝色等级条、
+<p>“牵绊提升”可能遮住任意页面。<a href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/src/image/bond_level_up.py">识别器</a>检查蓝色等级条、
 新旧等级之间的双箭头和底部关闭提示的笔画，不依赖区服文案、角色立绘或“前往查看”按钮。
 导航优先处理遮挡，只点底部空白处。新帧仍显示同类弹窗时至少间隔 0.5 秒重试，
 关闭后重新识别当前页面。超级队列也会在<a href="../super_queue/#%E5%A4%B1%E8%B4%A5%E9%87%8D%E8%AF%95%E4%B8%8E%E8%B7%B3%E8%BF%87">成员异常后</a>检查这种弹窗。</p>
@@ -587,14 +611,14 @@ uv run --locked python -m unittest discover -s tests -p &quot;test_home*.py&quot
 普通生产、装备制作和采集的详情页分别有自己的建筑位置。
 手动请求、自动补货和订单共用 <code>ProductionPanel.start_batch()</code> 核验配方、选料、数量和新增槽位。
 点击前持久化待核对数量，确认后标记为制作中。批次入包前不重复开工。
-同一轮能并行的槽位统一收集和扫描。详见<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/dev/home_refactor.md">家园操作与调度</a>。</p>
+同一轮能并行的槽位统一收集和扫描。详见<a href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/docs/dev/home_refactor.md">家园操作与调度</a>。</p>
 <p>生产任务在同一帧核对建筑和队列。工作台与防具台共用贴图，详情页按生产类型区分布局。
 风铜、闪锡、镜铁、空铁矿场也共用贴图，列表只能定位候选格，详情页还要核对采集清单的首项。
 收获图标有时显示副产物，无法据此判断矿种。</p>
 <p>终端「道具」页指定星级时按常规背包物品 ID 下单。<code>ITEM_RECIPES</code> 关联可生产的常规物品和配方，不同星级各占一项。
 <code>TERMINAL_RECIPES</code> 另为多星级配方提供高、低品质优先两种请求。
 <code>FOOD_PRIORITIES</code> 记录游戏选料方向，<code>output_ids</code> 将请求映射到可核销的实际成品。
-不限星级的请求键不进入背包、库存差值或看板。选料和核销规则见<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/dev/home_refactor.md#%E9%A3%9F%E7%89%A9%E6%98%9F%E7%BA%A7%E4%B8%8E%E9%80%89%E6%96%99">家园终端</a>。
+不限星级的请求键不进入背包、库存差值或看板。选料和核销规则见<a href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/docs/dev/home_refactor.md#%E9%A3%9F%E7%89%A9%E6%98%9F%E7%BA%A7%E4%B8%8E%E9%80%89%E6%96%99">家园终端</a>。
 <code>CRAFTS_BY_BUILDING</code> 按建筑和配方 ID 去重，供生产面板核对候选卡片。
 从 <code>RECIPES_BY_ID</code> 提取配方时请检查建筑映射、页签、品质控件、每次产量和物品译名。
 同图物品需要额外核对星级或原料。锻造掉落和建筑等其他类型不进入 <code>ITEM_RECIPES</code>。</p>
@@ -776,7 +800,9 @@ GUI 读取任务发布的 <code>Progress</code> 快照。地图、报告和工�
 <h3 id="路线导航与类型扩展">路线导航与类型扩展</h3>
 <p>所有路线由 <code>SuperQueueTask</code> 接入游戏执行器。在「路线管理」中选中路线，
 点击「打开路线目录」，即可找到 <strong><code>user_data/route/&lt;路线目录&gt;/meta.py</code></strong>。
-每条路线独立配置，两个同为 <code>shiny</code> 的目录可以使用完全不同的调度器。</p>
+内置刷闪识别确认后先暂停执行器，随后将已标注并遮挡 UID 的通知图保存到
+<code>user_data/reports/shiny/</code>，只保留最近 12 张。普通路线暂停不会留图，保存失败不影响暂停和原有通知。</p>
+<p>每条路线独立配置，两个同为 <code>shiny</code> 的目录可以使用完全不同的调度器。</p>
 <p>路线按目录名引用。每项启动时重新加载并创建独立调度器。
 默认顺序调度器在子路线之间让位。覆盖 <code>run()</code> 的策略自行决定何时让位。
 管理页试跑只执行当前路线一次。连续执行、插队、冷却和重试见<a href="../super_queue/">超级队列实现说明</a>。</p>
@@ -982,7 +1008,7 @@ OpenCV 定位单个清晰图标，在同一位置核对蓝紫主体、粉耳和�
 刷闪与巡游各自维护 <code>ShinyConfirmation</code>。小地图和野外分别确认，当前帧须与前两次有效扫描之一在同一视图命中，
 间隔不超过 0.65 秒。按 960×540 参考坐标计算，
 右耳位移上限为小地图 16 像素、野外 48 像素。
-详见<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/dev/shiny.md">训练、回放与标注约定</a>。</p>
+详见<a href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/docs/dev/shiny.md">训练、回放与标注约定</a>。</p>
 <h4 id="路线存储格式-v3">路线存储格式 V3</h4>
 <p><code>src/route/store.py</code> 只读写 V3。
 每条路线占用 <code>user_data/route/</code> 下的一个目录，目录名是任务保存的选择。
@@ -1062,7 +1088,7 @@ OpenCV 定位单个清晰图标，在同一位置核对蓝紫主体、粉耳和�
 例如 <code>starborn.py</code> 中的 <code>Starborn</code>。
 <code>CharFactory</code> 启动时发现这些类。角色管理的下拉框、
 新绑定和战斗实例化共用这份名单，类名作为跨语言的稳定标识写入 JSON。
-在角色类上声明中文 <code>display_name</code> 属性并补齐六种语言的 gettext 翻译。
+在角色类上声明中文 <code>display_name</code> 属性并补齐五种语言的 gettext 翻译。
 如果旧模板绑定的角色缺少内置专属类，「全部模板」仍显示原绑定，
 默认战斗使用 <code>BaseChar</code>。用户可以直接在模板所在行编辑并保存新的绑定，
 当前队伍中使用同一 UUID 的槽位会同步更新。
@@ -1210,6 +1236,23 @@ OpenCV 定位单个清晰图标，在同一位置核对蓝紫主体、粉耳和�
 迁移已有打法时，把战前直接赋给 <code>combat.scheduler</code> 的实例改为在
 <code>META[&quot;scheduler&quot;]</code> 中配置类或工厂。移除调度方法原有的 <code>combat</code> 形参，
 方法内通过 <code>self.combat</code> 访问当前战斗。</p>
+<h3 id="自动闪避与弹反">自动闪避与弹反</h3>
+<p>在「自动战斗」中分别设置红光闪避与黄光弹反。两项默认关闭，仅在战斗调度期间生效。
+调度器可通过 <code>CombatPolicy(auto_dodge=False, auto_parry=True)</code> 指定只弹反。
+每项独立解析，<code>None</code> 继承宿主设置，<code>True</code> 强制开启，<code>False</code> 强制关闭。
+两项都关闭时不启动监控。两色同帧出现时，优先响应已启用的红光。</p>
+<p>监控线程直接发键。只有启用事件收集（<code>CombatPolicy.collect_events=True</code>）时，
+对应的 <code>combat.flash_red</code> 或 <code>combat.flash_yellow</code> 才会在发键成功后进入事件队列。
+关闭事件收集时，监控线程仍会发送弹反输入，自定义调度器不应等待这两种事件。
+事件表示输入已发送，不能证明游戏内防御成功。
+<code>DefaultScheduler</code> 继续当前连招，只有声明 <code>preempt_on_parry = True</code> 的角色会因黄光在检查点让出行动。
+游戏取消的动作不会自动重试。</p>
+<p>自定义调度器用 <code>with combat.preempt_perform_on_flash() as preempted:</code> 包裹动作时，
+默认两色都可抢占。传入 <code>dodge=False, parry=True</code> 可只允许黄光打断动作，不影响发键和事件。
+使用 <code>from src.combat.combat_events import FlashDefensePreempted</code> 导入异常。
+<code>src.combat</code> 未导出该异常。
+在上下文外捕获 <code>FlashDefensePreempted</code>，按需在动作返回后检查 <code>preempted.is_set()</code>，
+由调度器决定如何恢复。原有动作保护和 <code>allow_preempt</code> 仍然生效。</p>
 <h3 id="自定义战斗元数据">自定义战斗元数据</h3>
 <p>默认方案直接使用 <code>src/combat/meta.py</code> 的 <code>META</code>。
 自定义方案使用 <code>user_data/combat/&lt;目录名&gt;/meta.py</code>。「战斗方案」把所选目录名写入
@@ -1264,9 +1307,19 @@ META = {
 <p><code>AutoPickupTask</code> 先定位唯一的 F 提示，再在同一行匹配已启用类别的图标。每次按 F 前都会重新检查选中行，所以相邻的两个同名矿物可以依次采集。</p>
 <p>普通拾取通过 OCR 读取交互名称，同时检查 <code>assets/lang/resource_gathering.json</code> 中的内置规则和用户的拾取黑名单。挖矿、砍树只在各自的黑名单有规则时读取名称。自定义正则支持换行、逗号和顿号分隔。需要读取名称时，识别不清或规则无效会跳过当前目标。</p>
 <h2 id="小游戏触发任务">小游戏触发任务</h2>
-<p>祖赞卡之梯、音游和宝箱开锁共用一个触发任务 <code>AutoMinigameTask</code>。
+<p>祖赞卡之梯、音游、宝箱开锁和奇波好伙伴共用一个触发任务 <code>AutoMinigameTask</code>。
 该任务的 <code>run()</code> 读取一帧游戏画面，只检查设置中已开启的玩法。
 识别到对应界面后，任务在本次调用中持续处理后续帧。玩法结束或前台窗口改变时，把执行权交还给框架。</p>
+<h2 id="奇波好伙伴">奇波好伙伴</h2>
+<p>玩家手动开始挑战。任务识别计时条、重置按钮和棋盘，并用同一帧的标题或剩余数量标签确认玩法。
+<code>KiboPairDetector</code> 以木色底板定位格子，区分白牌、悬停牌和已选中的青绿条纹牌。
+<code>plan_all</code> 规划两次转弯内可连通的同图案对。未知牌只参与挡路。
+点击前从新帧检查选中态、可连通性和格子位置。消除后核对剩余布局，发生重排就重新规划。</p>
+<p>盘面连续 2.4 秒无解时，只有所有图案识别完整、每类都是偶数且右下角数量一致，才允许尝试重开。
+默认只把棋盘区域保存到 <code>screenshots/kibo_reset_*.png</code>，保存后重新核对。
+设置 <code>_最大重置次数</code> 为 0 可禁用重开。
+无法确认新局、反复点选无效或超时时停止当前会话。检查画面后，重新启用「自动小游戏」可继续。
+图案维护和回归检查见仓库中的 <code>assets/kibo_pair/README.md</code>。</p>
 <h2 id="花瓣音游-自动演奏">花瓣音游：自动演奏</h2>
 <p>在「触发任务 → 自动小游戏」的设置里开启「音游」，并启用「自动小游戏」。
 脚本运行时，在游戏前台按 F 进入花瓣音游，
@@ -1763,12 +1816,15 @@ box = detector.find(frame, roi)  # 命中的帧坐标 Box，可直接 click()
 才按下一节加迁移表。</p>
 </blockquote>
 <h3 id="调试任务只在-debug-模式露面">调试任务只在 debug 模式露面</h3>
-<p>框架的任务列表和计划任务页（<code>TasksPage</code> / <code>ScheduleTaskTab</code>）都会用
-<code>getattr(task, &#39;visible&#39;, True)</code> 过滤，所以纯调试任务在 <code>__init__</code> 里写：</p>
+<p>框架的普通任务列表（<code>TasksPage</code>）用 <code>getattr(task, &#39;visible&#39;, True)</code> 过滤。
+计划任务页（<code>ScheduleTaskTab</code>）独立按 <code>support_schedule_task</code> 筛选，当前支持「一键日常」和「超级队列」。
+纯调试任务保留默认的 <code>support_schedule_task=False</code>，在 <code>__init__</code> 里写：</p>
 <pre><code class="language-python"># self.debug 来自 executor.debug，运行 main_debug.py 时为 True
 self.visible = self.debug
 </code></pre>
-<p>正式业务任务<strong>不要</strong>设 <code>visible</code>，任何模式下都应可见。当前按此约定归类的调试任务是
+<p>普通业务任务沿用默认的 <code>visible=True</code>。
+超级队列和手动制作有独立管理页，宿主设置 <code>visible=False</code>。
+当前按上述约定归类的调试任务是
 <code>TestScreenshotTask</code>、<code>TestInteractionTask</code>、<code>TestTreasureBandTask</code>、<code>TestUINavigateTask</code>、<code>TestTeleportTask</code>。</p>
 <p>两条契约都由 <code>tests/test_task_config_visibility.py</code> 固化，改配置项时会被它挡住。</p>
 <h2 id="配置键迁移">配置键迁移</h2>
@@ -1779,27 +1835,124 @@ self.visible = self.debug
 <p><code>BaseGameTask.load_config</code> 会沿 MRO 收集所有迁移表并执行，详见 <code>src/core/config_migration.py</code>。
 完整的改键名流程（含 i18n 与文档同步）见 <code>AGENTS.md</code>。</p>
 <h2 id="i18n">i18n</h2>
+<p>语言列表由 <code>src/core/i18n.py</code> 的 <code>SUPPORTED_LOCALES</code> 定义，界面、OCR 和同步工具共用。
+<code>src/patches/language_patch.py</code> 在加载 Qt 翻译前同步框架的语言枚举和设置页名称。
+旧设置中的已移除语言按系统设置处理。若系统语言也已移除，则回退到简体中文。
+修改列表后，同步更新发布流程中的语言检查并验证设置页的语言切换。</p>
 <p>本项目有<strong>两条互不混用</strong>的翻译链路：</p>
-<p><strong>UI 文案</strong>：代码用 <code>self.tr(&quot;中文&quot;)</code>，msgid 写入 <code>i18n/*/LC_MESSAGES/ok.po</code>，
-再编译 <code>.mo</code>：</p>
-<pre><code class="language-bash">python tools/task_i18n_helper.py compile --i18n i18n  # 编译全部 .mo
-python tools/task_i18n_helper.py check --i18n i18n    # 重复时退出码为 1
-python scripts/validate_all.py                      # 编译并检查空 msgstr
+<p><strong>UI 文案</strong>：代码用 <code>self.tr(&quot;中文&quot;)</code>，按模块写入 <code>i18n_src/&lt;模块&gt;.json</code>（单文件聚合
+<code>zh_TW</code> / <code>en_US</code> / <code>ja_JP</code> / <code>ko_KR</code>，<code>zh_CN</code> 默认等于键名可省略）。
+编译后的 <code>i18n/*/LC_MESSAGES/ok.mo</code> 不提交到 Git。本地启动应用和跑单测会按修改时间自动编译。
+若旧工具清空了某种语言的译文，即使 <code>ok.mo</code> 比源文件新，启动时也会根据源文件恢复。
+GitHub Actions 发布（<code>sync</code> 与 <code>build</code>）和 PR 测试会自动校验并编译。</p>
+<p>每个 <code>msgid</code> 只收录一次，按定义它的功能归类。其他页面引用同一文案时复用原条目。
+例如超级队列也能选择「使用元素石炉转换」，这个配置项和其他家园订单选项一起放在 <code>home.json</code>。</p>
+<table>
+<thead>
+<tr>
+<th>文案来源</th>
+<th><code>i18n_src/</code> 模块</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>通用按钮、运行状态、任务基类和窗口截图提示</td>
+<td><code>common.json</code></td>
+</tr>
+<tr>
+<td>账号切换、多账户设置与任务配置覆盖</td>
+<td><code>account.json</code></td>
+</tr>
+<tr>
+<td>云游戏浏览器设置、登录与串流恢复</td>
+<td><code>cloud.json</code></td>
+</tr>
+<tr>
+<td>按键映射设置</td>
+<td><code>key_mapping.json</code></td>
+</tr>
+<tr>
+<td>角色头像与模板管理</td>
+<td><code>character.json</code></td>
+</tr>
+<tr>
+<td>战斗方案与自动战斗</td>
+<td><code>combat.json</code></td>
+</tr>
+<tr>
+<td>一键日常、每日收菜、委托与汇总</td>
+<td><code>daily.json</code></td>
+</tr>
+<tr>
+<td>源千代活动</td>
+<td><code>chiyo.json</code></td>
+</tr>
+<tr>
+<td>家园日常、终端、库存、订单与生产</td>
+<td><code>home.json</code></td>
+</tr>
+<tr>
+<td>路线录制与回放、路线与巡游共用的子路线编辑和导航提示</td>
+<td><code>route.json</code></td>
+</tr>
+<tr>
+<td>巡游地图、飞行、途径点编辑和巡游报告</td>
+<td><code>patrol.json</code></td>
+</tr>
+<tr>
+<td>队列方案、成员、定时与调度</td>
+<td><code>super_queue.json</code></td>
+</tr>
+<tr>
+<td>创意工坊、投稿与安装</td>
+<td><code>workshop.json</code></td>
+</tr>
+<tr>
+<td>自动收集、小游戏等触发任务及其调参项</td>
+<td><code>trigger.json</code></td>
+</tr>
+<tr>
+<td>开发测试任务</td>
+<td><code>debug.json</code></td>
+</tr>
+<tr>
+<td><a href="#%E5%90%8C%E6%AD%A5%E6%B8%B8%E6%88%8F%E6%96%87%E6%9C%AC">从游戏表同步</a>的角色名、物品名、地图名等</td>
+<td><code>game_text.json</code></td>
+</tr>
+</tbody></table>
+<h3 id="维护-ui-翻译">维护 UI 翻译</h3>
+<p>在仓库根目录运行 <code>tools/i18n.py</code>。新增文案时先扫描任务名称、配置和 <code>self.tr()</code> 中的字符串常量。
+<code>--missing</code> 只列出尚未收录的文案。按上表把译文补到对应模块，再格式化和编译。</p>
+<pre><code class="language-powershell">uv run --locked python tools/i18n.py scan --missing `
+    --task src/tasks/onetime/daily_task.py
+uv run --locked python tools/i18n.py format
+uv run --locked python tools/i18n.py compile --strict-format
 </code></pre>
-<p>新增文案时，先用 <code>scan</code> 把该进 <code>.po</code> 的字符串列出来，避免漏翻：</p>
-<pre><code class="language-bash">python tools/task_i18n_helper.py scan --task src/tasks/onetime/daily_task.py
+<ul>
+<li><code>check --strict-format</code> 检查 JSON 语法、重复键、语言代码、空译文、排序和格式。
+提交钩子和 PR 检查使用此命令，无需写入文件。</li>
+<li><code>format</code> 先校验所有模块的内容，再统一排序、缩进和换行。任一模块校验失败时，所有源文件保持原样。</li>
+<li><code>compile</code> 校验翻译内容并编译全部语言。PR 测试和发布时加 <code>--strict-format</code>，
+格式检查失败时不写入 <code>ok.mo</code>。</li>
+<li><code>repair</code> 默认仅在本地统计疑似语言错用的词条。
+加 <code>--apply --local-only</code> 可用 OpenCC 修复简繁中文并重新编译。
+本地修复和在线翻译都跳过 <code>game_text.json</code>，其中的官方名称通过<a href="#%E5%90%8C%E6%AD%A5%E6%B8%B8%E6%88%8F%E6%96%87%E6%9C%AC">同步游戏文本</a>更新。
+写回后用 <code>git diff -- i18n_src</code> 复核专有名词和占位符。</li>
+</ul>
+<pre><code class="language-powershell">uv run --locked python tools/i18n.py repair
+uv run --locked python tools/i18n.py repair --apply --local-only
 </code></pre>
-<p><strong>OCR 匹配文本</strong>：放进 <code>assets/lang/&lt;模块&gt;.json</code>，每 key 下 6 种语言节点，
-代码用 <code>self.lang.&lt;模块&gt;.&lt;key&gt;</code> 读取。</p>
-<p>其它相关工具：</p>
-<pre><code class="language-bash"># 重新生成 src/data/lang/_lang_typed.py 类型桩
-uv run --locked python tools/gen_lang_stubs.py
-
-# 补全 assets/lang/*.json 缺失语言（--dry-run 可预览）
-python scripts/lang_fill_missing.py
-
-# 修复 .po 中语言写错的条目
-python tools/repair_po_locales.py --apply
+<p>如需同时修复日文和韩文，可运行
+<code>uv run --locked --with deep-translator python tools/i18n.py repair --apply</code>。
+这会把相应候选词条的简中原文发给 Google 翻译。</p>
+<p>调试版「诊断 → 开发者」中的「生成i18n文件」和「编译i18n文件」
+都会从 <code>i18n_src/</code> 重新编译全部语言，忽略旧的 <code>.po</code> 文件。
+「生成i18n文件」还会在资源管理器中定位输出目录。
+缺少翻译源或校验失败时会提示错误并保留已有译文。</p>
+<h3 id="维护-ocr-匹配文本">维护 OCR 匹配文本</h3>
+<p>OCR 匹配文本放在 <code>assets/lang/&lt;模块&gt;.json</code>，每个键包含 5 种语言节点，
+代码用 <code>self.lang.&lt;模块&gt;.&lt;key&gt;</code> 读取。按游戏原文核对各语言的匹配规则，
+改动简中规则后用以下命令重新生成 <code>src/data/lang/_lang_typed.py</code> 类型桩。</p>
+<pre><code class="language-powershell">uv run --locked python tools/gen_lang_stubs.py
 </code></pre>
 <h3 id="同步游戏文本">同步游戏文本</h3>
 <p>在仓库根目录运行。默认核对三服，不修改项目文件。
@@ -1815,13 +1968,13 @@ uv run --locked python -m unittest discover -s tests -p test_game_text.py
 <code>words</code> 按标题定位，保留完整的有符号文本 ID。
 缺少原文、装备引用变化或同一简中名对应不同译名时，先核对差异再同步。</p>
 <ul>
-<li>UI 名称写入 <code>i18n/&lt;语言&gt;/LC_MESSAGES/ok.po</code> 并编译 <code>ok.mo</code>。保留配置键和简中原文。
+<li>UI 名称同步写入 <code>i18n_src/game_text.json</code>（已有词条按原模块原地更新）并编译 <code>ok.mo</code>。保留配置键和简中原文。
 配方和分品质成品分别对照。例如台服「奶香薯泥」的配方叫「乳香薯泥」，成品有「普通奶香薯泥」。
 日服种子商店选项去掉「普通の」，背包中的种子保留完整品质名。</li>
 <li>地区、普通传送点和家园路牌分别使用 <code>world_area</code>、<code>world_filter_mark</code> 和 <code>world_borthpos</code>。
 OCR 文件只自动写入 <code>assets/lang/map_names.json</code> 对应语言的 <code>string</code>。
 其他 OCR 规则逐语言核对，遇到不匹配时会指出模块和键名。
-手工修正规则时保留已验证的 OCR 字形。改动简中规则后重新运行 <code>tools/gen_lang_stubs.py</code>。</li>
+手工修正规则时保留已验证的 OCR 字形，按<a href="#%E7%BB%B4%E6%8A%A4-ocr-%E5%8C%B9%E9%85%8D%E6%96%87%E6%9C%AC">维护 OCR 匹配文本</a>更新类型桩。</li>
 <li><code>tests/fixtures/{cn,jp,tw}_ocr.json</code> 记录版本及各服可见文本。动态提示填入示例数量和道具名，
 按键提示去除按键标签。更换星结卡和资源完整性检查是不能自动确认的反例。
 测试无需联网，本地有对应缓存时还会从原表重新核对名称和样本。</li>
@@ -1836,7 +1989,7 @@ OCR 文件只自动写入 <code>assets/lang/map_names.json</code> 对应语言�
 <code>btnStartCultivation</code> 包含直径 96 的圆钮和独立的重置键。画面缩放到 800×450 后，
 国服截图的启行圆心约为 (580, 289)，日服截图约为 (580, 319)。
 日服客户端切换简中后仍会沿用日服布局。
-<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/image/chiyo.py">识别器</a>按当前帧定位圆钮，首次引导也复用该坐标。
+<a href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/src/image/chiyo.py">识别器</a>按当前帧定位圆钮，首次引导也复用该坐标。
 以下命令可复验两种布局和三服文本。</p>
 <pre><code class="language-powershell">uv run --locked python -m unittest tests.test_chiyo_task tests.test_game_text
 </code></pre>
@@ -1873,6 +2026,13 @@ OCR 另外接受「急熾之禦」和「千錘百錬」等字形。</li>
 </blockquote>
 <p>写视觉/任务逻辑的测试时用框架的 <code>TaskTestCase</code> + <code>set_image()</code>（静态图驱动），
 它可以断言&quot;识别结果&quot;与&quot;决策方向&quot;，但不能断言真实输入效果。</p>
+<h3 id="恢复日志截图">恢复日志截图</h3>
+<p>对于包含 <code>screenshots_dedup_info.json</code> 的日志包，在仓库根目录运行以下命令。</p>
+<pre><code class="language-powershell">uv run --locked python tools/restore_log_screenshots.py logs/example.zip
+</code></pre>
+<p>默认解压到日志包旁的 <code>example_restored/</code>，按原文件名补齐重复截图，并根据
+<code>_boxes.json</code> 重绘 <code>_boxed.png</code>。第二个位置参数可指定输出目录，
+<code>--no-rebuild-boxed</code> 可跳过重绘。</p>
 <h2 id="运行">运行</h2>
 <pre><code class="language-bash">uv sync
 uv run python main.py          # Release
@@ -1947,6 +2107,6 @@ China 支持 Mirror 酱和 GitHub，无 CDK 时可从 GitHub 下载。Global 只
 <li>新增任务类必须注册进 <code>src/config.py</code>，否则 UI 中不可见。</li>
 <li>任务/配置相关文档与代码同步更新。</li>
 </ul>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/dev/development.md"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月19日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#架构" style="margin-left:0px">架构</a><a href="#目录职责" style="margin-left:10px">目录职责</a><a href="#页面导航与加载" style="margin-left:0px">页面导航与加载</a><a href="#地图定位与传送" style="margin-left:0px">地图定位与传送</a><a href="#从更新-cdn-提取地图和家园资产" style="margin-left:10px">从更新 CDN 提取地图和家园资产</a><a href="#彩色显示地图" style="margin-left:10px">彩色显示地图</a><a href="#用户数据与实机配队" style="margin-left:0px">用户数据与实机配队</a><a href="#巡游调度器" style="margin-left:10px">巡游调度器</a><a href="#路线导航与类型扩展" style="margin-left:10px">路线导航与类型扩展</a><a href="#角色模板与账号数据" style="margin-left:10px">角色模板与账号数据</a><a href="#战斗状态与调度" style="margin-left:0px">战斗状态与调度</a><a href="#自定义战斗元数据" style="margin-left:10px">自定义战斗元数据</a><a href="#自动收集" style="margin-left:0px">自动收集</a><a href="#小游戏触发任务" style="margin-left:0px">小游戏触发任务</a><a href="#花瓣音游-自动演奏" style="margin-left:0px">花瓣音游：自动演奏</a><a href="#祖赞卡之梯-自动放置图腾" style="margin-left:0px">祖赞卡之梯：自动放置图腾</a><a href="#宝箱开锁-颜色带检测与开锁任务" style="margin-left:0px">宝箱开锁：颜色带检测与开锁任务</a><a href="#检测器-src-image-treasure-band-detector-py" style="margin-left:10px">检测器 src/image/treasure_band_detector.py</a><a href="#存在性判定为什么不用-find" style="margin-left:10px">存在性判定为什么不用 find()</a><a href="#开锁任务-src-tasks-trigger-treasure-unlock-task-py" style="margin-left:10px">开锁任务 src/tasks/trigger/treasure_unlock_task.py</a><a href="#固定-box-按钮检测-中央文本带-无-ocr" style="margin-left:0px">固定 Box 按钮检测（中央文本带，无 OCR）</a><a href="#循环与重试规范-self-loop" style="margin-left:0px">循环与重试规范（self.loop）</a><a href="#为什么使用-self-loop" style="margin-left:10px">为什么使用 self.loop</a><a href="#输入重试" style="margin-left:10px">输入重试</a><a href="#辅助星结-可射击光圈检测与辅助任务" style="margin-left:0px">辅助星结：可射击光圈检测与辅助任务</a><a href="#检测器-src-image-glow-target-detector-py" style="margin-left:10px">检测器 src/image/glow_target_detector.py</a><a href="#任务-src-tasks-trigger-star-link-assist-task-py" style="margin-left:10px">任务 src/tasks/trigger/star_link_assist_task.py</a><a href="#任务配置项的显示与隐藏" style="margin-left:0px">任务配置项的显示与隐藏</a><a href="#用-前缀隐藏调优项" style="margin-left:10px">用 _ 前缀隐藏调优项</a><a href="#调试任务只在-debug-模式露面" style="margin-left:10px">调试任务只在 debug 模式露面</a><a href="#配置键迁移" style="margin-left:0px">配置键迁移</a><a href="#i18n" style="margin-left:0px">i18n</a><a href="#同步游戏文本" style="margin-left:10px">同步游戏文本</a><a href="#源千代活动入口" style="margin-left:10px">源千代活动入口</a><a href="#每日委托名称的来源" style="margin-left:10px">每日委托名称的来源</a><a href="#测试" style="margin-left:0px">测试</a><a href="#运行" style="margin-left:0px">运行</a><a href="#发布" style="margin-left:0px">发布</a><a href="#目录约定" style="margin-left:0px">目录约定</a></nav></aside></main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/docs/dev/development.md"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月20日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#架构" style="margin-left:0px">架构</a><a href="#目录职责" style="margin-left:10px">目录职责</a><a href="#页面导航与加载" style="margin-left:0px">页面导航与加载</a><a href="#地图定位与传送" style="margin-left:0px">地图定位与传送</a><a href="#从更新-cdn-提取地图和家园资产" style="margin-left:10px">从更新 CDN 提取地图和家园资产</a><a href="#彩色显示地图" style="margin-left:10px">彩色显示地图</a><a href="#用户数据与实机配队" style="margin-left:0px">用户数据与实机配队</a><a href="#巡游调度器" style="margin-left:10px">巡游调度器</a><a href="#路线导航与类型扩展" style="margin-left:10px">路线导航与类型扩展</a><a href="#角色模板与账号数据" style="margin-left:10px">角色模板与账号数据</a><a href="#战斗状态与调度" style="margin-left:0px">战斗状态与调度</a><a href="#自动闪避与弹反" style="margin-left:10px">自动闪避与弹反</a><a href="#自定义战斗元数据" style="margin-left:10px">自定义战斗元数据</a><a href="#自动收集" style="margin-left:0px">自动收集</a><a href="#小游戏触发任务" style="margin-left:0px">小游戏触发任务</a><a href="#奇波好伙伴" style="margin-left:0px">奇波好伙伴</a><a href="#花瓣音游-自动演奏" style="margin-left:0px">花瓣音游：自动演奏</a><a href="#祖赞卡之梯-自动放置图腾" style="margin-left:0px">祖赞卡之梯：自动放置图腾</a><a href="#宝箱开锁-颜色带检测与开锁任务" style="margin-left:0px">宝箱开锁：颜色带检测与开锁任务</a><a href="#检测器-src-image-treasure-band-detector-py" style="margin-left:10px">检测器 src/image/treasure_band_detector.py</a><a href="#存在性判定为什么不用-find" style="margin-left:10px">存在性判定为什么不用 find()</a><a href="#开锁任务-src-tasks-trigger-treasure-unlock-task-py" style="margin-left:10px">开锁任务 src/tasks/trigger/treasure_unlock_task.py</a><a href="#固定-box-按钮检测-中央文本带-无-ocr" style="margin-left:0px">固定 Box 按钮检测（中央文本带，无 OCR）</a><a href="#循环与重试规范-self-loop" style="margin-left:0px">循环与重试规范（self.loop）</a><a href="#为什么使用-self-loop" style="margin-left:10px">为什么使用 self.loop</a><a href="#输入重试" style="margin-left:10px">输入重试</a><a href="#辅助星结-可射击光圈检测与辅助任务" style="margin-left:0px">辅助星结：可射击光圈检测与辅助任务</a><a href="#检测器-src-image-glow-target-detector-py" style="margin-left:10px">检测器 src/image/glow_target_detector.py</a><a href="#任务-src-tasks-trigger-star-link-assist-task-py" style="margin-left:10px">任务 src/tasks/trigger/star_link_assist_task.py</a><a href="#任务配置项的显示与隐藏" style="margin-left:0px">任务配置项的显示与隐藏</a><a href="#用-前缀隐藏调优项" style="margin-left:10px">用 _ 前缀隐藏调优项</a><a href="#调试任务只在-debug-模式露面" style="margin-left:10px">调试任务只在 debug 模式露面</a><a href="#配置键迁移" style="margin-left:0px">配置键迁移</a><a href="#i18n" style="margin-left:0px">i18n</a><a href="#维护-ui-翻译" style="margin-left:10px">维护 UI 翻译</a><a href="#维护-ocr-匹配文本" style="margin-left:10px">维护 OCR 匹配文本</a><a href="#同步游戏文本" style="margin-left:10px">同步游戏文本</a><a href="#源千代活动入口" style="margin-left:10px">源千代活动入口</a><a href="#每日委托名称的来源" style="margin-left:10px">每日委托名称的来源</a><a href="#测试" style="margin-left:0px">测试</a><a href="#恢复日志截图" style="margin-left:10px">恢复日志截图</a><a href="#运行" style="margin-left:0px">运行</a><a href="#发布" style="margin-left:0px">发布</a><a href="#目录约定" style="margin-left:0px">目录约定</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span>以 AGPL-3.0 协议开源。文档由项目源码自动生成。</span><div class="footer-links"><a class="github-link" href="https://github.com/longer-sausage/ok-ap"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a><a href="../../../../">全部项目</a></div></div></footer>
   <script src="../../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

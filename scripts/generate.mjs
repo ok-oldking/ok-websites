@@ -678,10 +678,10 @@ async function enrichRelatedProjects(items) {
       let iconUrl = null;
       if (!hasLocalIcon) {
         for (const candidate of candidates) {
-          iconUrl = await saveRemoteImage(`https://raw.githubusercontent.com/${item.github}/${repo.default_branch}/${candidate}`, item.name);
+          iconUrl = await saveRemoteImage(`https://raw.githubusercontent.com/${item.github}/${repo.default_branch}/${candidate}`, item.id || item.name);
           if (iconUrl) break;
         }
-        if (!iconUrl) iconUrl = await saveRemoteImage(repo.owner?.avatar_url, item.name);
+        if (!iconUrl) iconUrl = await saveRemoteImage(repo.owner?.avatar_url, item.id || item.name);
       }
       const discoveredCommunity = extractCommunity(readme);
       const configuredCommunity = item.communityLinks || [];
@@ -710,12 +710,12 @@ async function enrichRelatedProjects(items) {
       if (!hasLocalIcon) {
         for (const branch of ['master', 'main']) {
           for (const candidate of ['icons/icon.png', 'icon.png', 'assets/icon.png', 'assets/logo.png', 'logo.png']) {
-            iconUrl = await saveRemoteImage(`https://raw.githubusercontent.com/${item.github}/${branch}/${candidate}`, item.name);
+            iconUrl = await saveRemoteImage(`https://raw.githubusercontent.com/${item.github}/${branch}/${candidate}`, item.id || item.name);
             if (iconUrl) break;
           }
           if (iconUrl) break;
         }
-        if (!iconUrl) iconUrl = await saveRemoteImage(`https://github.com/${item.github.split('/')[0]}.png`, item.name);
+        if (!iconUrl) iconUrl = await saveRemoteImage(`https://github.com/${item.github.split('/')[0]}.png`, item.id || item.name);
       }
       const descriptions = localizedGithubDescription(item, webMetadata?.description);
       const updatedAt = webMetadata?.updatedAt || item.updatedAt || null;
@@ -1396,7 +1396,7 @@ async function loadCommunityProjects() {
     // Emptiest groups first so visitors join where there is room; unknown counts go last.
     links.qqGroups = (await Promise.all(links.qqGroups.map(addQqGroupInfo)))
       .sort((a, b) => (a.memberCount ?? Infinity) - (b.memberCount ?? Infinity));
-    const id = (localProject?.id || item.name).toLowerCase();
+    const id = (localProject?.id || item.id || item.name).toLowerCase();
     const aliases = uniqueTerms([item.name, item.github.split('/').at(-1), localProject?.name || ''].map(value => value.toLowerCase())).filter(alias => alias !== id);
     return { item, id, aliases, links, communityFile };
   }));

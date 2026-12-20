@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://ok-script.com/assets/social/ok-manager.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-manager">
   <meta property="og:image" content="https://ok-script.com/assets/social/ok-manager-zh-tw.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-manager — OK腳本管家 · 多遊戲日常 · Windows">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="佇列與執行位置 · 中文 · ok-manager · 繁體中文"><meta name="twitter:description" content="把專案加入佇列後，點選「開始佇列」，預設按卡片順序依次執行，今天已在佇列中完成的專案會自動跳過。 「開啟介面」用於配 — ok-manager 繁體中文文件"><meta name="twitter:image" content="https://ok-script.com/assets/social/ok-manager-zh-tw.png"><meta name="twitter:image:alt" content="ok-manager — OK腳本管家 · 多遊戲日常 · Windows">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"佇列與執行位置 · 中文 · ok-manager · 繁體中文","description":"把專案加入佇列後，點選「開始佇列」，預設按卡片順序依次執行，今天已在佇列中完成的專案會自動跳過。 「開啟介面」用於配 — ok-manager 繁體中文文件","url":"https://ok-script.com/ok-manager/zh-TW/docs/queue/","inLanguage":"zh-TW","dateModified":"2026-12-18T23:59:48+08:00","image":"https://ok-script.com/assets/social/ok-manager-zh-tw.png","author":{"@type":"Organization","name":"ok-manager","url":"https://github.com/ok-oldking/ok-manager"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-manager","item":"https://ok-script.com/ok-manager/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://ok-script.com/ok-manager/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"佇列與執行位置","item":"https://ok-script.com/ok-manager/zh-TW/docs/queue/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"佇列與執行位置 · 中文 · ok-manager · 繁體中文","description":"把專案加入佇列後，點選「開始佇列」，預設按卡片順序依次執行，今天已在佇列中完成的專案會自動跳過。 「開啟介面」用於配 — ok-manager 繁體中文文件","url":"https://ok-script.com/ok-manager/zh-TW/docs/queue/","inLanguage":"zh-TW","dateModified":"2026-12-20T10:41:11+08:00","image":"https://ok-script.com/assets/social/ok-manager-zh-tw.png","author":{"@type":"Organization","name":"ok-manager","url":"https://github.com/ok-oldking/ok-manager"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-manager","item":"https://ok-script.com/ok-manager/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://ok-script.com/ok-manager/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"佇列與執行位置","item":"https://ok-script.com/ok-manager/zh-TW/docs/queue/"}]}]}</script>
 
   <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../../assets/site.css?v=df803d22ad">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -73,7 +73,7 @@
 <h3 id="執行超時">執行超時</h3>
 <p>點選「執行任務」右側的向下箭頭展開卡片，在左側選擇最長執行時間（預設 1 小時，可選 15 分鐘至 12 小時或不限時）。超時後該專案的程序樹會被終止、標記為失敗並跳過，佇列繼續執行後面的專案，避免一個卡死的專案阻塞整個佇列。</p>
 <h2 id="定時計劃">定時計劃</h2>
-<p>自動執行與電源操作都在「定時計劃」頁設定，佇列欄會顯示一行摘要和跳轉連結。</p>
+<p>在「定時計劃」的「佇列啟動方式」中選擇一種方式。佇列欄會顯示當前選擇或下次執行時間。如果升級前同時啟用了定時執行和其他自動執行方式，升級後會保留定時計劃。</p>
 <table>
 <thead>
 <tr>
@@ -82,16 +82,28 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>每天定時執行</td>
-<td>設定一個每天執行的時間（以 10 分鐘為單位），可開關。OK指令碼管家 已關閉時，Windows 計劃任務會在執行前幾分鐘啟動它。因電腦關機或睡眠而錯過的定時，會在回到 Windows 後補跑一次；執行時如有專案正在單獨執行，會等它結束再啟動佇列</td>
+<td>僅手動執行</td>
+<td>開啟管家不會執行佇列，點選執行按鈕即可開始</td>
 </tr>
 <tr>
-<td>啟動 OK指令碼管家 時</td>
-<td>開機自啟動，以及軟體啟動後或電腦空閒 15 分鐘後自動執行佇列（每天最多一次）</td>
+<td>每天定時執行</td>
+<td>以 10 分鐘為單位設定時間。Windows 計劃任務可能提前開啟管家，佇列會等到設定時間。例如，設定 09:30 後，09:21 登入或 09:28 喚醒都不會提前執行。當天錯過的定時會在管家啟動後補跑，跨日後不再補跑。若有專案正在單獨執行，佇列會等它結束</td>
+</tr>
+<tr>
+<td>啟動OK指令碼管家後執行</td>
+<td>啟動管家時立即執行，或延遲 15 分鐘或 1 小時執行。每天最多一次，以「設定」中的「每日重新整理時間」為準</td>
+</tr>
+<tr>
+<td>電腦空閒 15 分鐘後</td>
+<td>電腦連續空閒 15 分鐘後執行，每天最多一次</td>
+</tr>
+<tr>
+<td>登入 Windows 時啟動管家</td>
+<td>單獨控制登入時是否開啟管家，佇列仍按所選方式執行</td>
 </tr>
 <tr>
 <td>喚醒電腦</td>
-<td>在每次定時執行前幾分鐘把電腦從睡眠或休眠中喚醒。需要允許 Windows 喚醒定時器，頁面會顯示當前狀態並可一鍵開啟。已關機的電腦無法喚醒</td>
+<td>僅在選擇「每天定時執行」時可用。在定時執行前幾分鐘把電腦從睡眠或休眠中喚醒。需要允許 Windows 喚醒定時器，頁面會顯示當前狀態並可一鍵開啟。已關機的電腦無法喚醒</td>
 </tr>
 <tr>
 <td>佇列完成後</td>
@@ -105,14 +117,15 @@
 <h2 id="托盤與開機自啟動">托盤與開機自啟動</h2>
 <ul>
 <li><strong>托盤圖示</strong>：關閉主視窗會最小化到托盤，可以從托盤顯示主視窗、開始或停止佇列、退出軟體。</li>
-<li><strong>開機自啟動</strong>：預設開啟，可以在「設定」中關閉。</li>
+<li><strong>登入 Windows 時啟動管家</strong>：預設開啟，可以在「定時計劃」中關閉。</li>
 </ul>
 <h2 id="安卓模擬器">安卓模擬器</h2>
 <p>「模擬器」頁會識別本機的 MuMu 和雷電模擬器。安裝了新的模擬器例項後，點選「掃描重新整理」。MAA 和 ALAS 可以按順序在多個模擬器例項上執行。</p>
 <p><strong>ALAS（碧藍航線）</strong> 先點選「開啟介面」配置預設的 <code>alas</code> 例項並關閉它的排程器。在專案卡片上點選「選擇執行目標」，勾選需要啟動的模擬器，然後點選「執行任務」或執行佇列。管家會臨時切換 <code>config/alas.json</code> 中的裝置地址，執行結束後恢復原地址。多個模擬器共用同一份任務進度。未選擇模擬器時無法執行任務，仍可開啟 ALAS 介面。</p>
+<p><strong>BAAH</strong> 開啟介面，儲存安卓配置。讓 BAAH 緊跟 MAA，並在兩個專案上選擇同一個模擬器例項。管家會保持該例項執行，等 ADB 就緒再用最近儲存的配置執行任務。本次執行由管家管理模擬器的啟停，結束後恢復 BAAH 的連線與啟停設定。管家只會關閉自己啟動的例項。若要使用 Steam 或 BAAH 自己的連線設定，請選「主桌面」。</p>
 <p><strong>M9A（MFAAvalonia）</strong> 先開啟介面，為每個模擬器分別儲存一個例項，配置好 ADB 地址和任務。由管家啟動模擬器時，將 M9A 的「啟動前」設為「無」。勾選多個模擬器時，佇列例項保留預設選項，管家會按 ADB 地址逐個匹配。多個例項共用同一地址時，請指定例項名。無法唯一匹配時該目標會報錯停止。如果希望由 M9A 自行選擇裝置，請改選「主桌面」。</p>
 <h2 id="執行報告">執行報告</h2>
 <p>執行後會生成帶截圖的報告，標出畫面卡住、日誌停滯和報錯的地方。開啟「執行報告」頁可以檢視最近 7 天的記錄，也可以在「設定」中關閉報告。</p>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/ok-oldking/ok-manager/blob/168094b128db67db7b77942280f136dbf8b3cc31/docs/queue.md"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月19日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#執行佇列" style="margin-left:0px">執行佇列</a><a href="#三月七小助手" style="margin-left:10px">三月七小助手</a><a href="#執行位置" style="margin-left:10px">執行位置</a><a href="#執行超時" style="margin-left:10px">執行超時</a><a href="#定時計劃" style="margin-left:0px">定時計劃</a><a href="#並行執行" style="margin-left:10px">並行執行</a><a href="#托盤與開機自啟動" style="margin-left:0px">托盤與開機自啟動</a><a href="#安卓模擬器" style="margin-left:0px">安卓模擬器</a><a href="#執行報告" style="margin-left:0px">執行報告</a></nav></aside></main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/ok-oldking/ok-manager/blob/8352c54a5487c526da67f36a59c248c3cd4d3b45/docs/queue.md"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月20日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#執行佇列" style="margin-left:0px">執行佇列</a><a href="#三月七小助手" style="margin-left:10px">三月七小助手</a><a href="#執行位置" style="margin-left:10px">執行位置</a><a href="#執行超時" style="margin-left:10px">執行超時</a><a href="#定時計劃" style="margin-left:0px">定時計劃</a><a href="#並行執行" style="margin-left:10px">並行執行</a><a href="#托盤與開機自啟動" style="margin-left:0px">托盤與開機自啟動</a><a href="#安卓模擬器" style="margin-left:0px">安卓模擬器</a><a href="#執行報告" style="margin-left:0px">執行報告</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span>以 AGPL-3.0 授權開源。文件由專案原始碼自動產生。</span><div class="footer-links"><a class="github-link" href="https://github.com/ok-oldking/ok-manager"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a><a href="../../../../zh-TW/">全部專案</a></div></div></footer>
   <script src="../../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

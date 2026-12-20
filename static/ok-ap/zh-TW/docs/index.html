@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-ap">
   <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap-zh-tw.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-ap — 藍色星原：旅謠 · 視覺自動化 · Windows">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="專案首頁 · ok-ap · 繁體中文"><meta name="twitter:description" content="面向《藍色星原：旅謠》（Azur Promilia）的遊戲自動化專案，基於 ok-script 開發。 專案已接入實機自動化支 — ok-ap 繁體中文文件"><meta name="twitter:image" content="https://ok-script.com/assets/social/ok-ap-zh-tw.png"><meta name="twitter:image:alt" content="ok-ap — 藍色星原：旅謠 · 視覺自動化 · Windows">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"專案首頁 · ok-ap · 繁體中文","description":"面向《藍色星原：旅謠》（Azur Promilia）的遊戲自動化專案，基於 ok-script 開發。 專案已接入實機自動化支 — ok-ap 繁體中文文件","url":"https://ok-script.com/ok-ap/zh-TW/docs/","inLanguage":"zh-TW","dateModified":"2026-12-18T17:13:43+08:00","image":"https://ok-script.com/assets/social/ok-ap-zh-tw.png","author":{"@type":"Organization","name":"ok-ap","url":"https://github.com/longer-sausage/ok-ap"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-ap","item":"https://ok-script.com/ok-ap/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://ok-script.com/ok-ap/zh-TW/docs/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"專案首頁 · ok-ap · 繁體中文","description":"面向《藍色星原：旅謠》（Azur Promilia）的遊戲自動化專案，基於 ok-script 開發。 專案已接入實機自動化支 — ok-ap 繁體中文文件","url":"https://ok-script.com/ok-ap/zh-TW/docs/","inLanguage":"zh-TW","dateModified":"2026-12-19T23:43:34+08:00","image":"https://ok-script.com/assets/social/ok-ap-zh-tw.png","author":{"@type":"Organization","name":"ok-ap","url":"https://github.com/longer-sausage/ok-ap"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-ap","item":"https://ok-script.com/ok-ap/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://ok-script.com/ok-ap/zh-TW/docs/"}]}]}</script>
 
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=df803d22ad">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -39,7 +39,12 @@
 選擇路線、巡遊、終端下單或已註冊的一次性任務。可重複新增同一目標，每一行單獨設定。
 「試跑一輪」只跑迴圈成員一次，不觸發定時表和隨隊製作。試跑會真實執行所選操作，包含下單、購買等。
 「啟動」會持續執行。「暫停」保留當前進度，點「繼續」接著執行。
-<strong>停止後再啟動會從頭排程當前方案</strong>，保留定時記錄和冷卻時間。可以直接編輯或換方案。重新開啟程式也需要手動啟動。</p>
+<strong>停止後再啟動會從頭排程當前方案</strong>，保留定時記錄和冷卻時間。可以直接編輯或換方案。普通開啟程式時，佇列不會自動啟動。</p>
+<p><strong>用 Windows 計劃任務啟動。</strong> 在「超級佇列」中儲存或讀取方案，再到「計劃任務」中建立任務，選擇「超級佇列」並設定啟動時間。
+每次觸發時，程式會按「啟動」模式持續執行<strong>最近一次成功儲存或讀取的方案</strong>。
+例如，建立計劃後又讀取了「夜間」方案，下次觸發就會執行「夜間」。
+未儲存的修改不會生效。找不到方案或無法讀取時，程式會提示並取消啟動。
+要安排佇列內各成員的執行時間，請使用下方的「定時佇列」。</p>
 <ul>
 <li><strong>迴圈佇列</strong>從上到下輪轉。比如依次新增巡遊、終端下單、收集路線。
 下單成員有未完成請求時會跳過，避免每輪重複加量。</li>
@@ -204,6 +209,8 @@ S 級（800 點），達成「萬物為劍」並領取五結局獎勵。即使�
 停步 3 秒後仍未出現小鋪互動圖示時，任務最多重試 2 次。
 只有確認仍在主介面且尚未按過 F，才會重新進入家園再前往小鋪。
 首頁 12 種每日限購種子各有一個開關，預設全關。任務會開啟批次購買，將勾選且有貨的種子逐種設為最大數量，最後一次付款。
+左側「危機討伐」通知遮住商品時，任務會等通知消失再核對商品和數量。
+每步最多額外等待 90 秒。點選購買後遇到遮擋時，任務只檢查是否到賬。
 免費金麥和果樹種子不參與購買。執行期間請勿手動選購。若付款後未識別到獲得物品的彈窗，請先核對背包，任務不會自動重複付款。</li>
 <li><strong>更新背包庫存 (<code>HomeInventoryTask</code>)</strong> 一鍵收集家園並掃描常規背包，檢查「請求管理」中的補貨規則，只登記待辦。此任務不會訪問背包裝備頁，也不會製作物品或提交家園訂單。</li>
 <li><strong>一鍵家園訂單 (<code>HomeOrderTask</code>)</strong> 先一鍵收集家園並交付已備齊的中高階訂單。缺料時與家園終端共用一次背包掃描，按能完成的整單預留已有成品，直接向終端請求缺少的物品。單獨執行時，製作完成後需再次執行看板交付。作為佇列成員且開啟隨隊製作時，入包後會重新開啟看板，按物品和需求數量匹配原訂單。每確認剩餘訂單數減少一單，就釋放這一單的預留。未能匹配或未確認的部分保留，需人工核對。兩個選項預設關閉。<ul>
@@ -229,6 +236,9 @@ S 級（800 點），達成「萬物為劍」並領取五結局獎勵。即使�
 <li><strong>祖贊卡之梯</strong> 跟蹤圖騰擺動並自動放置。</li>
 <li><strong>音遊</strong> 自動演奏當前曲目，支援長按和雙鍵連擊。開啟後可調整「輸入延遲 (ms)」。</li>
 <li><strong>寶箱開鎖</strong> 校準顏色條帶，在鑰匙對齊時點選開鎖。</li>
+<li><strong>奇波好夥伴</strong> 手動開始挑戰後，自動配對消牌。
+若棋盤持續無解且剩餘數量核對一致，指令碼會儲存棋盤截圖並嘗試重開，最多 5 次。
+重開會丟棄本局進度。</li>
 </ol>
 </li>
 <li><strong>自動衝刺 (<code>AutoSprintTask</code>)</strong> 在遊戲前臺按住任一 Shift 半秒後開始衝刺，
@@ -237,7 +247,7 @@ S 級（800 點），達成「萬物為劍」並領取五結局獎勵。即使�
 <li><strong>自動跳過劇情 (<code>SkipDialogTask</code>)</strong> 在劇情梗概頁看到「本次登入不再提示」時，先勾選，再點選「跳過劇情」。已勾選時直接跳過，無需開啟「確認提示彈窗」。</li>
 <li><strong>星結契約輔助 (<code>StarLinkAssistTask</code>)</strong>：螢幕中心準心光圈圓弧擬合與自動命中。</li>
 </ul>
-<p>首次安裝時，「自動小遊戲」的三個玩法開關均預設關閉。升級時沿用原來各玩法的開關和引數，之前有任一玩法啟用就會開啟「自動小遊戲」總開關。只有舊版一次性任務配置時，保留已有引數，對應玩法預設關閉。</p>
+<p>首次安裝時，「自動小遊戲」的四個玩法開關均預設關閉。升級時沿用原來各玩法的開關和引數，之前有任一玩法啟用就會開啟「自動小遊戲」總開關。只有舊版一次性任務配置時，保留已有引數，對應玩法預設關閉。</p>
 <h2 id="按鍵對映">按鍵對映</h2>
 <p>如果你在遊戲裡把互動鍵從 F 改成了 G，開啟「設定 → 按鍵對映」，
 點選「新增對映」，在鍵盤上先按 F，再按 G。兩列顯示 <code>F → G</code> 後，
@@ -413,11 +423,12 @@ Python 程式碼。匯入他人路線時，請先檢查 <code>meta.py</code> 及
 │       └── lang/               lang JSON 读取器
 ├── ok_templates/               内置截图的完整游戏画面及源 COCO 标注
 ├── assets/templates/           按标注导出的运行时拆分模板
-├── assets/lang/                OCR 语言匹配 JSON（6 种语言）
-├── i18n/*/LC_MESSAGES/ok.po    UI 文案 gettext 国际化目录
+├── assets/lang/                OCR 语言匹配 JSON（5 种语言）
+├── i18n_src/                   UI 文案模块化翻译源（编译生成 i18n/*/LC_MESSAGES/ok.mo，不入库）
 ├── user_data/                  项目持久化数据（角色模板、战斗方案、路线、账号覆盖、日常汇总）
 ├── tests/                      unittest 单元测试
-├── scripts/ tools/             编译、检查、多语言维护等工具脚本
+├── scripts/release/            生成发布依赖、同步更新仓库的 Git 钩子
+├── tools/                      UI 翻译维护、游戏资源提取、模型训练和日志诊断
 ├── docs/                       项目与开发文档
 └── .github/workflows/          CI/CD（build / release / pr-test / docs）
 </code></pre>
@@ -434,6 +445,6 @@ uv run python -m unittest discover -s tests
 # 或使用 PowerShell 逐文件运行测试
 ./run_tests.ps1
 </code></pre>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/index.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月19日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#功能概覽" style="margin-left:0px">功能概覽</a><a href="#超級佇列" style="margin-left:10px">超級佇列</a><a href="#自動源千代活動" style="margin-left:10px">自動源千代活動</a><a href="#家園終端" style="margin-left:10px">家園終端</a><a href="#一次性日常任務-src-tasks-onetime" style="margin-left:10px">一次性日常任務 (src/tasks/onetime/)</a><a href="#觸發任務-src-tasks-trigger" style="margin-left:10px">觸發任務 (src/tasks/trigger/)</a><a href="#按鍵對映" style="margin-left:0px">按鍵對映</a><a href="#角色管理" style="margin-left:0px">角色管理</a><a href="#戰鬥方案" style="margin-left:0px">戰鬥方案</a><a href="#創意工坊" style="margin-left:0px">創意工坊</a><a href="#地圖巡遊" style="margin-left:0px">地圖巡遊</a><a href="#固定路線刷閃與收集" style="margin-left:0px">固定路線刷閃與收集</a><a href="#快速導航" style="margin-left:0px">快速導航</a><a href="#專案結構" style="margin-left:0px">專案結構</a><a href="#開發與測試" style="margin-left:0px">開發與測試</a></nav></aside></main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/docs/index.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月20日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#功能概覽" style="margin-left:0px">功能概覽</a><a href="#超級佇列" style="margin-left:10px">超級佇列</a><a href="#自動源千代活動" style="margin-left:10px">自動源千代活動</a><a href="#家園終端" style="margin-left:10px">家園終端</a><a href="#一次性日常任務-src-tasks-onetime" style="margin-left:10px">一次性日常任務 (src/tasks/onetime/)</a><a href="#觸發任務-src-tasks-trigger" style="margin-left:10px">觸發任務 (src/tasks/trigger/)</a><a href="#按鍵對映" style="margin-left:0px">按鍵對映</a><a href="#角色管理" style="margin-left:0px">角色管理</a><a href="#戰鬥方案" style="margin-left:0px">戰鬥方案</a><a href="#創意工坊" style="margin-left:0px">創意工坊</a><a href="#地圖巡遊" style="margin-left:0px">地圖巡遊</a><a href="#固定路線刷閃與收集" style="margin-left:0px">固定路線刷閃與收集</a><a href="#快速導航" style="margin-left:0px">快速導航</a><a href="#專案結構" style="margin-left:0px">專案結構</a><a href="#開發與測試" style="margin-left:0px">開發與測試</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span>以 AGPL-3.0 授權開源。文件由專案原始碼自動產生。</span><div class="footer-links"><a class="github-link" href="https://github.com/longer-sausage/ok-ap"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a><a href="../../../zh-TW/">全部專案</a></div></div></footer>
   <script src="../../../assets/site.js?v=0be4bd0116" defer></script></body></html>
