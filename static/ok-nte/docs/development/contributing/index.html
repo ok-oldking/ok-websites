@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://ok-script.com/assets/social/ok-nte.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-nte">
   <meta property="og:image" content="https://ok-script.com/assets/social/ok-nte-zh-cn.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-nte — 异环 · 后台自动化 · Windows">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="贡献与验证 · 开发 · ok-nte · 简体中文"><meta name="twitter:description" content="保持改动小且可审查；不要顺手重构无关文件。 自动化仍应只通过 UI、OCR、系统音频和常规输入与游戏交互。 不要提交用户日志 — ok-nte 简体中文文档"><meta name="twitter:image" content="https://ok-script.com/assets/social/ok-nte-zh-cn.png"><meta name="twitter:image:alt" content="ok-nte — 异环 · 后台自动化 · Windows">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"贡献与验证 · 开发 · ok-nte · 简体中文","description":"保持改动小且可审查；不要顺手重构无关文件。 自动化仍应只通过 UI、OCR、系统音频和常规输入与游戏交互。 不要提交用户日志 — ok-nte 简体中文文档","url":"https://ok-script.com/ok-nte/docs/development/contributing/","inLanguage":"zh-CN","dateModified":"2026-12-20T03:10:13+08:00","image":"https://ok-script.com/assets/social/ok-nte-zh-cn.png","author":{"@type":"Organization","name":"ok-nte","url":"https://github.com/BnanZ0/ok-nte"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-nte","item":"https://ok-script.com/ok-nte/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://ok-script.com/ok-nte/docs/"},{"@type":"ListItem","position":3,"name":"贡献与验证","item":"https://ok-script.com/ok-nte/docs/development/contributing/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"贡献与验证 · 开发 · ok-nte · 简体中文","description":"保持改动小且可审查；不要顺手重构无关文件。 自动化仍应只通过 UI、OCR、系统音频和常规输入与游戏交互。 不要提交用户日志 — ok-nte 简体中文文档","url":"https://ok-script.com/ok-nte/docs/development/contributing/","inLanguage":"zh-CN","dateModified":"2026-12-26T10:00:15+08:00","image":"https://ok-script.com/assets/social/ok-nte-zh-cn.png","author":{"@type":"Organization","name":"ok-nte","url":"https://github.com/BnanZ0/ok-nte"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-nte","item":"https://ok-script.com/ok-nte/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://ok-script.com/ok-nte/docs/"},{"@type":"ListItem","position":3,"name":"贡献与验证","item":"https://ok-script.com/ok-nte/docs/development/contributing/"}]}]}</script>
 
   <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../../assets/site.css?v=df803d22ad">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -38,6 +38,24 @@
 <li>不要提交用户日志、截图、配置、账号信息、密钥或个人路径。</li>
 <li>涉及战斗 planner、战斗状态、声音捕获或用户数据兼容性时，补充相应测试并说明风险。</li>
 </ul>
+<h2 id="将插件任务加入日常任务">将插件任务加入日常任务</h2>
+<p>在插件已加载的一次性任务类上使用 <code>register_daily_task</code>。插件仍需通过 ok-script 加载该类。日常执行调用实例的 <code>do_run()</code>。</p>
+<pre><code class="language-python">from src.tasks.BaseNTETask import BaseNTETask
+from src.tasks.daily.DailyRoutineTask import register_daily_task
+from src.tasks.NTEOneTimeTask import NTEOneTimeTask
+
+
+@register_daily_task(&quot;city_delivery&quot;)
+class CityDeliveryTask(NTEOneTimeTask, BaseNTETask):
+    def do_run(self):
+        ...
+</code></pre>
+<ul>
+<li>使用稳定且唯一的 ID。迁移旧插件时保留原 ID 并移除手动追加到 <code>DAILY_ROUTINE_ENTRIES</code> 的代码。ID 冲突时保留已有条目并记录错误。</li>
+<li>默认不勾选。可传入 <code>enabled_by_default=True</code> 设置初始选择，或使用 <code>exclusive_group=&quot;daily_anomaly&quot;</code> 与同组任务互斥。</li>
+<li>日常参数与独立任务参数分开保存。需要专用配置时传入 <code>daily_config=True</code>，任务类的 <code>setup_config</code> 将收到 <code>daily=True</code>。</li>
+<li>每次启动后首次执行日常任务（单项或批量）时，清理当时未注册任务的勾选、顺序和参数，包括因插件加载失败而未注册的任务。仅打开日常页面不会清理。</li>
+</ul>
 <h2 id="外置角色的同目录导入">外置角色的同目录导入</h2>
 <p>每个外置角色目录拥有独立的 Python 包命名空间。同队角色可以直接使用相对导入,
 无需 <code>__init__.py</code>, 也不需要修改 <code>sys.path</code> 或手动维护 <code>sys.modules</code>:</p>
@@ -65,6 +83,6 @@ Python 源文件对应的当前解释器字节码缓存及已加载的外置模�
 <pre><code class="language-powershell">.\.venv\Scripts\python.exe -m unittest discover -s tests -p &quot;*.py&quot; --top-level-directory .
 </code></pre>
 <p>请在提交说明中写明已运行的验证，以及因环境限制未运行的验证。</p>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/BnanZ0/ok-nte/blob/7b768a55762e8600037560328e6acbce0b6cb205/docs/zh-CN/development/contributing.md"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月20日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#变更原则" style="margin-left:0px">变更原则</a><a href="#外置角色的同目录导入" style="margin-left:0px">外置角色的同目录导入</a><a href="#文档贡献" style="margin-left:0px">文档贡献</a><a href="#代码验证" style="margin-left:0px">代码验证</a></nav></aside></main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/BnanZ0/ok-nte/blob/4371c3a243462677802563cb8a800900bc8d03c6/docs/zh-CN/development/contributing.md"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月26日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#变更原则" style="margin-left:0px">变更原则</a><a href="#将插件任务加入日常任务" style="margin-left:0px">将插件任务加入日常任务</a><a href="#外置角色的同目录导入" style="margin-left:0px">外置角色的同目录导入</a><a href="#文档贡献" style="margin-left:0px">文档贡献</a><a href="#代码验证" style="margin-left:0px">代码验证</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span>以 AGPL-3.0 协议开源。文档由项目源码自动生成。</span><div class="footer-links"><a class="github-link" href="https://github.com/BnanZ0/ok-nte"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a><a href="../../../../">全部项目</a></div></div></footer>
   <script src="../../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

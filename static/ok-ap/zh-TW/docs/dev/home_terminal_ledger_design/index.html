@@ -1,0 +1,608 @@
+<!doctype html><html lang="zh-TW" data-theme="light" itemscope itemtype="https://schema.org/WebPage"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+  <title>家園賬本演算法 · 开发 · ok-ap · 繁體中文</title><meta name="description" content="架構和介面中的 HomeTerminal 按實際產出更新制作請 求。本頁說明批次分配、庫存更新和製作計劃的計算方法。 第 1 — ok-ap 繁體中文文件"><meta name="keywords" content="ok-ap, okap, GitHub, longer-sausage/ok-ap, longer-sausage, 藍色星原：旅謠, 視覺自動化, Windows, 遊戲自動化, 電腦視覺, 圖像辨識, 開源軟體, Windows 自動化, documentation, 文件"><meta name="author" content="longer-sausage">
+  <meta itemprop="name" content="家園賬本演算法 · 开发 · ok-ap · 繁體中文"><meta itemprop="image" content="https://ok-script.com/assets/social/ok-ap.jpg"><link rel="image_src" href="https://ok-script.com/assets/social/ok-ap.jpg">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="googlebot" content="index,follow"><link rel="canonical" href="https://ok-script.com/ok-ap/zh-TW/docs/dev/home_terminal_ledger_design/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="OK Automation"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:title" content="家園賬本演算法 · 开发 · ok-ap · 繁體中文"><meta property="og:description" content="架構和介面中的 HomeTerminal 按實際產出更新制作請 求。本頁說明批次分配、庫存更新和製作計劃的計算方法。 第 1 — ok-ap 繁體中文文件" itemprop="description"><meta property="og:url" content="https://ok-script.com/ok-ap/zh-TW/docs/dev/home_terminal_ledger_design/">
+  <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-ap">
+  <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap-zh-tw.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-ap — 藍色星原：旅謠 · 視覺自動化 · Windows">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="家園賬本演算法 · 开发 · ok-ap · 繁體中文"><meta name="twitter:description" content="架構和介面中的 HomeTerminal 按實際產出更新制作請 求。本頁說明批次分配、庫存更新和製作計劃的計算方法。 第 1 — ok-ap 繁體中文文件"><meta name="twitter:image" content="https://ok-script.com/assets/social/ok-ap-zh-tw.png"><meta name="twitter:image:alt" content="ok-ap — 藍色星原：旅謠 · 視覺自動化 · Windows">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"家園賬本演算法 · 开发 · ok-ap · 繁體中文","description":"架構和介面中的 HomeTerminal 按實際產出更新制作請 求。本頁說明批次分配、庫存更新和製作計劃的計算方法。 第 1 — ok-ap 繁體中文文件","url":"https://ok-script.com/ok-ap/zh-TW/docs/dev/home_terminal_ledger_design/","inLanguage":"zh-TW","dateModified":"2026-12-26T03:26:12+08:00","image":"https://ok-script.com/assets/social/ok-ap-zh-tw.png","author":{"@type":"Organization","name":"ok-ap","url":"https://github.com/longer-sausage/ok-ap"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-ap","item":"https://ok-script.com/ok-ap/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://ok-script.com/ok-ap/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"家園賬本演算法","item":"https://ok-script.com/ok-ap/zh-TW/docs/dev/home_terminal_ledger_design/"}]}]}</script>
+
+  <link rel="icon" href="../../../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../../../assets/site.css?v=df803d22ad">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+  </head><body><a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header"><nav class="container nav" aria-label="Primary">
+    <div class="custom-dropdown project-switcher" data-dropdown>
+    <button class="dropdown-trigger project-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false"><span class="dropdown-current-icon"><img src="https://ok-script.com/assets/social/ok-ap.jpg" srcset="../../../../../assets/project-icons/ok-ap.webp 1x" alt="" width="27" height="27" decoding="async"></span><span>ok-ap</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
+    <div class="dropdown-menu project-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option" role="menuitem" href="../../../../../zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-script.svg" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-script</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-ww/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-ww.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-ww</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-manager/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-manager.svg" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-manager</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-nte/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-nte.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-nte</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-star-resonance/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-star-resonance.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-star-resonance</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-end-field/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-end-field.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-end-field</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-onmyoji/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-onmyoji.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-Onmyoji</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-sp/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-sp.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-sp</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-kibo/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-kibo.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-kibo</span></a><a class="dropdown-option" role="menuitem" href="../../../" aria-current="page"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-ap.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-ap</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-gf2/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-gf2.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-gf2</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-duet-night-abyss/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-duet-night-abyss.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-duet-night-abyss</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-bd2/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-bd2.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-bd2</span></a></div>
+  </div>
+    <div class="nav-links" data-nav-links>
+      <a href="../../" aria-current="page">文件</a>
+      <a href="../../../../../zh-TW/#projects">專案</a>
+      <a class="github-link" href="https://github.com/longer-sausage/ok-ap"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a>
+    </div>
+    <div class="nav-actions">
+      <div class="custom-dropdown language-dropdown" data-dropdown>
+    <button class="dropdown-trigger language-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Language"><span class="language-symbol" aria-hidden="true">文</span><span>繁體中文</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
+    <div class="dropdown-menu language-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option language-option" role="menuitem" href="../../../../docs/" data-language-code="zh-CN"><span class="language-code">zh-CN</span><span>简体中文</span></a><a class="dropdown-option language-option" role="menuitem" href="../../" data-language-code="zh-TW" aria-current="page"><span class="language-code">zh-TW</span><span>繁體中文</span></a></div>
+  </div>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="切換明暗模式" title="切換明暗模式">◐</button>
+      <button class="icon-button menu-button" type="button" data-menu aria-label="開啟選單" aria-expanded="false">☰</button>
+    </div>
+  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文件目錄</h2><nav class="docs-nav" aria-label="文件目錄"><a href="../../">專案首頁</a><a href="../../workshop/">創意工坊</a><a href="../quickstart/">快速上手</a><a href="../development/">開發指南</a><a href="../home_refactor/">家園操作與排程</a><a href="../home_terminal_rewrite/">家園終端介面</a><a href="./" class="active" aria-current="page">家園賬本演算法</a><a href="../home_terminal_callers/">家園終端呼叫</a><a href="../super_queue/">超級佇列</a><a href="../screen_loops/">截圖狀態迴圈</a><a href="../jenga_judgment/">祖贊卡之梯判定分析</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../../">ok-ap</a><span>/</span><span>文件</span></div><div class="markdown-body"><h1 id="家園終端賬本演算法與算例">家園終端賬本演算法與算例</h1>
+<p><a href="../home_terminal_rewrite/">架構和介面</a>中的 <code>HomeTerminal</code> 按實際產出更新制作請
+求。本頁說明批次分配、庫存更新和製作計劃的計算方法。</p>
+<p>第 1 至 3 節按普通製作的確定產量計算。
+<a href="#%E4%BB%A5-1-%E4%B8%AA%E8%99%9A%E6%8B%9F%E7%89%A9%E5%93%81%E4%B8%BA%E7%9B%AE%E6%A0%87%E5%B1%95%E5%BC%80%E6%99%AE%E9%80%9A%E9%85%8D%E6%96%B9">家園訂單</a>也用同一個公式，從 1 個虛擬
+物品開始展開。隨機裝備見
+<a href="#4-%E8%A3%85%E5%A4%87%E7%AE%97%E4%BE%8B--%E6%96%B0%E5%81%9A%E4%B8%A4%E4%BB%B6%E4%BA%91%E9%9C%9E%E6%B6%8C">第 4 節的雲霞湧完整算例</a>。</p>
+<h2 id="1-每條製作請求有多少件正在製作">1. 每條製作請求有多少件正在製作</h2>
+<p>製作請求和製作批次共用遞增 ID。確認成功才建立批次，未開工時賬本完全不變。<strong>批
+次只能分配給開工前已經存在的請求。</strong> 同一物品的請求按下單順序分配，先下單的先
+滿足。</p>
+<pre><code class="language-text">allocate_batches(requests, batches)
+    按 ID 升序合并遍历制作请求和已确认开工的批次
+        遇到产量确定的请求，将请求 ID 和剩余数量加入对应物品的队列
+        遇到随机装备请求或锻造批次，跳过
+        遇到批次，从对应队列的第一条请求开始分配
+            分配数量 = min(批次可分配数量, 请求未分配数量)
+            记录批次 ID、请求 ID 和分配数量
+            从两边的临时数量中减去分配数量
+            批次分完或队列为空时停止
+    返回批次分配结果和每条确定产量请求还需安排的数量
+</code></pre>
+<p>分配過程不修改賬本。每次分配至少分完一個批次或滿足一條請求。兩組記錄按建立順序
+儲存，合併遍歷的時間複雜度為 <code>O(请求数 + 批次数)</code>。</p>
+<p>如果只想知道同一物品總共還需安排多少件，可以按 ID 順序累加請求的剩餘數量，遇到
+已開工批次就減去批次剩餘數量，每次最少減到零。多出來的產物可以留作材料，不能提
+前抵扣以後的請求。</p>
+<h3 id="後開工的批次先入包">後開工的批次先入包</h3>
+<p>沿用架構文件的軟木板示例。假設兩個批次開工後暫時沒有其他空閒生產槽。</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>操作</th>
+<th>批次分配</th>
+<th align="right">還需安排</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td>請求 A 製作 4 塊</td>
+<td>無</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>第一批開工 3 塊</td>
+<td>第一批給 A 3 塊</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>請求 B 製作 6 塊</td>
+<td>第一批不能分給 B</td>
+<td align="right">7</td>
+</tr>
+<tr>
+<td>5</td>
+<td>第二批開工 5 塊</td>
+<td>第二批給 A 1 塊、B 4 塊</td>
+<td align="right">2</td>
+</tr>
+</tbody></table>
+<p><strong>按建立順序分配請求，按預計完成時間確認產量。</strong> 預計完成時間相同時，先處理 ID
+較小的批次。每次更新背包時先計算一次批次分配，整次更新使用同一份結果。</p>
+<ol>
+<li>第二批先入包 5 塊。A 完成 1 塊，還需 3 塊。B 完成 4 塊，還需 2 塊。第一批已
+為 A 安排了 3 塊，排程器只需再安排 2 塊。</li>
+<li>第一批到期時只入包 2 塊。A 再完成 2 塊，第一批移除。此時 A 還需 1 塊，B 還
+需 2 塊，排程器需要安排 3 塊。</li>
+</ol>
+<p>如果在第 1 步後取消 A，第一批仍然繼續製作。由於 B 是在第一批開工後才提交的，即
+使這批全部入包，B 仍需製作 2 塊。入包的 3 塊可以用於其他配方。</p>
+<h2 id="2-更新背包時如何計算實際產量">2. 更新背包時如何計算實際產量</h2>
+<p>每種物品共用一份庫存快照。<code>last_count</code> 記錄上次掃描數量，<code>consumed</code> 記錄之後已
+經實際扣除的材料。建築開工和消耗函式分別按已確認的實際耗料登記，不修改
+<code>last_count</code>。</p>
+<pre><code class="language-text">可用库存 = last_count − consumed
+本次推算产量 = max(0, 本次库存 − last_count + consumed)
+本次确认产量 = min(本次推算产量, 同物品制作批次的剩余总量)
+</code></pre>
+<p><code>apply_scan()</code> 按以下順序更新賬本。</p>
+<ol>
+<li>計算每種物品的本次確認產量，按預計完成時間分給對應批次。每件產物只計算一
+次。</li>
+<li>減少批次的 <code>remaining</code>。根據批次分配結果，同步減少對應制作請求的
+<code>remaining</code>。沒有分配給請求的產物只計入庫存。</li>
+<li>把本次掃描數量寫入 <code>last_count</code>，對應的 <code>consumed</code> 清零。沒有掃描的物品保留
+原記錄。</li>
+<li>移除已完成的請求、已全部入包的批次，以及本次收取時已經到期且已掃描產物的批
+次。到期但未入包的部分不計入完成數量。全部修改一次儲存。</li>
+</ol>
+<h3 id="製作-10-塊軟木板-期間其他配方消耗-4-塊">製作 10 塊軟木板，期間其他配方消耗 4 塊</h3>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th align="right">背包庫存</th>
+<th align="right">期間消耗</th>
+<th align="right">本次確認產量</th>
+<th align="right">請求剩餘</th>
+<th align="right">製作中</th>
+<th align="right">需補做</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原有 100 塊，下單並開工 10 塊</td>
+<td align="right">100</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">10</td>
+<td align="right">10</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>製作 6 塊，其他配方用掉 4 塊</td>
+<td align="right">102</td>
+<td align="right">4</td>
+<td align="right">6</td>
+<td align="right">4</td>
+<td align="right">4</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>庫存不變，再次掃描</td>
+<td align="right">102</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">4</td>
+<td align="right">4</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>到期時又入包 2 塊</td>
+<td align="right">104</td>
+<td align="right">0</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>補做的 2 塊入包</td>
+<td align="right">106</td>
+<td align="right">0</td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table>
+<p>第一次更新時，<code>102 − 100 + 4 = 6</code>。最後庫存只增加了 6 塊，實際已製作 10 塊，請
+求完成。如果沒有對應制作批次，外部獲得的物品只增加庫存，不計入製作進度。</p>
+<p><strong>材料消耗按實際扣除數量記錄。</strong> 如果遊戲自動換料、實際開工數量少於計劃數量或
+延遲扣料，直接使用配方預計用量會算錯產量。無法確認消耗時，先避免同時生產和使用
+該材料，重新掃描庫存後再安排相關配方。未掃描與庫存為零要區分，過期的掃描結果不
+能寫入賬本。</p>
+<h2 id="3-請求製作的物品同時也是其他配方的材料">3. 請求製作的物品同時也是其他配方的材料</h2>
+<p><code>plan_crafting()</code> 從成品向原料逐層計算。先合併所有尚未開工的配方對同一種原料的
+需求，再計算這種原料需要製作多少件。多種配方共用一份可用庫存。可替換材料也要統
+一扣減，遇到迴圈配方時跳過當前重複路徑。</p>
+<pre><code class="language-text">P = 同一产物所有制作请求的剩余总量
+A = 已分配给这些请求的制作中数量
+W = 所有已开工批次可确定的剩余产量，包含 A
+S = 可用库存
+M = 所有仍需执行的上层配方对这种材料的需求总量
+
+需制作数量 X = max(0, P − A, M − S − W)
+</code></pre>
+<p>X 需要同時滿足請求數量 <code>A + X ≥ P</code> 和材料用量 <code>S + W + X ≥ M</code>。同一件產物可以
+先計入製作進度，再被其他配方消耗，所以取兩個缺口的較大值。每次製作產出多件時，
+用 X 除以單次產量，向上取整得到製作次數。已開工的配方不再重複計算原料需求。</p>
+<h3 id="軟木板和苗雞木雕">軟木板和苗雞木雕</h3>
+<p>專案<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/data/home_orders.py">配方資料</a>中，配方 <code>302001</code> 每 3 份軟木做 1
+塊軟木板，配方 <code>800001</code> 每 5 塊板做 1 件苗雞木雕。現有 18 份軟木、4 塊板，提交
+兩個製作請求，分別做 6 塊板和 2 件木雕。</p>
+<p>下表各列的單位都是軟木板的塊數。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th align="right">請求剩餘 P</th>
+<th align="right">已分配 A</th>
+<th align="right">製作中 W</th>
+<th align="right">可用庫存 S</th>
+<th align="right">木雕所需 M</th>
+<th align="right">需製作 X</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>剛下單</td>
+<td align="right">6</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">4</td>
+<td align="right">10</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td>軟木板分兩批各開工 3 塊</td>
+<td align="right">6</td>
+<td align="right">6</td>
+<td align="right">6</td>
+<td align="right">4</td>
+<td align="right">10</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>第一批 3 塊入包</td>
+<td align="right">3</td>
+<td align="right">3</td>
+<td align="right">3</td>
+<td align="right">7</td>
+<td align="right">10</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>用 5 塊製作第一件木雕</td>
+<td align="right">3</td>
+<td align="right">3</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">5</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>第二批 3 塊入包</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">5</td>
+<td align="right">5</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>用 5 塊製作第二件木雕</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table>
+<p>第二批入包時，<code>5 − 7 + 5 = 3</code>。軟木板的製作請求已完成。兩件木雕分別入包後，再
+更新木雕的製作進度。</p>
+<p>如果第二批到期時只掃到 4 塊板，本次確認產量為 <code>4 − 7 + 5 = 2</code>。移除到期批次
+後，<code>P=1, A=W=0, S=4, M=5</code>，所以 <code>X=1</code>。軟木已經用完，終端提示缺少 3 份軟木。
+補充原料後重新計算即可，無需再新增一條軟木製作請求。</p>
+<h3 id="以-1-個虛擬物品為目標展開普通配方">以 1 個虛擬物品為目標展開普通配方</h3>
+<p>家園訂單呼叫 <code>add_request(recipe, 1, owner=&quot;home.orders&quot;)</code> 時，直接傳入
+<a href="../home_terminal_rewrite/#%E8%99%9A%E6%8B%9F%E9%85%8D%E6%96%B9%E5%92%8C%E6%99%AE%E9%80%9A%E9%85%8D%E6%96%B9%E7%94%A8%E5%90%8C%E4%B8%80%E4%B8%AA%E4%B8%8B%E5%8D%95%E6%8E%A5%E5%8F%A3"><code>VirtualRecipe</code></a>。
+終端為新請求生成虛擬物品 ID <code>V</code>，儲存在 <code>item</code> 中。<code>recipe</code> 儲存原始原料行
+<code>ingredients</code> 和消耗函式的註冊名 <code>consumer</code>。</p>
+<p>每次規劃都從快照中按 <code>item</code> 把虛擬配方和遊戲配方放在同一個索引中。虛擬配方的單
+次產量為 1，跳過 <code>consumed_slots</code> 中的行號，其餘每行對應一個固定材料槽，與
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/data/home_recipes.py#L39-L58">遊戲配方的材料槽</a>用同一套數量計算。規
+劃只讀取配方資料，不呼叫消耗函式，也不修改全域性遊戲資料。</p>
+<pre><code class="language-text">对每条请求，按 item 累加剩余产量 P
+按创建顺序分配已开工批次，算出 A 和 W
+按成品到原料的顺序处理每个物品
+    X = max(0, P − A, M − S − W)
+    如果 X 为 0，跳过
+    查找该产物的配方，没有配方就记录缺少 X 件基础材料
+    执行次数 = 向上取整(X / 单次产量)
+    将配方及次数加入计划
+    按同一规则选料，给每种材料的 M 加上用量 × 执行次数
+</code></pre>
+<p>虛擬物品 V 和軟木板是兩個不同的物品。訂單產生的是 <code>P[V]=1</code>。V 沒有實體庫存和在
+制批次，所以 <code>S[V]=A[V]=W[V]=0</code> 是由配方確定的數值，不需要掃描。V 的計劃次數為
+1。<strong>只有展開 V 的配方時</strong>，所需物品才各自計入 M。不能在計算開始前再把卡片用量
+加一遍，也不能把這些數量作為額外的最終制作請求。</p>
+<p>準備原料時，舊庫存和開工早於下單的批次都可以用於材料供應。普通請求的完成仍受下
+單順序約束。計劃中的在制量不能替代實際投料。只要執行次數仍為 1，即使物料完全齊
+備，也保留 V 這一步。</p>
+<h4 id="兩張卡要軟木板-第三張卡要木雕">兩張卡要軟木板，第三張卡要木雕</h4>
+<p>看板需要軟木板 4 塊、軟木板 3 塊和苗雞木雕 1 件。背包有 2 塊板、30 份軟木、0
+件木雕。另有一條手動請求要求新做 3 塊板。無在制批次。</p>
+<table>
+<thead>
+<tr>
+<th>產物</th>
+<th align="right">最終請求 P</th>
+<th align="right">上層用料 M</th>
+<th align="right">現有庫存 S</th>
+<th align="right">需製作 X</th>
+<th>展開結果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>虛擬物品 V</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td>加入 1 次虛擬配方。木板用料增加 4 + 3，木雕用料增加 1</td>
+</tr>
+<tr>
+<td>苗雞木雕</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td>配方 <code>800001</code> 做 1 次，軟木板用料再增加 5</td>
+</tr>
+<tr>
+<td>軟木板</td>
+<td align="right">3</td>
+<td align="right">12</td>
+<td align="right">2</td>
+<td align="right">10</td>
+<td><code>max(0, 3, 12 − 2) = 10</code>，配方 <code>302001</code> 做 10 次</td>
+</tr>
+<tr>
+<td>軟木</td>
+<td align="right">0</td>
+<td align="right">30</td>
+<td align="right">30</td>
+<td align="right">0</td>
+<td>已有原料足夠，無需補做</td>
+</tr>
+</tbody></table>
+<p>這 10 塊新板中的 3 塊可以完成手動請求。若已有 6 塊板在制，其中 3 塊已分給手動
+請求，則 <code>P=3, A=3, M=12, S=2, W=6</code>，只需再開工 4 塊。若木雕已經有 1 件或已有
+1 件在制，木雕無需再開工，板材需求便只有 7 塊。</p>
+<h4 id="執行時如何避免重複分配">執行時如何避免重複分配</h4>
+<p>普通配方和虛擬配方共用可用庫存 <code>S = last_count − consumed</code>。同一配方內先將重複
+物品用量合計，再與 S 比較。滿足每一項才可執行。多個候選競爭同一份庫存時按共同
+的排程順序選一個，實際扣料後重新計算。沒有單獨的看板物資表，也不在選料時另減一
+次卡片用量。</p>
+<p>上例的執行順序是先做 10 塊板，入包後有 12 塊。木雕消耗 5 塊，餘 7 塊。木雕還在
+製作時，計劃中已有 V，但背包裡木雕為 0。木雕入包後，7 塊板和 1 件木雕均可用，
+排程器才按 <code>consumer</code> 查詢消耗函式並執行 V。若開始時已經有這兩項材料且沒有其他
+請求，第一輪就能執行 V，全程無需進入建築。</p>
+<h4 id="分次消耗如何結算-1-個產物">分次消耗如何結算 1 個產物</h4>
+<p>函式拿到的行號和原始配方對應，每一行只允許確認一次。以下各步均假設沒有其他消耗
+或入包。表中材料數量取自本次仍需執行的配方，已確認的行不再參加後續展開。</p>
+<table>
+<thead>
+<tr>
+<th>遊戲確認的動作</th>
+<th>仍需執行的行</th>
+<th align="right">板材 S</th>
+<th align="right">木雕 S</th>
+<th align="right">虛擬產物還欠</th>
+<th align="right">需要補做的真實物品</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>進入回撥前</td>
+<td>0、1、2</td>
+<td align="right">7</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>第 0 行交掉 4 塊板</td>
+<td>1、2</td>
+<td align="right">3</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>中斷後重啟並重新掃包</td>
+<td>1、2</td>
+<td align="right">3</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>第 2 行交掉 1 件木雕</td>
+<td>1</td>
+<td align="right">3</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>第 1 行交掉 3 塊板</td>
+<td>無</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table>
+<p>第 0 行確認時，同一次儲存裡將 <code>consumed_slots</code> 記為 <code>[0]</code>，給軟木板的
+<code>consumed</code> 加 4。此時板材 <code>S=7−4=3</code>，<code>M=3</code>。重啟後掃到 3 塊，<code>3−7+4=0</code>，沒有新
+增產量。若另有批次同時入包 2 塊，讀到 5 塊時 <code>5−7+4=2</code>，仍能正確計入真實製作請
+求。</p>
+<p>最後一次確認在同一次儲存中登記實際耗料、確認 1 件虛擬產出並移除已完成請求。虛
+擬產出即時結算，永遠不需要等它出現在背包。單次就能確認全部消耗的配方只需一次保
+存。中途取消只撤銷剩餘製作需求，不退回已消耗物品。</p>
+<h2 id="4-裝備算例-新做兩件雲霞湧">4. 裝備算例 · 新做兩件雲霞湧</h2>
+<p>“雲霞湧”是手飾，裝備 ID 為 <code>50045</code>。按專案
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/data/home_forging.py#L166-L215">鍛造配方和裝備索引</a>，以下四種配方都
+可能產出它。權重按配方資料的萬分比換算，用來排序，不能保證實際結果。</p>
+<table>
+<thead>
+<tr>
+<th>優先順序</th>
+<th align="right">配方 ID</th>
+<th>鍛造鋪選擇</th>
+<th align="right">雲霞湧權重</th>
+<th>單次微粒消耗</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td align="right">7</td>
+<td>烈炎之佑 III</td>
+<td align="right">15%</td>
+<td>火元素微粒 200</td>
+</tr>
+<tr>
+<td>2</td>
+<td align="right">8</td>
+<td>烈炎之佑 IV</td>
+<td align="right">12.6%</td>
+<td>火元素微粒 400</td>
+</tr>
+<tr>
+<td>3</td>
+<td align="right">19</td>
+<td>急熾之御 IV</td>
+<td align="right">12.6%</td>
+<td>火元素微粒 400</td>
+</tr>
+<tr>
+<td>4</td>
+<td align="right">6</td>
+<td>烈炎之佑 II</td>
+<td align="right">7.5%</td>
+<td>火元素微粒 50</td>
+</tr>
+</tbody></table>
+<p>優先選能執行的“烈炎之佑 III”。一次消耗黃玉 16 或藍晶 8，另需雲棉布 5、鏡鐵錠
+5、火元素微粒 200。面板若改選其他材料，按實際選擇重新計算。換配方時要重新讀取
+材料表，不能沿用上一張配方的成本。</p>
+<h3 id="從點選製作到第一次鍛造結束">從點選製作到第一次鍛造結束</h3>
+<p>假設背包原有云霞湧 3 件，藍晶 16、雲棉布 5、雲棉 15、鏡鐵錠 10、火元素微粒
+400。選藍晶，兩座建築起初都沒有排隊。示例用配方基礎時間，不計介面操作耗時。遊
+戲顯示的實際耗時優先。</p>
+<table>
+<thead>
+<tr>
+<th>時點</th>
+<th>遊戲畫面和操作</th>
+<th>賬本與排程結果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>下單</td>
+<td>在終端裝備頁選“雲霞湧”，數量 2。此時不操作遊戲</td>
+<td>新請求 <code>quantity=2, remaining=2</code></td>
+</tr>
+<tr>
+<td>點製作</td>
+<td>家園收取，開啟背包，一次掃描材料頁、微粒彈窗和裝備手飾頁</td>
+<td>儲存原有 3 件作快照。兩次鍛造缺 5 份雲棉布</td>
+</tr>
+<tr>
+<td>第一次開工</td>
+<td>家園 → 建築管理 → 紡織鋪，選配方 <code>309001</code>，輸入 5，確認空位少 1 個</td>
+<td>一批用 15 份雲棉做 5 份雲棉布。每份 12 秒，約 60 秒後回訪。裝備請求仍差 2 件</td>
+</tr>
+<tr>
+<td>約 60 秒後</td>
+<td>回家園收取，掃描材料頁，雲棉布從 5 變 10。複用仍有效的其他讀數</td>
+<td>紡織批次完成，鍛造材料已齊。若期間切給其他任務，重新核對原料、微粒和裝備</td>
+</tr>
+<tr>
+<td>第二次開工</td>
+<td>建築管理 → 鍛造鋪 → 烈炎之佑 III，確認選中藍晶、圖譜槽為空，設 2 次。空位穩定從 4 減到 2</td>
+<td><code>attempts=2, received=0</code>。記消耗藍晶 16、雲棉布 10、鏡鐵錠 10、火元素微粒 400。裝備請求仍差 2 件</td>
+</tr>
+<tr>
+<td>鍛造期間</td>
+<td>若有獨立普通配方可以繼續製作，否則退出建築管理並等待</td>
+<td>配方基礎時間每次 60 秒，按序列估算約 120 秒後回訪</td>
+</tr>
+<tr>
+<td>鍛造到期</td>
+<td>家園收取，開啟背包，掃描手飾和相關原料。假設雲霞湧從 3 件變成 4 件</td>
+<td>實際新增 1 件，<code>remaining=1</code>。本批到期移除，按最新庫存試其他候選。材料不足則保留請求</td>
+</tr>
+</tbody></table>
+<h3 id="兩個鍛造槽可能對應哪些結果">兩個鍛造槽可能對應哪些結果</h3>
+<table>
+<thead>
+<tr>
+<th align="right">收取後雲霞湧總數</th>
+<th align="right">本次確認</th>
+<th align="right">請求剩餘</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">3</td>
+<td align="right">0</td>
+<td align="right">2</td>
+<td>兩次都沒出目標，消耗照記。有材料才繼續</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td>只再安排尚缺的 1 件</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td>請求完成，不再進鍛造鋪</td>
+</tr>
+<tr>
+<td align="right">未成功讀到手飾頁</td>
+<td align="right">未知</td>
+<td align="right">2</td>
+<td>保留批次和快照，下次先掃裝備，不得直接重開</td>
+</tr>
+</tbody></table>
+<p>預覽 2 次時，若未確認開工，批次、耗料和請求均不變。若確認空位實際只少 1 個，就
+按成功開工 1 次記賬，成本為藍晶 8、雲棉布 5、鏡鐵錠 5、火元素微粒 200。按這一
+次的時間回訪，不補點第二次。</p>
+<h3 id="同一配方有兩個目標-收取一次後又重啟">同一配方有兩個目標，收取一次後又重啟</h3>
+<p>假設開工前還請求了 1 件“望月之芳”<code>50028</code>，原有 1 件。配方 7 能產出它。開工前同
+時記錄頭飾和手飾兩頁的目標件數。</p>
+<ol>
+<li>兩次鍛造中途提前收取，手飾雲霞湧從 3 變 4，頭飾望月之芳仍是 1。本批儲存
+<code>attempts=2, received=1</code>。兩個請求各剩 1 件，更新快照後程序退出。</li>
+<li>重啟後先讀賬、收取並掃描，手飾仍是 4，頭飾從 1 變 2。手飾增量為 0，不能重複
+記上次那件。頭飾新增 1 件，完成望月之芳請求。整批已確認 2 件，移除批次。</li>
+<li>雲霞湧還差 1 件。如果望月之芳是在該批開工後才追加的請求，則這件只增加庫存，
+新請求仍需另做。</li>
+</ol>
+<p>這個例子只使用原有的三組賬本資料。裝備目標的數量儲存在 <code>stock</code>，鍛造次數和已計
+入請求的件數在 <code>batches</code>，實際還差幾件在 <code>requests</code>。詳見
+<a href="../home_terminal_rewrite/#6-%E8%A3%85%E5%A4%87%E4%BB%8E%E4%B8%8B%E5%8D%95%E5%88%B0%E5%85%A5%E5%8C%85">裝備鍛造流程</a>。</p>
+<h2 id="5-特殊情況">5. 特殊情況</h2>
+<ul>
+<li><strong>料理和微粒。</strong> 料理按實際入包的物品統計，優先分給指定星級的批次，再分給不
+限星級的批次。微粒總數和各類微粒數量不能重複計入庫存。</li>
+<li><strong>隨機鍛造。</strong> 鍛造次數不能直接算作目標裝備的產量。目標裝備入包後才更新制作
+進度。同一目標的批次結束前不重複投料，結束後根據剩餘請求數量重新安排。</li>
+<li><strong>外部獲取和延遲入包。</strong> 有同物品正在製作時，只看庫存變化無法區分製作產物和
+外部獲得的物品。舊批次到期後直接補做也可能造成超產。如果要精確區分來源，需要
+遊戲提供可靠的收取明細。</li>
+</ul>
+<h2 id="6-演算法驗證範圍">6. 演算法驗證範圍</h2>
+<p>以下檢查使用獨立整數模型，尚未進行實機驗證。</p>
+<ul>
+<li>在 6 個有序位置上分別放置空記錄、請求 1 件、請求 2 件、開工 1 件或開工 2
+件，共 15,625 種組合。對比 <code>allocate_batches()</code> 的分配數量與逐件窮舉的最大合
+法分配數量。另檢查 56,250 次入包、37,500 次取消和 18,750 次部分入包後到期。</li>
+<li><code>P、W、S、M</code> 分別取 0 到 10，<code>A</code> 取 0 到 <code>min(P,W)</code>，共 61,226 組。檢查 X 同
+時滿足製作請求和原料需求，少一件就不夠，並且按 X 開工後重新計算不會重複安排
+製作。</li>
+<li>用獨立於看板的消耗函式檢查原料不足、同物品多行、一次確認全部材料、缺失函式、
+過期確認和部分消耗後丟擲異常。</li>
+<li>家園訂單用軟木板和木雕檢查了 34,650 組材料需求、普通請求、在制量和庫存組合。
+三張卡按 6 種順序交付，每張確認後都模擬儲存和重啟，另測兩張完全相同的卡片和
+重複回執。</li>
+<li>裝備部分用獨立模型檢查了 546 種中途收取與重啟的組合。每批 1 到 4 次，每次可
+能掉落雲霞湧、望月之芳或其他裝備，在每個可能的收取位置重複掃描、儲存和恢復。
+另測部分頁籤缺失、實際開工少於預覽、開工後才追加請求。</li>
+</ul>
+<p>另運行了現有普通製作、鍛造目錄、裝備識別和麵板操作等 56 項測試，全部通過。這些
+測試驗證當前遊戲操作程式碼。新排程器的實際選料回傳、材料扣除時機和預計完成時間仍
+需實現後實機驗證。</p>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/docs/dev/home_terminal_ledger_design.md"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月26日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#1-每條製作請求有多少件正在製作" style="margin-left:0px">1. 每條製作請求有多少件正在製作</a><a href="#後開工的批次先入包" style="margin-left:10px">後開工的批次先入包</a><a href="#2-更新背包時如何計算實際產量" style="margin-left:0px">2. 更新背包時如何計算實際產量</a><a href="#製作-10-塊軟木板-期間其他配方消耗-4-塊" style="margin-left:10px">製作 10 塊軟木板，期間其他配方消耗 4 塊</a><a href="#3-請求製作的物品同時也是其他配方的材料" style="margin-left:0px">3. 請求製作的物品同時也是其他配方的材料</a><a href="#軟木板和苗雞木雕" style="margin-left:10px">軟木板和苗雞木雕</a><a href="#以-1-個虛擬物品為目標展開普通配方" style="margin-left:10px">以 1 個虛擬物品為目標展開普通配方</a><a href="#4-裝備算例-新做兩件雲霞湧" style="margin-left:0px">4. 裝備算例 · 新做兩件雲霞湧</a><a href="#從點選製作到第一次鍛造結束" style="margin-left:10px">從點選製作到第一次鍛造結束</a><a href="#兩個鍛造槽可能對應哪些結果" style="margin-left:10px">兩個鍛造槽可能對應哪些結果</a><a href="#同一配方有兩個目標-收取一次後又重啟" style="margin-left:10px">同一配方有兩個目標，收取一次後又重啟</a><a href="#5-特殊情況" style="margin-left:0px">5. 特殊情況</a><a href="#6-演算法驗證範圍" style="margin-left:0px">6. 演算法驗證範圍</a></nav></aside></main>
+  <footer class="site-footer"><div class="container footer-row"><span>以 AGPL-3.0 授權開源。文件由專案原始碼自動產生。</span><div class="footer-links"><a class="github-link" href="https://github.com/longer-sausage/ok-ap"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a><a href="../../../../../zh-TW/">全部專案</a></div></div></footer>
+  <script src="../../../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

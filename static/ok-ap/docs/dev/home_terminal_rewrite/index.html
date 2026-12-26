@@ -1,0 +1,828 @@
+<!doctype html><html lang="zh-CN" data-theme="light" itemscope itemtype="https://schema.org/WebPage"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+  <title>家园终端接口 · 开发 · ok-ap · 简体中文</title><meta name="description" content="家园终端按实际产出完成制作请求。下单做 10 块软木板，背包里原来有多少都要新做 10 块。做出的板被其他配方消耗后，已完成数 — ok-ap 简体中文文档"><meta name="keywords" content="ok-ap, okap, GitHub, longer-sausage/ok-ap, longer-sausage, 蓝色星原：旅谣, 视觉自动化, Windows, 游戏自动化, 电脑视觉, 计算机视觉, 开源软件, Windows 自动化, documentation, 文档"><meta name="author" content="longer-sausage">
+  <meta itemprop="name" content="家园终端接口 · 开发 · ok-ap · 简体中文"><meta itemprop="image" content="https://ok-script.com/assets/social/ok-ap.jpg"><link rel="image_src" href="https://ok-script.com/assets/social/ok-ap.jpg">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="googlebot" content="index,follow"><link rel="canonical" href="https://ok-script.com/ok-ap/docs/dev/home_terminal_rewrite/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="OK Automation"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="zh_TW"><meta property="og:title" content="家园终端接口 · 开发 · ok-ap · 简体中文"><meta property="og:description" content="家园终端按实际产出完成制作请求。下单做 10 块软木板，背包里原来有多少都要新做 10 块。做出的板被其他配方消耗后，已完成数 — ok-ap 简体中文文档" itemprop="description"><meta property="og:url" content="https://ok-script.com/ok-ap/docs/dev/home_terminal_rewrite/">
+  <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-ap">
+  <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap-zh-cn.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-ap — 蓝色星原：旅谣 · 视觉自动化 · Windows">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="家园终端接口 · 开发 · ok-ap · 简体中文"><meta name="twitter:description" content="家园终端按实际产出完成制作请求。下单做 10 块软木板，背包里原来有多少都要新做 10 块。做出的板被其他配方消耗后，已完成数 — ok-ap 简体中文文档"><meta name="twitter:image" content="https://ok-script.com/assets/social/ok-ap-zh-cn.png"><meta name="twitter:image:alt" content="ok-ap — 蓝色星原：旅谣 · 视觉自动化 · Windows">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"家园终端接口 · 开发 · ok-ap · 简体中文","description":"家园终端按实际产出完成制作请求。下单做 10 块软木板，背包里原来有多少都要新做 10 块。做出的板被其他配方消耗后，已完成数 — ok-ap 简体中文文档","url":"https://ok-script.com/ok-ap/docs/dev/home_terminal_rewrite/","inLanguage":"zh-CN","dateModified":"2026-12-26T03:26:12+08:00","image":"https://ok-script.com/assets/social/ok-ap-zh-cn.png","author":{"@type":"Organization","name":"ok-ap","url":"https://github.com/longer-sausage/ok-ap"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-ap","item":"https://ok-script.com/ok-ap/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://ok-script.com/ok-ap/docs/"},{"@type":"ListItem","position":3,"name":"家园终端接口","item":"https://ok-script.com/ok-ap/docs/dev/home_terminal_rewrite/"}]}]}</script>
+
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../../assets/site.css?v=df803d22ad">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+  </head><body><a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header"><nav class="container nav" aria-label="Primary">
+    <div class="custom-dropdown project-switcher" data-dropdown>
+    <button class="dropdown-trigger project-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false"><span class="dropdown-current-icon"><img src="https://ok-script.com/assets/social/ok-ap.jpg" srcset="../../../../assets/project-icons/ok-ap.webp 1x" alt="" width="27" height="27" decoding="async"></span><span>ok-ap</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
+    <div class="dropdown-menu project-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option" role="menuitem" href="../../../../"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-script.svg" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-script</span></a><a class="dropdown-option" role="menuitem" href="../../../../ok-ww/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-ww.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-ww</span></a><a class="dropdown-option" role="menuitem" href="../../../../ok-manager/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-manager.svg" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-manager</span></a><a class="dropdown-option" role="menuitem" href="../../../../ok-nte/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-nte.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-nte</span></a><a class="dropdown-option" role="menuitem" href="../../../../ok-star-resonance/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-star-resonance.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-star-resonance</span></a><a class="dropdown-option" role="menuitem" href="../../../../ok-end-field/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-end-field.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-end-field</span></a><a class="dropdown-option" role="menuitem" href="../../../../ok-onmyoji/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-onmyoji.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-Onmyoji</span></a><a class="dropdown-option" role="menuitem" href="../../../../ok-sp/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-sp.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-sp</span></a><a class="dropdown-option" role="menuitem" href="../../../../ok-kibo/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-kibo.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-kibo</span></a><a class="dropdown-option" role="menuitem" href="../../../" aria-current="page"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-ap.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-ap</span></a><a class="dropdown-option" role="menuitem" href="../../../../ok-gf2/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-gf2.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-gf2</span></a><a class="dropdown-option" role="menuitem" href="../../../../ok-duet-night-abyss/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-duet-night-abyss.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-duet-night-abyss</span></a><a class="dropdown-option" role="menuitem" href="../../../../ok-bd2/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-bd2.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-bd2</span></a></div>
+  </div>
+    <div class="nav-links" data-nav-links>
+      <a href="../../" aria-current="page">文档</a>
+      <a href="../../../../#projects">项目</a>
+      <a class="github-link" href="https://github.com/longer-sausage/ok-ap"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a>
+    </div>
+    <div class="nav-actions">
+      <div class="custom-dropdown language-dropdown" data-dropdown>
+    <button class="dropdown-trigger language-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Language"><span class="language-symbol" aria-hidden="true">文</span><span>简体中文</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
+    <div class="dropdown-menu language-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option language-option" role="menuitem" href="../../" data-language-code="zh-CN" aria-current="page"><span class="language-code">zh-CN</span><span>简体中文</span></a><a class="dropdown-option language-option" role="menuitem" href="../../../zh-TW/docs/" data-language-code="zh-TW"><span class="language-code">zh-TW</span><span>繁體中文</span></a></div>
+  </div>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="切换明暗模式" title="切换明暗模式">◐</button>
+      <button class="icon-button menu-button" type="button" data-menu aria-label="打开菜单" aria-expanded="false">☰</button>
+    </div>
+  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文档目录</h2><nav class="docs-nav" aria-label="文档目录"><a href="../../">项目首页</a><a href="../../workshop/">创意工坊</a><a href="../quickstart/">快速上手</a><a href="../development/">开发指南</a><a href="../home_refactor/">家园操作与调度</a><a href="./" class="active" aria-current="page">家园终端接口</a><a href="../home_terminal_ledger_design/">家园账本算法</a><a href="../home_terminal_callers/">家园终端调用</a><a href="../super_queue/">超级队列</a><a href="../screen_loops/">截图状态循环</a><a href="../jenga_judgment/">祖赞卡之梯判定分析</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../../">ok-ap</a><span>/</span><span>文档</span></div><div class="markdown-body"><h1 id="家园终端重写方案">家园终端重写方案</h1>
+<p>家园终端按实际产出完成制作请求。下单做 10 块软木板，背包里原来有多少都要新做
+10 块。做出的板被其他配方消耗后，已完成数量不变。</p>
+<p>家园订单将选中的卡片组成一份
+<a href="#%E8%99%9A%E6%8B%9F%E9%85%8D%E6%96%B9%E5%92%8C%E6%99%AE%E9%80%9A%E9%85%8D%E6%96%B9%E7%94%A8%E5%90%8C%E4%B8%80%E4%B8%AA%E4%B8%8B%E5%8D%95%E6%8E%A5%E5%8F%A3">虚拟配方 <code>VirtualRecipe</code></a>，调用
+<code>replace_virtual_request</code> 更新本账号的看板请求。首次进入时，调度器先同步库存，再为材料齐备的
+虚拟配方按 <code>consumer</code> 名称查找消耗函数。确认全部原料已消耗后，记为产出 1 件，订单完成。</p>
+<p>每个账号共用一本账。终端保存制作请求、库存快照和制作批次。调度器每次根据账本重
+新计算制作计划，缺少中间材料时展开配方，不给中间材料单独建账。</p>
+<p><strong>建筑开工只有两种结果。确认成功才创建批次、登记实际耗料和预计完成时间。未开工
+就不写账本。</strong> 两种情况下都不减少请求数量，等产物实际入包后再更新制作进度。</p>
+<p><a href="#%E8%99%9A%E6%8B%9F%E9%85%8D%E6%96%B9%E5%92%8C%E6%99%AE%E9%80%9A%E9%85%8D%E6%96%B9%E7%94%A8%E5%90%8C%E4%B8%80%E4%B8%AA%E4%B8%8B%E5%8D%95%E6%8E%A5%E5%8F%A3">虚拟配方</a> ·
+<a href="#%E6%9C%80%E5%90%8E%E4%B8%80%E6%AD%A5%E7%9A%84-callable-%E6%8E%A5%E5%8F%A3">消耗函数</a> ·
+<a href="../home_terminal_callers/">当前调用方怎么接入</a> ·
+<a href="#5-%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E6%93%8D%E4%BD%9C%E6%B8%B8%E6%88%8F">什么时候操作游戏</a> ·
+<a href="#6-%E8%A3%85%E5%A4%87%E4%BB%8E%E4%B8%8B%E5%8D%95%E5%88%B0%E5%85%A5%E5%8C%85">装备怎么锻造和结算</a> ·
+<a href="../home_terminal_ledger_design/#4-%E8%A3%85%E5%A4%87%E7%AE%97%E4%BE%8B--%E6%96%B0%E5%81%9A%E4%B8%A4%E4%BB%B6%E4%BA%91%E9%9C%9E%E6%B6%8C">云霞涌完整算例</a></p>
+<h2 id="1-终端和调度器">1. 终端和调度器</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>职责</th>
+<th>主要接口</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>src/home/terminal.py</code></td>
+<td>管理制作请求，更新库存，记录开工和完成数量，保存账本</td>
+<td><code>HomeTerminal</code> 类、<code>VirtualRecipe</code> 数据类、<code>allocate_batches()</code> 函数</td>
+</tr>
+<tr>
+<td><code>src/home/planner.py</code> 和 <code>src/home/optimization/</code></td>
+<td>展开需求、构建和求解排程，计算预览和上限</td>
+<td><code>plan()</code>、<code>plan_crafting()</code>、<code>max_craftable()</code></td>
+</tr>
+<tr>
+<td><code>src/home/building_session.py</code></td>
+<td>管理建筑索引、实例观测和面板退出</td>
+<td><code>BuildingSession</code></td>
+</tr>
+<tr>
+<td><code>src/home/scheduler.py</code></td>
+<td>执行状态机、收菜盘点、确认落账与锻造让位</td>
+<td><code>ProductionSession</code>、<code>refresh_inventory()</code>、<code>run_once()</code></td>
+</tr>
+</tbody></table>
+<pre><code class="language-mermaid">flowchart TB
+    sources[&quot;手动下单 · 自动补货 · 家园订单 · 超级队列&quot;]
+    terminal[&quot;HomeTerminal · 终端账本&quot;]
+    sources --&gt;|添加或取消制作请求| terminal
+    host[&quot;手动制作 · 家园订单 · 超级队列&quot;] --&gt;|调度一次| run[&quot;run_once()&quot;]
+    run --&gt;|读取账本| terminal
+    run --&gt;|计算制作计划| plan[&quot;plan(executing=True)&quot;]
+    run --&gt;|需要更新库存| refresh[&quot;refresh_inventory()&quot;]
+    refresh --&gt;|收取产物、扫描背包| game[&quot;游戏&quot;]
+    refresh --&gt;|提交库存快照| terminal
+    run --&gt;|选择配方和实际用料| execute{&quot;原料齐备，执行配方&quot;}
+    execute --&gt;|普通建筑| game
+    run --&gt;|普通波次结束| gap[&quot;forge_gap()&quot;]
+    gap --&gt;|材料齐备且有空隙| game
+    execute --&gt;|按 consumer 查找函数| consume[&quot;consume(task, inputs, confirm)&quot;]
+    consume --&gt;|核验并消耗原料| game
+    consume --&gt;|确认耗料，最后一笔同时确认产出| terminal
+    run --&gt;|仅在建筑确认开工后记录批次| terminal
+    run --&gt;|等待中、无法制作或已完成| host
+</code></pre>
+<p><code>HomeTerminal</code> 直接管理账本。调度器只使用终端的公开方法。配方
+表提供原料、产物和制作时间。背包识别、建筑操作只负责读取和操作游戏界面。</p>
+<p>这两个文件都重新实现。旧账本直接废弃，首次更新背包时建立库存快照。没有格式迁
+移、接口兼容层或第二套规划逻辑。</p>
+<h2 id="2-账本结构">2. 账本结构</h2>
+<p><code>HomeTerminal(account)</code> 操作指定账号的账本。<code>user_data/home/terminal.json</code> 按
+账号保存。下面是一个账号的示例。</p>
+<pre><code class="language-json">{
+  &quot;revision&quot;: 5,
+  &quot;requests&quot;: [
+    {&quot;id&quot;: 2, &quot;item&quot;: 350000, &quot;quantity&quot;: 4, &quot;remaining&quot;: 4},
+    {&quot;id&quot;: 4, &quot;item&quot;: 350000, &quot;quantity&quot;: 6, &quot;remaining&quot;: 6}
+  ],
+  &quot;stock&quot;: {
+    &quot;350000&quot;: {&quot;last_count&quot;: 4, &quot;consumed&quot;: 0},
+    &quot;300000&quot;: {&quot;last_count&quot;: 30, &quot;consumed&quot;: 24}
+  },
+  &quot;batches&quot;: [
+    {
+      &quot;id&quot;: 3, &quot;item&quot;: 350000, &quot;building&quot;: &quot;workbench&quot;,
+      &quot;remaining&quot;: 3, &quot;eta_at&quot;: 1800000120
+    },
+    {
+      &quot;id&quot;: 5, &quot;item&quot;: 350000, &quot;building&quot;: &quot;workshop&quot;,
+      &quot;remaining&quot;: 5, &quot;eta_at&quot;: 1800000060
+    }
+  ]
+}
+</code></pre>
+<p>两条制作请求共要求新做 10 块软木板。现在有 8 块制作中，还需安排 2 块。上次扫描
+时有 30 份软木，开工已消耗 24 份，还能使用 6 份。原有的 4 块板可以用作原料。</p>
+<table>
+<thead>
+<tr>
+<th>数据</th>
+<th>字段含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>制作请求 <code>requests</code></td>
+<td>所有请求都有 <code>item</code>、<code>quantity</code> 和还需产出的 <code>remaining</code>，已完成数量为 <code>quantity − remaining</code>。虚拟配方定义随请求保存。完成或取消后移除</td>
+</tr>
+<tr>
+<td>库存快照 <code>stock</code></td>
+<td><code>last_count</code> 是上次扫描数量，<code>consumed</code> 是从那次扫描起已确认的各配方实际消耗的总量。可用库存为 <code>last_count − consumed</code>。没有记录表示尚未扫描</td>
+</tr>
+<tr>
+<td>制作批次 <code>batches</code></td>
+<td>每批一条记录。<code>building</code> 用于估算排队时间，<code>eta_at</code> 是预计完成时间。普通批次记录尚未入包的 <code>remaining</code>。装备批次按第 6 节登记锻造次数</td>
+</tr>
+</tbody></table>
+<p><code>revision</code> 是账本修订号，每次保存递增。制作请求和批次共用创建时的修订号作为
+ID。示例中第 1 次保存是更新库存，第 2、4 次是添加请求，第 3、5 次是确认开工。
+未开工不分配 ID，不增加修订号。</p>
+<p><code>allocate_batches(requests, batches)</code> 按创建顺序把制作中的确定数量分配给同物品
+的请求，先下单的先分配。批次只能分给开工前已存在的请求。剩余产物仍可供其他配方
+使用。取消请求时只删除该请求，已开工的批次和已消耗的材料继续保留。</p>
+<p>批次分配、配方树、缺料清单、待制作数量、下次检查时间都能从账本和配方表算出，不
+需要保存。</p>
+<h3 id="虚拟配方和普通配方用同一个下单接口">虚拟配方和普通配方用同一个下单接口</h3>
+<p>普通物品和装备下单时传整数 ID。家园订单把卡片需求和消耗函数的注册名放入
+<code>VirtualRecipe</code>，按本次盘点的账本版本替换上一次看板请求。</p>
+<pre><code class="language-python">from src.home.terminal import VirtualRecipe
+
+recipe = VirtualRecipe(
+    ingredients=((350000, 4), (350000, 3), (1200001, 1)),
+    consumer=&quot;home.submit_orders&quot;,
+)
+request_id = terminal.replace_virtual_request(
+    snapshot[&quot;revision&quot;],
+    &quot;home.orders&quot;,
+    recipe,
+    kiln=kiln,
+)
+</code></pre>
+<p>每次消耗这些原料，产出 1 个虚拟物品。这里需要两份软木板，分别为 4 块和 3 块，
+还要 1 件苗鸡木雕。选料时同种物品合计 7 块，执行时仍能区分两笔消耗。</p>
+<p>**普通配方和虚拟配方共用请求、配方查找、用料展开、在制抵扣、选料、排序和取消。
+** 选齐原料后，虚拟配方按 <code>consumer</code> 调用对应的消耗函数，建筑配方调用生产面
+板。两者都按实际结果登记耗料和产量。调度器不识别看板卡片，也不需要订单任务在每
+轮调度后检查是否该交单。</p>
+<h4 id="配方定义与请求保存">配方定义与请求保存</h4>
+<p><code>src/home/terminal.py</code> 中的 <code>VirtualRecipe</code> 只描述一次制作。构造它不会访问终
+端、分配物品 ID 或写盘，终端实例无需暂存尚未下单的配方。</p>
+<pre><code class="language-python">from dataclasses import dataclass
+
+
+@dataclass(frozen=True, slots=True)
+class VirtualRecipe:
+    ingredients: tuple[tuple[int, int], ...]
+    consumer: str
+</code></pre>
+<ol>
+<li><code>add_request</code> 收到 <code>VirtualRecipe</code> 时，要求 <code>quantity == 1</code>、<code>ingredients</code>
+非空、每行都是 <code>(真实物品 ID, 正整数数量)</code>，且 <code>consumer</code> 已在 <code>CONSUMERS</code>
+中注册。原料行保留顺序和重复项。</li>
+<li>提供 <code>owner</code> 时，在同一账号的写锁内查重。将已保存的原料行还原为元组，按原顺
+序比较全部原料行、<code>consumer</code>、请求数量和石炉选项。重复提交相同配方时返回原
+请求 ID，保留 <code>consumed_slots</code>，不增加修订号。冲突按
+<a href="../home_terminal_callers/#1-%E4%B8%8B%E5%8D%95%E4%B8%8E%E9%87%8D%E5%A4%8D%E8%A7%A6%E5%8F%91">普通请求的规则</a>处理。</li>
+<li>只有新建请求时，终端才生成 <code>virtual:&lt;uuid&gt;</code> 作为请求的 <code>item</code>，把
+<code>ingredients</code> 和 <code>consumer</code> 写进 <code>recipe</code>，随请求一次保存。返回值是请求
+ID。虚拟物品 ID 仅用于账本和规划，调用方无需保存，也不能拿它再次下单。</li>
+<li><code>read()</code> 返回的请求中，<code>recipe</code> 是包含 <code>ingredients</code> 和 <code>consumer</code> 的字典。
+规划时按 <code>item</code> 将它加入本次快照的配方索引。试算只在快照副本上构造同样结构
+的请求。完成或取消后配方随请求移除，不改写静态配方表，也不增加第四张账表。</li>
+</ol>
+<p>下面这条请求已经确认交掉第 0 行的 4 块板，仍需交 3 块板和 1 件木雕。第 0 行的
+4 块也已经计入对应库存的 <code>consumed</code>。虚拟物品还没有产出，因此 <code>remaining</code> 仍为
+1。</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: 6,
+  &quot;item&quot;: &quot;virtual:246bad609d5e4db7a6b12de47208f680&quot;,
+  &quot;quantity&quot;: 1,
+  &quot;remaining&quot;: 1,
+  &quot;owner&quot;: &quot;home.orders&quot;,
+  &quot;kiln&quot;: false,
+  &quot;recipe&quot;: {
+    &quot;ingredients&quot;: [[350000, 4], [350000, 3], [1200001, 1]],
+    &quot;consumer&quot;: &quot;home.submit_orders&quot;
+  },
+  &quot;consumed_slots&quot;: [0]
+}
+</code></pre>
+<p><code>consumed_slots</code> 是已实际消耗的原料行号，初始为空时可以省略。行号从 0 开始，确
+认部分消耗后不重新编号。原始配方保留不变，查配方时只返回尚未消耗的行。即使两行
+的物品和数量完全相同，也可以分别确认。</p>
+<h4 id="最后一步的-callable-接口">最后一步的 callable 接口</h4>
+<pre><code class="language-python">from collections.abc import Callable, Collection, Mapping
+from src.core.base_game_task import BaseGameTask
+
+# 行号 -&gt; (实际选中的物品 ID, 实际数量)
+Inputs = Mapping[int, tuple[int, int]]
+Confirm = Callable[[Collection[int]], None]
+Consume = Callable[[BaseGameTask, Inputs, Confirm], None]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>约定</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>task</code></td>
+<td>此刻持有游戏控制权、账号已核实的任务。发起下单的任务可以早已结束</td>
+</tr>
+<tr>
+<td><code>inputs</code></td>
+<td>本次配方尚需执行的原料行，只读。所有原料都已实际到手。同一物品的多行需求已经合计检查</td>
+</tr>
+<tr>
+<td><code>confirm(slots)</code></td>
+<td>调度器提供的函数。游戏确认消耗后调用，参数为本次实际消耗的行号。一次消耗全部材料时用 <code>confirm(inputs.keys())</code>，逐张交付时用 <code>confirm([slot])</code></td>
+</tr>
+</tbody></table>
+<p><code>consume(task, inputs, confirm)</code> 负责操作游戏和识别结果。函数正常返回、返回真
+值或鼠标点击成功都不会自动扣料。只有 <code>confirm</code> 才能登记消耗。消耗函数不接收账
+本，不能自行减少请求或伪造库存。</p>
+<ul>
+<li><strong>全部确认。</strong> 每笔确认在一次保存中登记实际耗料，最后一笔同时按产出 1 件结清
+这条请求。此结果在操作时已经取得，不写虚拟库存、不占生产槽、不生成预计时间或
+在制批次。</li>
+<li><strong>部分确认。</strong> 每次确认立即持久化对应耗料和行号。函数结束后仍有行未确认时停
+止本次尝试，保留 <code>remaining=1</code>。再次调度只展开未完成的原料行。不会为已交掉的
+材料再开工。</li>
+<li><strong>没有确认。</strong> 本次执行不记消耗、不记产出。异常照常传播。已确认部分不会因后
+续失败回滚。游戏已经执行而保存前中断时，必须先核实游戏结果，不能自动重放有副
+作用的操作。</li>
+</ul>
+<p><code>confirm</code> 只在本次回调期间有效。它绑定本次账号、请求 ID、修订号和实际选料。每
+次确认都校验所有行号尚未消耗、属于本次选料且没有重复，整组成功才提交。提交后使
+用新修订号。重复、越界、跨请求或过期的回调不得扣料。操作游戏期间不占文件锁。</p>
+<h4 id="重启后如何找到消耗函数">重启后如何找到消耗函数</h4>
+<p><code>src/home/terminal.py</code> 提供 <code>CONSUMERS</code> 对照表，<code>src/home/scheduler.py</code> 在家园
+调度功能加载时注册稳定名称和模块级函数，独立任务和队列共用。重启后，调度器用
+<code>consume = CONSUMERS[recipe[&quot;consumer&quot;]]</code> 查找函数，执行时传入本次任务。禁止保
+存闭包、窗口对象、可执行代码或从账本指定的路径导入函数。</p>
+<p>未注册的函数不能下单。已保存配方的函数缺失时保留请求并报告原因，阻止该配方及只
+为它准备的材料继续执行。其他可执行请求照常调度。预览、读取、普通库存刷新都不会
+调用消耗函数。</p>
+<p><a href="../home_terminal_ledger_design/#%E4%BB%A5-1-%E4%B8%AA%E8%99%9A%E6%8B%9F%E7%89%A9%E5%93%81%E4%B8%BA%E7%9B%AE%E6%A0%87%E5%B1%95%E5%BC%80%E6%99%AE%E9%80%9A%E9%85%8D%E6%96%B9">统一配方计算</a>
+·
+<a href="../home_terminal_callers/#5-%E5%AE%B6%E5%9B%AD%E8%AE%A2%E5%8D%95%E6%80%8E%E6%A0%B7%E6%8F%90%E4%BA%A4%E8%99%9A%E6%8B%9F%E9%85%8D%E6%96%B9%E5%92%8C%E6%8F%90%E4%BE%9B%E6%B6%88%E8%80%97%E5%87%BD%E6%95%B0">家园订单怎样实现回调</a></p>
+<h2 id="3-hometerminal-的主要方法">3. HomeTerminal 的主要方法</h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>read()</code></td>
+<td>返回当前账号账本的独立副本。真实物品 ID 和请求 ID 为整数，虚拟物品 ID 为字符串。真实库存键只在写入 JSON 时转成字符串</td>
+</tr>
+<tr>
+<td><code>add_request(item, quantity, *, owner=None, kiln=False) → request_id</code></td>
+<td><code>item</code> 接受整数 ID 或 <code>VirtualRecipe</code>。传配方时数量固定为 1，配方和请求一次保存。初始剩余数量等于请求数量</td>
+</tr>
+<tr>
+<td><code>cancel_request(request_id)</code></td>
+<td>取消指定请求及其附带的配方。保留已确认的材料消耗和实际开工批次</td>
+</tr>
+<tr>
+<td><code>confirm_consumption(revision, request_id, slots)</code></td>
+<td>由调度器的 <code>confirm</code> 调用。按本次选料原子登记实际消耗的行，最后一行确认时同时结清 1 件产出，返回新修订号</td>
+</tr>
+<tr>
+<td><code>apply_scan(revision, counts, collected_at)</code></td>
+<td>根据本次背包扫描结果更新库存、批次和请求进度，清除已计入的材料消耗，移除已到期的批次</td>
+</tr>
+<tr>
+<td><code>confirm_start(revision, item, recipe, building, actual_runs, consumed, eta_at) → batch_id</code></td>
+<td>仅在确认成功后调用。按实际次数创建批次、登记整批耗料和预计完成时间，一次保存。普通制作换算产量，锻造只记次数</td>
+</tr>
+</tbody></table>
+<p>制作请求可附带两个选项。<code>owner</code> 标识同一账号里发起自动下单的成员、补货规则或看
+板。只在未完成请求中查重，省略时每次都新增。<code>kiln</code> 表示这条请求允许使用元素石
+炉转换，默认关闭。这两个选项都可以省略，账本无需保存调用方的配置和执行进度。具
+体约定见<a href="../home_terminal_callers/#1-%E4%B8%8B%E5%8D%95%E4%B8%8E%E9%87%8D%E5%A4%8D%E8%A7%A6%E5%8F%91">下单与重复触发</a>。</p>
+<p><code>allocate_batches()</code> 是纯函数。<code>apply_scan()</code> 用它计算每条请求本次完成多少，
+<code>plan_crafting()</code> 用它计算还需制作多少，页面用它显示每条确定产量请求有多少件制
+作中。</p>
+<p>所有写入共用一个私有保存方法。加锁后重新读取文件，核对账号、检查数据，在副本上
+完成修改，再用同目录临时文件原子替换。操作游戏期间不持有文件锁。</p>
+<p>扫描或选料期间若修订号变化，丢弃旧结果并重算。点击前再检查一次修订号。从最后一
+次检查到开工结果处理完，同一账号的写操作按顺序执行。这期间新来的下单、取消操作
+随后处理，避免新请求分到之前的批次。<code>confirm_start()</code> 只接受正数和相符的修订
+号，同一结果重复传入不会再记一次。消耗函数同样在最后一次校验与本次执行结束之间
+顺序处理同账号写操作。回调内部允许同步提交本次的 <code>confirm</code>，不能把它排到自己返
+回之后。</p>
+<h2 id="4-调度流程">4. 调度流程</h2>
+<h3 id="plan-crafting-计算制作计划">plan_crafting() 计算制作计划</h3>
+<p>下列数量公式适用于所有产量确定的配方，包括虚拟配方。装备按
+<a href="#6-%E8%A3%85%E5%A4%87%E4%BB%8E%E4%B8%8B%E5%8D%95%E5%88%B0%E5%85%A5%E5%8C%85">第 6 节</a>安排锻造次数，所需的普通中间材料仍走这里的计
+算。</p>
+<p>从最终产物逐层展开配方。静态配方和请求中附带的配方都按产物 ID 查找。先合并各配
+方对同一种材料的需求，再计算这种材料还要做多少。只有尚未开工的部分需要继续展开
+原料。</p>
+<pre><code class="language-text">请求还需安排的数量 = 请求剩余数量 − 已分配给请求的制作中数量
+材料缺口 = 所有尚需执行的配方用料 − 可用库存 − 制作中可确定的产量
+需制作数量 = max(0, 请求还需安排的数量, 材料缺口)
+</code></pre>
+<p><code>plan_crafting(snapshot, *, include_equipment=True)</code> 返回各配方还要执行的次数
+和缺少的基础材料数量。包括虚拟配方本身的 1 次，材料齐备时也要保留它，直到实际
+执行成功。预览新请求时，把它临时加入账本副本，再调用同一个函数。</p>
+<h3 id="refresh-inventory-更新背包库存">refresh_inventory() 更新背包库存</h3>
+<p><code>refresh_inventory(task, terminal, items=None, *, scanned=None, collected_at=None)</code>
+负责收取产物和扫描背包，再调用 <code>terminal.apply_scan()</code>，返回更新后的快照。
+<code>items</code> 省略时扫描常规背包和微粒。<code>scanned</code> 用来复用本次接手游戏后已扫描的物
+品，<code>collected_at</code> 用来复用刚完成的收取。用户点击“更新背包库存”时，任务还会按
+补货规则下单，随后结束。</p>
+<pre><code class="language-text">本次推算产量 = max(0, 本次库存 − 上次库存 + 期间实际消耗)
+本次确认产量 = min(本次推算产量, 同物品普通制作批次的剩余总量)
+</code></pre>
+<p>同一物品只计算一次。先把产量计入批次和制作请求，再移除已到预计完成时间的批次。
+未完成的数量留在请求里，调度器重新计算，无需再进建筑检查旧生产槽。</p>
+<p><code>counts</code> 只包含本次确实扫描过的物品，库存为零时明确传零。<code>collected_at</code> 取本次
+成功收取开始时的时间。若某批在收取后、扫描背包期间才到期，就留到下次收取。扫描
+失败或未扫到对应物品时也保留原记录。详见
+<a href="../home_terminal_ledger_design/">账本算法和算例</a>。</p>
+<h3 id="全量配平与排程">全量配平与排程</h3>
+<p><code>plan()</code> 首次使用时读取 <code>assets/data/home_planner_meta.json</code> 和
+<code>assets/data/home_planner.npz</code>（仅持久化 7 个运行时数组：料理组合、磨坊原料、
+依赖闭包、关键路径深度与瓶颈权重），校验源文件、元数据、数组和运行时配方表。
+缓存缺失或失效时，按需从当前配方展开依赖、磨坊原料和料理组合。
+更新配方或订单数据后，运行 <code>uv run --locked python tools/home/build_planner_data.py</code>
+重新生成这两个文件。运行时只读缓存。</p>
+<ol>
+<li>按共享材料合并需求：无分支的同轨单变体 DAG 走确定性闭式快路径，其余情况统一通过
+<code>scipy.optimize.milp</code>（HiGHS 整数规划，<code>mip_rel_gap=0</code> 并在求解后做纯整数约束复核）
+按字典序配平各配方的整数生产次数：先最小化总缺口（高变体家族优先尝试零缺口直解），
+再在凹目录顺序偏置下最小化总生产次数。装备互斥掉落池以线性覆盖与互斥约束保证
+“仅当所有候选池均被更早组锁定时才跳过”。双轨（受限/放开元素窑）需求严格隔离，
+放开轨道的产物不回流给受限需求，受限缺口也不泄漏到放开轨道。
+<code>lightweight=True</code> 在配平后返回。</li>
+<li>预览（<code>executing=False</code>）允许按配平缺口补料。执行（<code>executing=True</code>）只使用现货
+和按时到达的在制品：若存在缺料，先调用 <code>solve_executable_mix()</code> 在真实
+<code>现货 + 在制品</code> 上做零缺口两步 MILP（先最大化可完成的目标总次数，再固定目标次数并
+最小化上游生产次数；任何提前退出的可行解都会先做自顶向下收缩并复核整数约束，
+消除多余中间品，复核不通过则安全降级）。<code>Plan.missing</code> 仍保留全量配平缺口，
+<code>Plan.status</code> 仅在全量配平、可执行配比与排程三阶段均证最优时为 <code>optimal</code>，
+任一阶段未证最优即降级标注为 <code>feasible</code>。当某单变体中间品存在较晚在制品时，
+小规模精确排程仍允许按需生成本地替代块以提前完工。</li>
+<li>排程模型最多 12 个任务块时走精确搜索。超过 12 个时固定配平（或零缺口可执行配比）结果，
+按材料到达和机器释放事件生成全量初解，同一时刻先入库再开工。
+剩余预算用于大邻域搜索（LNS）和禁忌搜索（Tabu）。精修超时保留已有可行解。
+<code>Plan.makespan</code> 是最后一批结束时刻距规划起点的秒数，空计划为 0。</li>
+<li><code>PlanningOptions</code> 默认规划预算为 150 ms，精确排程节点上限为 3000，
+锻造追加试算上限为 50 ms。多请求全量规划未成功且预算允许时，才可能重试最多前三条。
+<code>Plan.degraded</code> 标示前缀或就绪批次兜底。</li>
+<li>可制作上限查询 <code>craftable_bound()</code> / <code>max_craftable()</code> 在必要的前置基线核对后，
+直接调用单次 MILP（<code>solve_max_craftable()</code>）最大化新增产量，按 HiGHS 状态与保守对偶界
+给出精确的 <code>(quantity, proven, upper)</code>，不再做多次二分试探。</li>
+</ol>
+<p>看板 <code>select_orders()</code> 单独计时（500 ms 总预算），统一走同一套 MILP 模型（不按卡片数切启发式）：
+先验证已有请求的最小缺料基线，再在不增加既有缺料总数的前提下（允许保留已验证基线中的独立缺料），
+最大化整卡选中数 $K$，再按 16 卡分块字典序 MILP 严格锁定看板顺序最前的 $K$ 张组合，
+最后最小化总生产次数。允许用可制作的物品交单；总预算耗尽仍未判定时
+抛出 <code>OrderSelectionTimeout</code> 以保护旧订单，家园每日捕获后保留旧订单并继续独立制作与出售步骤。</p>
+<p>运行 <code>uv run --locked python -m unittest tests.test_home_planner_scale</code> 可复测。
+计时包含配平、排程和读取总完工时间，初解测试单独跳过精修。测试在内存中构造账本，
+计时结束后独立回放库存和机器占用。</p>
+<h3 id="run-once-执行一次调度">run_once() 执行一次调度</h3>
+<p><code>run_once(task, terminal, *, scanned=None, include_equipment=True, options=DEFAULT_OPTIONS)</code>
+每次新建 <code>ProductionSession</code>。状态由 <code>task.loop</code> 驱动，只在内存
+中推进。首次进入时先同步并核验库存，再交付当前材料齐备的虚拟配方。</p>
+<ol>
+<li><code>SYNC_INVENTORY</code> 重读账本，补扫未盘点物品和到期批次。范围内请求、批次均为空时
+返回 <code>(&quot;done&quot;, None)</code>。</li>
+<li><code>CONSUME_READY</code> 检查虚拟配方。能消耗时退出建筑并调用已注册函数，按确认结果回
+到同步或报告阻塞。</li>
+<li><code>PROBE_BUILDINGS</code> 用 <code>production_steps</code> 确定普通建筑，
+<code>BuildingSession.probe_all</code> 按实例读取空槽。若材料已配平但排程超时，保留等待
+到料的下游工序，以便按原料到货时间回访。</li>
+<li><code>PLAN</code> 调用 <code>plan(executing=True)</code>。先展开装备所需中间物，再去掉锻造工序。
+当原料分批到货、现货只够做首批的一部分时，按现货可做的数量拆批，
+由排程器核对各批的用料和开工时间。若材料已配平但排程超时，
+沿用配平数量，按现货、配方单批上限和实测空槽分批开工。
+每批预留对应耗材，尚未入包的产物不能供下一批使用。未能配平时尝试请求前缀，
+仍无法排程时最多派发一批现货能支持的数量。</li>
+<li><code>DISPATCH</code> 优先复用当前面板，逐批复核实际库存、空槽、账号和修订号。按实际结果
+确认开工，数量或版本变化时重新同步。</li>
+<li><code>WAIT</code> 在有料可做且候选建筑都满槽时核对领取篮子。发现成品则统一收取并重新盘点，
+每次回访最多因篮子触发一次。之后按开工预览、账本到期和外部满槽退避时间唤醒。在最早唤醒时间前调用锻造空隙
+执行器。无普通待办时也可锻造。退出建筑后返回 <code>(&quot;waiting&quot;, wake_at)</code>，无法推进
+且无后续唤醒时尝试开工一批，仍无法推进则返回 <code>(&quot;blocked&quot;, (reason, message))</code>。</li>
+</ol>
+<p>调度器按终端实例缓存批次对应的建筑实例和满槽退避次数，换号时清空。
+每次调用都会清空锁定配方。面板位置、当前计划和状态游标不持久化。
+独立订单传 <code>include_equipment=False</code>，过滤装备请求和锻造批次，也不为它们备料。
+<a href="../home_terminal_callers/#4-%E6%89%8B%E5%8A%A8%E5%88%B6%E4%BD%9C%E6%80%8E%E6%A0%B7%E6%8C%81%E7%BB%AD%E6%89%A7%E8%A1%8C">手动制作和队列宿主</a>各自处理等待和失败。</p>
+<h2 id="5-什么时候操作游戏">5. 什么时候操作游戏</h2>
+<p>终端只有 <code>refresh_inventory()</code> 和 <code>run_once()</code> 两个函数能发起游戏操作。前者收
+取和扫包，后者判断是否需要刷新、进建筑、调用配方的消耗函数或退出。
+<code>HomeTerminal</code> 和 <code>plan_crafting()</code> 都不读屏、不点击、不等待。</p>
+<h3 id="5-1-每次进入调度时先判断要不要操作游戏">5.1 每次进入调度时先判断要不要操作游戏</h3>
+<table>
+<thead>
+<tr>
+<th>触发条件</th>
+<th>游戏操作</th>
+<th>账本处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>打开终端、预览、下单、取消</td>
+<td>不切游戏页面，不查背包，不进建筑。库存不完整时预览标明哪些物品未扫描</td>
+<td>只读快照或修改请求</td>
+</tr>
+<tr>
+<td>用户点“更新背包库存”</td>
+<td>家园收取一次，扫描常规背包和微粒。此入口不打开装备页，不自动进建筑</td>
+<td>调 <code>apply_scan()</code> 一次，未扫描的装备记录保持原样</td>
+</tr>
+<tr>
+<td>点“制作”、超级队列首次接手、重启或其他任务可能改变了库存</td>
+<td>核对账号。无请求也无批次则直接结束。其余情况先收取并扫描所需物品，核验库存后再交付材料齐备的虚拟配方</td>
+<td>有旧批次就先结算。新目标首次读取只建立快照，原有库存不计入制作进度</td>
+</tr>
+<tr>
+<td>选中的虚拟配方已备齐全部材料</td>
+<td>退出原建筑，在当前任务中调用消耗函数。家园订单在这里回看板逐张核验并提交</td>
+<td>已确认的耗料逐笔入账，全部确认才完成 1 件。没有建筑批次或预计时间</td>
+</tr>
+<tr>
+<td>刚开工一批，仍由当前任务连续制作</td>
+<td>不重新收菜、不再开背包。根据刚确认的消耗重算，可继续在同一建筑操作</td>
+<td>使用 <code>last_count − consumed</code>。只有下一批需要未扫描的材料或产物时才补扫</td>
+</tr>
+<tr>
+<td>有批次到期</td>
+<td>先离开生产面板，回家园收取，再到背包扫描到期产物和需要核对的耗料。多个到期批次合并到一次背包访问</td>
+<td>先记实际产量，再移除已到期且有可靠读数的批次。无需进原建筑查旧槽</td>
+</tr>
+<tr>
+<td>还没到期，也没有其他可做的配方</td>
+<td>离开生产界面，返回最近预计完成时间。等待期间不反复截图查生产槽</td>
+<td>不改请求，不清批次。手动任务可取消等待，超级队列可去运行其他成员</td>
+</tr>
+<tr>
+<td>材料不足、某座建筑已满或配方锁定</td>
+<td>先试其他能做的配方或同类建筑。背包显示够用、面板却缺料时，补扫对应材料一次再重算</td>
+<td>仍无解就保留请求并返回具体原因，避免原地重复进出建筑</td>
+</tr>
+</tbody></table>
+<p>当游戏由其他任务接管后，不能假定上一次的材料、页面和选料仍然有效。重新接手时按
+需要更新库存。任务刚刚完成的同账号、同范围扫描可以直接复用。只收到收取成功的提
+示不能据此增加产量。</p>
+<h3 id="5-2-收取和扫包的页面顺序">5.2 收取和扫包的页面顺序</h3>
+<ol>
+<li><strong>退出当前建筑。</strong> 如果在建筑详情，先确认当前页再返回建筑管理。看到列表稳定
+后返回家园。已在家园就直接进入下一步。</li>
+<li><strong>收取。</strong> 从家园主页找建筑和牧场领取入口，处理升级弹窗和收获弹窗。每次点击
+后重新识别，不能因为图标仍在就反复领取。完成后才把本轮收取开始时刻作为
+<code>collected_at</code>。</li>
+<li><strong>扫背包。</strong> 从菜单打开背包，确认当前页签，按需读微粒弹窗、常规物品页和装备
+部位页。同页的物品一次读完。只在确认翻页和扫描完整后才允许把未出现的目标记
+成零。扫描中断不能拿空结果清库存。</li>
+<li><strong>更新账本。</strong> 退出背包并确认回到菜单。把读到的物品 ID 和数量一次传给
+<code>apply_scan()</code>。只要一键收取可能同时领到了其他批次的产物，后续安排相关物品
+前就要纳入扫描。没有扫描过的物品保留原基准，下次观察仍可结算。</li>
+</ol>
+<p>对应到游戏操作，<code>refresh_inventory()</code> 先调用
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/harvest.py#L30-L89">claim_home()</a>（同时使在制批次可能产出的旧 <code>scanned</code> 记录失效），再用
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/inventory.py#L452-L489">HomeInventory.scan_tabs()</a> 按 <code>TabKey</code> 一次读取常
+规页签、微粒和装备部位子页签下的全部可锻造装备，返回按物品 ID 统一的计数交给
+<code>apply_scan()</code>。当前道具和装备 ID 互不重叠。若同一次操作已经收取且保留了收取时
+间，可以直接从<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/inventory.py#L63-L161">打开背包</a>开始。</p>
+<h3 id="5-3-找建筑-选配方-开工">5.3 找建筑、选配方、开工</h3>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant S as 调度器
+    participant T as 终端账本
+    participant G as 游戏
+    S-&gt;&gt;T: read()
+    S-&gt;&gt;S: plan_crafting()
+    S-&gt;&gt;G: 找建筑，读取生产槽，选择配方、材料、数量
+    G--&gt;&gt;S: 当前配方、最终选料、预览次数、空位数
+    S-&gt;&gt;G: 用新帧复核原预览，点击开始
+    G--&gt;&gt;S: 连续新帧中的槽位变化
+    alt 确认成功
+        S-&gt;&gt;T: confirm_start() 创建批次，记实际耗料和预计完成时间
+        T--&gt;&gt;S: batch_id
+        S-&gt;&gt;S: 返回已开工，下次调用重新计算
+    else 未开工
+        S-&gt;&gt;S: 不写账本，保留原请求
+    end
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>画面上核对什么</th>
+<th>怎么操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>找建筑</td>
+<td>家园主页与管理入口同时出现。列表停稳后识别目标卡片</td>
+<td>只找当前能开工的配方所需建筑。滚动后重新定位卡片。进入详情后在同一帧确认建筑和生产队列</td>
+</tr>
+<tr>
+<td>查空位</td>
+<td>普通建筑连续两帧空位数相同。锻造铺还要核对可领取标记</td>
+<td>没空位就换另一座。已有完整产物等待收取时回家园统一收取，不在面板里顺手领</td>
+</tr>
+<tr>
+<td>选配方</td>
+<td>普通制作核对配方页签、产物、星级和材料。锻造另核对套装、难度和定向槽</td>
+<td>打开材料选择框，换料后重新确认选中的具体物品。同一份材料只分配给一项实际操作。退出弹窗后重新定位</td>
+</tr>
+<tr>
+<td>填数量</td>
+<td>数量、成本、缺料红字、空位都与本次操作一致</td>
+<td>普通制作取所需次数、现有材料可做次数和单批上限的最小值。读回游戏实际数量，少输一位不能当作游戏上限</td>
+</tr>
+<tr>
+<td>点开始</td>
+<td>在新帧中核对建筑、最终选料、成本、数量和空位</td>
+<td>预览与计划一致才点击。点击前不创建批次，不写账本</td>
+</tr>
+<tr>
+<td>看结果</td>
+<td>普通制作连续两帧确认空位恰少 1 个。锻造按实际减少的槽数确认次数</td>
+<td>成功只记开工与耗料。目标物品入包后才减少制作请求</td>
+</tr>
+</tbody></table>
+<p>所有画面操作走 <code>task.loop</code>。输入被吞时，只有原建筑、配方、选料、数量、成本和提
+交前槽位都仍明确一致，才能按间隔重试原点击。一旦出现生效迹象就停止重发。连续多
+帧只用于判断这次开工的结果，整个过程最多写一次账本。</p>
+<p><code>run_once()</code> 用 <a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/buildings.py#L63-L149">BuildingNavigator</a> 进入
+建筑。普通制作参考<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/workshop.py#L230-L268">工坊选料</a>和
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/production.py#L467-L545">ProductionPanel.start_batch()</a>，装备
+操作见下节。这里只复用底层识别和输入能力，不需要给它们再套一层终端业务类。</p>
+<p>面板的 <code>start_batch()</code> 直接返回实际开工次数和最终选料。调度器在点击前检查实际
+库存和本次选料，在确认成功后才写入账本，无需开工前的记账回调。开工即扣料的配方
+按实际次数乘以单次用量记账，扣料时机不明时先隔离同材料的生产和消费，禁止把预览
+成本提前加进 <code>consumed</code>。输入和异常处理遵循<a href="../screen_loops/">截图状态循环</a>。</p>
+<h3 id="5-4-什么时候离开建筑-什么时候回来">5.4 什么时候离开建筑，什么时候回来</h3>
+<ul>
+<li><strong>连续开工。</strong> 同一次 <code>run_once()</code> 确认建筑开工后暂留当前生产面板。下一批仍
+使用这座建筑时，直接在新帧重读队列和配方；换楼只退到建筑列表复用已扫位置；切
+回扫包、交单、等待或结束时再退出回家园。每次操作仍按新帧重新定位，不把屏幕坐
+标写进账本。</li>
+<li><strong>等待或让位。</strong> 没有立即可做的工序时，关闭详情、退出建筑管理，确认回到家园
+后再交还控制权。需要切换到主界面的任务由调用方继续导航。发生异常时只在已识别
+页面上执行退出操作，保留取消和异常。</li>
+<li><strong>估算时间。</strong> 优先用能可靠读取的完成时间。没有可靠倒计时时，先按同一建筑串
+行、不同建筑并行估算。
+<code>eta_at = max(确认开工时刻, 该建筑排在前面的最后完成时刻) + 实际次数 × 配方秒数</code>。
+普通制作同时核对开工预览中的加速时间和基础时间。基础时间与配方及实际次数一致时，
+另按同一建筑的队列顺序累加加速时间，小时级时长取显示分钟的最后一秒。该时间只用于本轮提前收取一次，
+不改账本的 <code>eta_at</code>。识别失败或重启后使用原估算。
+<code>wake_at</code> 取提前收取、能凑齐一次开工或整单交付所需材料、满槽建筑释放自有槽位、外部占槽退避到期、
+锻造到期和普通批次全部到期中的最早时刻。自有槽位和外部占槽并存时同时考虑两者。
+手动制作等待期间可通过 <code>due_for_collection</code> 检查其他到期批次并提前收取。
+旧批次缺少实例号时，仅在同类建筑唯一时归入该实例，不持久化屏幕位置。</li>
+<li><strong>提前更新背包。</strong> 早于预计时间就收到产物，立即计进度。已收完的批次直接删
+除。没收完就保留剩余量和原时间。到了预计时间再按正常盘点处理，绝不为了判断是
+否需要补做而逐个回查旧槽。</li>
+</ul>
+<p>举例，工作台没有排队，确认一次制作 6 块软木板，配方每块 3 秒。普通制作只占一个
+槽，约 18 秒后回来收取。期间有其他可做的配方，直接继续开工。回访只收到 4 块
+时，先记 4 块，再移除原批次。若还欠 2 块且原料足够，再以新批次开工。此时进建筑
+是为了新开工，只检查新批次需要的空位和材料。</p>
+<h2 id="6-装备从下单到入包">6. 装备从下单到入包</h2>
+<p>离线预览保留锻造步骤。运行时 <code>ProductionSession.forge_gap</code> 按请求顺序从
+<code>ready_forging</code> 选择现货足够的候选，跳过已锁配方和与在制批次产物池相交的配方。只
+观测待收篮子，退出后统一收菜扫包。遇到锁定记入 <code>memory.locked</code> 并换候选，定向槽
+占用向上传播，由超级队列转为 <code>ReviewRequired</code>。</p>
+<p>每批确认落账和收菜刷新后检查主生产期限，到点交回主生产。
+正常返回、取消和异常都通过 <code>finally</code> 离开建筑。</p>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>普通制作</th>
+<th>装备锻造</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>用户要什么</td>
+<td>新做 N 件指定物品</td>
+<td>新获得 N 件指定装备</td>
+</tr>
+<tr>
+<td>一批占几个槽</td>
+<td>一个槽可以制作多件</td>
+<td>一次锻造占一个槽，一批最多 4 次</td>
+</tr>
+<tr>
+<td>怎样确认开工数量</td>
+<td>空位稳定减少 1 个，采用已核对的预览次数</td>
+<td>空位稳定减少几个，就确认开工几次</td>
+</tr>
+<tr>
+<td>计划时能否抵扣目标需求</td>
+<td>确定产量可以分给请求</td>
+<td>锻造次数不保证目标件数。有相关批次在进行时暂缓重复锻造</td>
+</tr>
+<tr>
+<td>用什么确认完成</td>
+<td>对应物品的入包增量，补偿已确认的消耗</td>
+<td>背包中指定装备 ID 的新增件数，最多不能超过已确认的尝试次数</td>
+</tr>
+<tr>
+<td>页面怎样显示</td>
+<td>已完成数量、制作中数量、还需安排数量</td>
+<td>目标件数、已获得件数、还差几件、本批实际锻造次数、预计回访时间</td>
+</tr>
+</tbody></table>
+<h3 id="6-1-先选目标-再选配方">6.1 先选目标，再选配方</h3>
+<ol>
+<li>在装备页按部位、套装或品质选到具体装备 ID。<code>add_request(50045, 2)</code> 表示新做
+两件“云霞涌”。背包里原有 3 件也仍需新做 2 件。请求只记目标 ID，不能把某个锻
+造配方当成装备 ID。</li>
+<li>从 <a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/data/home_forging.py#L166-L215">EQUIPMENT_TARGETS_BY_ID</a> 取候
+选配方。当前项目数据有 132 个装备目标，分武器、上装、下装、头饰和手饰。先按
+目标掉落权重从高到低，再按微粒用量、难度和配方 ID 从低到高排序。</li>
+<li>检查每个候选的可选材料、固定材料、指定元素微粒、可补做的中间材料、建筑和各
+请求共用的可用库存。优先用排序靠前且可执行的配方。已确认未解锁或基础材料不
+足时尝试下一种。画面没认清时重新识别，不能直接判为未解锁。</li>
+<li>锻造次数按当前一批计算。基线求解先按 <code>min(主目标尚需件数, 4)</code> 选定候选与单组
+选料，再在满足全账本所有请求（含后续普通请求）材料预留且不新增缺口的前提下，锁
+定该单组选料按现成库存与上游原料尽量试探填满至多 4 槽（执行期同步展开对应中间
+材料；不换配方，试探失败或超时回退基线）。进锻造铺后若空位不足或游戏上限低于预
+览，按实测上限缩小。</li>
+</ol>
+<p>掉率只用于选配方。装备页的“材料可锻造次数”和“请求件数”分别显示。连续未掉落时，
+累计耗料可能远超一次配方成本。未设耗料上限时，完成请求、材料用完、无法继续或用
+户停止都能结束本次执行。</p>
+<h3 id="6-2-装备背包什么时候扫">6.2 装备背包什么时候扫</h3>
+<ul>
+<li><strong>第一次锻造前。</strong> 收取已有产物，记录目标装备当前数量。根据所选配方同时读取
+原料页和微粒。普通“更新背包库存”没有读取装备时，不能把目标的初始数量当零。</li>
+<li><strong>选定配方后。</strong> 查看它的全部可能产物，找出当前未完成请求中也可能由本批产出
+的装备。在开工前为这些装备建立快照。例如既要手饰“云霞涌”，又要头饰“望月之
+芳”，同一配方能产出两者，就把手饰、头饰一起扫完。已有本次有效读数可以复用。</li>
+<li><strong>收取后。</strong> 重新扫描这些目标装备所在部位及需要核对的原料、微粒。不同部位在一次背包
+访问中切换，同一部位一次翻页即统计该部位下全部可锻造装备。常规「更新背包库存」仍不进入装备页。</li>
+<li><strong>计数方法。</strong> 装备不堆叠，进入某部位子页签后
+按格优先执行 <code>24×24</code> 粗筛与 <code>94×94</code> 双掩码精验，
+每张卡片至多归属一件装备，并扣除翻页重叠行。完整翻完该部位后返回全部可锻造装备的总件数
+（未出现者明确记为 0），同步更新账本与本轮 <code>scanned</code>。扫描失败、背包遮挡或部位不对时保留原值。
+每次收取后，在制批次掉落池中未在本次重扫的跨部位装备会从 <code>scanned</code> 移除，避免新请求复用旧基准。</li>
+</ul>
+<p>游戏画面可参考<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/inventory.py#L277-L324">装备翻页与全部位计数</a>、
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/image/home_inventory.py#L402-L443">两阶段槽位匹配</a>和
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/image/home_inventory.py#L492-L518">翻页去重</a>。</p>
+<h3 id="6-3-进入锻造铺以后">6.3 进入锻造铺以后</h3>
+<p>由 <code>run_once()</code> 依次调用锻造面板的 <code>read_queue()</code>、<code>open_recipe()</code>、
+<code>select_planned_materials()</code>、<code>ensure_materials()</code>、<code>start_batch()</code>。普通制作
+和锻造都只在确认成功后调用 <code>confirm_start()</code>。</p>
+<ol>
+<li><strong>读取队列。</strong> 连续 3 帧核对空位数和可领取标记数量，二者之和不能超过 4。可
+领取标记只用于判断画面状态，统一回家园收取。</li>
+<li><strong>选择套装和难度。</strong> 先核对套装卡片，再按实际可见的难度列表选择。只有难度
+IV 的套装，IV 在第一个位置。遇到“前往委托”不点击，确定未解锁才换候选。定向
+织造图谱槽有物品或无法确认空闲时停止自动锻造，不能替用户清空或消耗图谱。</li>
+<li><strong>核对材料。</strong> 多选一材料按实际界面顺序选择，固定材料逐项核对。遇到红字先把
+数量调回 1 次，区分单次也缺料和批量过大。允许换料时重算成本并核对可用库存。
+材料品种无法确定时不提交。</li>
+<li><strong>核对数量和开工。</strong> 按空位及材料确定次数，用最小、最大或加减按钮调整，重新
+读回数量。确认配方、难度、选料、图谱槽、数量和空位后点击开始。</li>
+<li><strong>确认结果。</strong> 等待空位和可领取标记连续 3 帧稳定。若预览 4 次而空位只从 4
+减至 3，其他条件一致时就确认成功 1 次，只记 1 次的批次和耗料。空位变化超出
+预览范围或画面始终不稳定时按未开工处理，不补点。</li>
+</ol>
+<p>具体识别依据见<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/forge.py#L123-L182">锻造队列</a>、
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/forge.py#L234-L254">难度选择</a>、
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/forge.py#L320-L376">选料与替换</a>、
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/forge.py#L412-L499">锻造确认</a>及
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/tests/test_home_forge.py#L937-L946">预览 4 次只开工 1 次的回归用例</a>。</p>
+<h3 id="6-4-装备批次怎么记">6.4 装备批次怎么记</h3>
+<p>仍然放在 <code>batches</code> 中。普通批次用 <code>remaining</code> 表示确定还会产出多少件。装备批次
+保留配方 ID、实际锻造次数和已经计入请求的装备件数。例如下列批次主目标为云霞
+涌，实际锻造 2 次，已确认 1 件请求中的装备入包。</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: 12, &quot;item&quot;: 50045, &quot;building&quot;: &quot;forge&quot;,
+  &quot;recipe_id&quot;: 7, &quot;attempts&quot;: 2, &quot;received&quot;: 1, &quot;eta_at&quot;: 1800000120
+}
+</code></pre>
+<p><code>plan_crafting()</code> 不把 <code>attempts</code> 加进普通物品的预计产量。普通物品继续用
+<code>allocate_batches()</code> 分配。对装备，等实际扫描到新增件数时再按请求先后分配。一
+个目标仍有相关批次时，跳过它的重复投料，继续处理其他可制作物品。两个锻造配方若
+可能产出相同的待做装备，先等上一批结算，避免同一件装备在两个批次间重复计数。</p>
+<pre><code class="language-text">本批还能确认的件数 = attempts − received
+对本配方可能产出的每个目标装备 ID
+    新增件数 = max(0, 本次数量 − 上次快照数量)
+    仅处理在本批开工前就存在、且仍未完成的同 ID 请求
+    本次完成件数 = min(新增件数, 这些请求还需数量, 本批还能确认的件数)
+    按请求顺序扣减 remaining，同时增加本批 received
+    更新该装备的库存快照
+</code></pre>
+<p>这里的上限由<strong>整批共用</strong>。一次锻造即使可能掉落六种装备，最多只能计入一件。若本
+批同时掉落另一件在开工前已请求的装备，也可完成那条请求。没有对应请求的装备只影
+响库存。开工后才追加的请求不能追溯认领旧产物。</p>
+<ul>
+<li>提前收取时只结算已读到的新增件数。若 <code>received = attempts</code> 就可以删掉批次，
+否则等原预计完成时间。</li>
+<li>到期后，只要收取流程正常完成且所有相关目标都已完整盘点，就移除整批。没有获得
+目标时请求数量不变，消耗的材料仍然记账。下一次重新选配方和计算材料。</li>
+<li>只扫了普通材料页或只有部分装备目标读取成功时，不得把未扫描的目标判为未掉落。
+保留未完成的批次。重启后用已保存的 <code>received</code> 和各装备快照继续结算。</li>
+<li>取消请求后不再为它补做，已发生的材料消耗依然有效。锻造成功开工可以向超级队列
+报告执行进展，不能把尝试次数记成已完成件数。</li>
+</ul>
+<p>完整的材料、时间、游戏页面和账本变化见
+<a href="../home_terminal_ledger_design/#4-%E8%A3%85%E5%A4%87%E7%AE%97%E4%BE%8B--%E6%96%B0%E5%81%9A%E4%B8%A4%E4%BB%B6%E4%BA%91%E9%9C%9E%E6%B6%8C">云霞涌锻造算例</a>。</p>
+<h2 id="7-开工结果与记账">7. 开工结果与记账</h2>
+<table>
+<thead>
+<tr>
+<th>开工结果</th>
+<th align="right">面板返回的实际次数</th>
+<th>账本变化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>确认成功</td>
+<td align="right">正数</td>
+<td>创建一个批次，同时登记实际耗料和预计完成时间。请求剩余数量不变</td>
+</tr>
+<tr>
+<td>未开工</td>
+<td align="right">0</td>
+<td>账本原样保留，不创建批次、不记耗料、不设置预计完成时间</td>
+</tr>
+</tbody></table>
+<p>账本中存在批次就表示已经确认开工，无需单独的开工状态字段。未开工时不保存任何批
+次记录。调度器只看实际开工次数，不能用点击次数或预览次数代替。</p>
+<p>没有空位或材料不足时，可以尝试其他建筑或配方。已经点击但到超时仍未确认成功时，
+账本也按未开工处理。将画面异常写入普通运行日志，结束本次操作，不立即重发。后续
+按正常的收取、扫包和调度流程继续，无需人工确认。</p>
+<p>重启只读取已保存的批次。如果游戏实际已开工，但程序在识别成功或写入账本之前中
+断，这一批可能漏记，之后重算就有重复制作的风险。已确认批次仍然先按入包数量结
+算，再移除到期余量。</p>
+<h2 id="8-各调用方的职责">8. 各调用方的职责</h2>
+<p>按现有类和方法逐个改写的示例见<a href="../home_terminal_callers/">家园终端调用指南</a>。下
+表列出各入口能做的事。只有调度器调用 <code>apply_scan()</code>、<code>confirm_start()</code> 和
+<code>confirm_consumption()</code>。</p>
+<table>
+<thead>
+<tr>
+<th>调用方</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../home_terminal_callers/#2-%E5%AE%B6%E5%9B%AD%E7%BB%88%E7%AB%AF%E9%A1%B5%E9%9D%A2">家园终端页面</a></td>
+<td>读取、预览、下单、取消，更新背包和制作按钮只启动对应任务</td>
+</tr>
+<tr>
+<td><a href="../home_terminal_callers/#4-%E6%89%8B%E5%8A%A8%E5%88%B6%E4%BD%9C%E6%80%8E%E6%A0%B7%E6%8C%81%E7%BB%AD%E6%89%A7%E8%A1%8C">手动制作</a></td>
+<td>调用 <code>run_once()</code>，开工后继续调度，等待期间允许用户停止，无法制作时显示原因</td>
+</tr>
+<tr>
+<td><a href="../home_terminal_callers/#3-%E6%9B%B4%E6%96%B0%E8%83%8C%E5%8C%85%E5%92%8C%E8%87%AA%E5%8A%A8%E8%A1%A5%E8%B4%A7">更新背包库存、自动补货</a></td>
+<td>调用 <code>refresh_inventory()</code>，按规则下固定数量。独立运行时可选择继续制作</td>
+</tr>
+<tr>
+<td><a href="../home_terminal_callers/#5-%E5%AE%B6%E5%9B%AD%E8%AE%A2%E5%8D%95%E6%80%8E%E6%A0%B7%E6%8F%90%E4%BA%A4%E8%99%9A%E6%8B%9F%E9%85%8D%E6%96%B9%E5%92%8C%E6%8F%90%E4%BE%9B%E6%B6%88%E8%80%97%E5%87%BD%E6%95%B0">家园订单</a></td>
+<td>将选中的卡片组成 <code>VirtualRecipe</code>，调用 <code>replace_virtual_request</code> 更新订单。提供看板操作函数，材料到齐后由调度器调用</td>
+</tr>
+<tr>
+<td><a href="../home_terminal_callers/#6-%E8%B6%85%E7%BA%A7%E9%98%9F%E5%88%97%E7%9A%84%E4%B8%A4%E4%B8%AA%E5%85%A5%E5%8F%A3">超级队列</a></td>
+<td>终端下单成员只加请求。随队制作成员调用 <code>run_once()</code>，等待时可让其他成员运行</td>
+</tr>
+<tr>
+<td><a href="../home_terminal_callers/#7-%E8%B4%A6%E5%8F%B7%E5%92%8C%E6%97%A5%E5%B8%B8%E4%BB%BB%E5%8A%A1">一键日常、家园每日、账号管理</a></td>
+<td>在正确的账号下复用各子任务。只收取未扫描时不更新制作进度</td>
+</tr>
+</tbody></table>
+<p>手动制作和超级队列互斥。游戏交互统一使用 <code>task.loop</code>。等待、暂停和让位由调用任
+务处理，账本不管理任务生命周期。</p>
+<h2 id="9-实现顺序">9. 实现顺序</h2>
+<ol>
+<li>实现终端账本。用模拟库存和开工结果验证多请求、取消、部分入包、到期和重启。</li>
+<li>实现制作计划。用软木板和苗鸡木雕验证同一物品同时作为制作目标、配方原料和交
+单材料。用一个不依赖看板的消耗函数验证接口，再验证看板部分交付和重启。</li>
+<li>接入实际开工。验证未开工时账本完全不变，确认成功时按实际选料和次数只保存一
+次，再接料理、微粒和随机锻造。</li>
+<li>按新接口重写调用方和测试。正式切换时废弃旧账本，重新扫描库存，不恢复旧请求
+或旧批次。</li>
+</ol>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/docs/dev/home_terminal_rewrite.md"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月26日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#1-终端和调度器" style="margin-left:0px">1. 终端和调度器</a><a href="#2-账本结构" style="margin-left:0px">2. 账本结构</a><a href="#虚拟配方和普通配方用同一个下单接口" style="margin-left:10px">虚拟配方和普通配方用同一个下单接口</a><a href="#3-hometerminal-的主要方法" style="margin-left:0px">3. HomeTerminal 的主要方法</a><a href="#4-调度流程" style="margin-left:0px">4. 调度流程</a><a href="#plan-crafting-计算制作计划" style="margin-left:10px">plan_crafting() 计算制作计划</a><a href="#refresh-inventory-更新背包库存" style="margin-left:10px">refresh_inventory() 更新背包库存</a><a href="#全量配平与排程" style="margin-left:10px">全量配平与排程</a><a href="#run-once-执行一次调度" style="margin-left:10px">run_once() 执行一次调度</a><a href="#5-什么时候操作游戏" style="margin-left:0px">5. 什么时候操作游戏</a><a href="#5-1-每次进入调度时先判断要不要操作游戏" style="margin-left:10px">5.1 每次进入调度时先判断要不要操作游戏</a><a href="#5-2-收取和扫包的页面顺序" style="margin-left:10px">5.2 收取和扫包的页面顺序</a><a href="#5-3-找建筑-选配方-开工" style="margin-left:10px">5.3 找建筑、选配方、开工</a><a href="#5-4-什么时候离开建筑-什么时候回来" style="margin-left:10px">5.4 什么时候离开建筑，什么时候回来</a><a href="#6-装备从下单到入包" style="margin-left:0px">6. 装备从下单到入包</a><a href="#6-1-先选目标-再选配方" style="margin-left:10px">6.1 先选目标，再选配方</a><a href="#6-2-装备背包什么时候扫" style="margin-left:10px">6.2 装备背包什么时候扫</a><a href="#6-3-进入锻造铺以后" style="margin-left:10px">6.3 进入锻造铺以后</a><a href="#6-4-装备批次怎么记" style="margin-left:10px">6.4 装备批次怎么记</a><a href="#7-开工结果与记账" style="margin-left:0px">7. 开工结果与记账</a><a href="#8-各调用方的职责" style="margin-left:0px">8. 各调用方的职责</a><a href="#9-实现顺序" style="margin-left:0px">9. 实现顺序</a></nav></aside></main>
+  <footer class="site-footer"><div class="container footer-row"><span>以 AGPL-3.0 协议开源。文档由项目源码自动生成。</span><div class="footer-links"><a class="github-link" href="https://github.com/longer-sausage/ok-ap"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a><a href="../../../../">全部项目</a></div></div></footer>
+  <script src="../../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

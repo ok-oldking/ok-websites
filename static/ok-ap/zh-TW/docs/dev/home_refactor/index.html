@@ -1,0 +1,373 @@
+<!doctype html><html lang="zh-TW" data-theme="light" itemscope itemtype="https://schema.org/WebPage"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+  <title>家園操作與排程 · 开发 · ok-ap · 繁體中文</title><meta name="description" content="家園終端按賬號記賬。入口提交請求，排程器按快照安排工序，生產面板和看板回傳實際結果。 終端介面與操作順序、賬本演算法與算例和 — ok-ap 繁體中文文件"><meta name="keywords" content="ok-ap, okap, GitHub, longer-sausage/ok-ap, longer-sausage, 藍色星原：旅謠, 視覺自動化, Windows, 遊戲自動化, 電腦視覺, 圖像辨識, 開源軟體, Windows 自動化, documentation, 文件"><meta name="author" content="longer-sausage">
+  <meta itemprop="name" content="家園操作與排程 · 开发 · ok-ap · 繁體中文"><meta itemprop="image" content="https://ok-script.com/assets/social/ok-ap.jpg"><link rel="image_src" href="https://ok-script.com/assets/social/ok-ap.jpg">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="googlebot" content="index,follow"><link rel="canonical" href="https://ok-script.com/ok-ap/zh-TW/docs/dev/home_refactor/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="OK Automation"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:title" content="家園操作與排程 · 开发 · ok-ap · 繁體中文"><meta property="og:description" content="家園終端按賬號記賬。入口提交請求，排程器按快照安排工序，生產面板和看板回傳實際結果。 終端介面與操作順序、賬本演算法與算例和 — ok-ap 繁體中文文件" itemprop="description"><meta property="og:url" content="https://ok-script.com/ok-ap/zh-TW/docs/dev/home_refactor/">
+  <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-ap">
+  <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap-zh-tw.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-ap — 藍色星原：旅謠 · 視覺自動化 · Windows">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="家園操作與排程 · 开发 · ok-ap · 繁體中文"><meta name="twitter:description" content="家園終端按賬號記賬。入口提交請求，排程器按快照安排工序，生產面板和看板回傳實際結果。 終端介面與操作順序、賬本演算法與算例和 — ok-ap 繁體中文文件"><meta name="twitter:image" content="https://ok-script.com/assets/social/ok-ap-zh-tw.png"><meta name="twitter:image:alt" content="ok-ap — 藍色星原：旅謠 · 視覺自動化 · Windows">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"家園操作與排程 · 开发 · ok-ap · 繁體中文","description":"家園終端按賬號記賬。入口提交請求，排程器按快照安排工序，生產面板和看板回傳實際結果。 終端介面與操作順序、賬本演算法與算例和 — ok-ap 繁體中文文件","url":"https://ok-script.com/ok-ap/zh-TW/docs/dev/home_refactor/","inLanguage":"zh-TW","dateModified":"2026-12-26T03:26:12+08:00","image":"https://ok-script.com/assets/social/ok-ap-zh-tw.png","author":{"@type":"Organization","name":"ok-ap","url":"https://github.com/longer-sausage/ok-ap"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-ap","item":"https://ok-script.com/ok-ap/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://ok-script.com/ok-ap/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"家園操作與排程","item":"https://ok-script.com/ok-ap/zh-TW/docs/dev/home_refactor/"}]}]}</script>
+
+  <link rel="icon" href="../../../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../../../assets/site.css?v=df803d22ad">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+  </head><body><a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header"><nav class="container nav" aria-label="Primary">
+    <div class="custom-dropdown project-switcher" data-dropdown>
+    <button class="dropdown-trigger project-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false"><span class="dropdown-current-icon"><img src="https://ok-script.com/assets/social/ok-ap.jpg" srcset="../../../../../assets/project-icons/ok-ap.webp 1x" alt="" width="27" height="27" decoding="async"></span><span>ok-ap</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
+    <div class="dropdown-menu project-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option" role="menuitem" href="../../../../../zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-script.svg" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-script</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-ww/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-ww.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-ww</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-manager/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-manager.svg" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-manager</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-nte/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-nte.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-nte</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-star-resonance/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-star-resonance.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-star-resonance</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-end-field/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-end-field.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-end-field</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-onmyoji/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-onmyoji.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-Onmyoji</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-sp/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-sp.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-sp</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-kibo/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-kibo.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-kibo</span></a><a class="dropdown-option" role="menuitem" href="../../../" aria-current="page"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-ap.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-ap</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-gf2/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-gf2.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-gf2</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-duet-night-abyss/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-duet-night-abyss.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-duet-night-abyss</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-bd2/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-bd2.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-bd2</span></a></div>
+  </div>
+    <div class="nav-links" data-nav-links>
+      <a href="../../" aria-current="page">文件</a>
+      <a href="../../../../../zh-TW/#projects">專案</a>
+      <a class="github-link" href="https://github.com/longer-sausage/ok-ap"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a>
+    </div>
+    <div class="nav-actions">
+      <div class="custom-dropdown language-dropdown" data-dropdown>
+    <button class="dropdown-trigger language-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Language"><span class="language-symbol" aria-hidden="true">文</span><span>繁體中文</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
+    <div class="dropdown-menu language-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option language-option" role="menuitem" href="../../../../docs/" data-language-code="zh-CN"><span class="language-code">zh-CN</span><span>简体中文</span></a><a class="dropdown-option language-option" role="menuitem" href="../../" data-language-code="zh-TW" aria-current="page"><span class="language-code">zh-TW</span><span>繁體中文</span></a></div>
+  </div>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="切換明暗模式" title="切換明暗模式">◐</button>
+      <button class="icon-button menu-button" type="button" data-menu aria-label="開啟選單" aria-expanded="false">☰</button>
+    </div>
+  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文件目錄</h2><nav class="docs-nav" aria-label="文件目錄"><a href="../../">專案首頁</a><a href="../../workshop/">創意工坊</a><a href="../quickstart/">快速上手</a><a href="../development/">開發指南</a><a href="./" class="active" aria-current="page">家園操作與排程</a><a href="../home_terminal_rewrite/">家園終端介面</a><a href="../home_terminal_ledger_design/">家園賬本演算法</a><a href="../home_terminal_callers/">家園終端呼叫</a><a href="../super_queue/">超級佇列</a><a href="../screen_loops/">截圖狀態迴圈</a><a href="../jenga_judgment/">祖贊卡之梯判定分析</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../../">ok-ap</a><span>/</span><span>文件</span></div><div class="markdown-body"><h1 id="家園操作與排程">家園操作與排程</h1>
+<p>家園終端按賬號記賬。入口提交請求，排程器按快照安排工序，生產面板和看板回傳實際結果。
+<a href="../home_terminal_rewrite/">終端介面與操作順序</a>、<a href="../home_terminal_ledger_design/">賬本演算法與算例</a>和
+<a href="../home_terminal_callers/">各入口的呼叫約定</a>給出了完整的流程。</p>
+<h2 id="模組分工">模組分工</h2>
+<table>
+<thead>
+<tr>
+<th>模組</th>
+<th>職責</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/gui/home_item_grid.py">home_item_grid.py</a></td>
+<td>基於 <code>QListView</code> + <code>QAbstractListModel</code> 的虛擬化網格與可搜尋長下拉控制元件，內建按檔案路徑去重的非同步 HiDPI 圖示快取（<code>IconStore</code>）、主題/字型繪製快取與單字級拼音檢索。<code>ItemGrid</code> 按常規物品 ID 顯示可用庫存和可製作標記；<code>EquipmentGrid</code> 展示 132 件可鍛造裝備與上次盤點數；<code>SearchableChoiceBox</code> / <code>ChoiceListModel</code> 供規則彈窗和超級佇列下單選擇器複用</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/gui/home_terminal_tab.py">home_terminal_tab.py</a></td>
+<td>切換賬號，讀取和預覽計劃，按 ID 新增或取消請求，編輯補貨規則，啟動或停止任務</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/onetime/home_inventory_task.py">home_inventory_task.py</a></td>
+<td>管理補貨配置，更新背包，驅動手動製作及單個任務的等待迴圈</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/onetime/home_daily_task.py">home_daily_task.py</a></td>
+<td>收菜、買種子、調整小屋、看板選單、製作與出售的順序編排</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/data/home_tabs.py">home_tabs.py</a></td>
+<td>背包頁籤與實際物品 ID 的對映，看板的物品和數量</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/terminal.py">terminal.py</a></td>
+<td><code>HomeTerminal</code> 管理請求、庫存和批次，按修訂號提交實際開工、消耗和入包結果。<code>allocate_batches</code> 按建立順序分配確定產量</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/planner.py">planner.py</a></td>
+<td>展開配方、選擇訂單、計算預覽和可製作上限，向 <a href="https://github.com/longer-sausage/ok-ap/tree/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/optimization">optimization/</a> 提交庫存和機器約束</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/building_session.py">building_session.py</a></td>
+<td>維護單次訪問的建築索引、例項空槽和籃子觀測，複用面板並負責退出</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/scheduler.py">scheduler.py</a></td>
+<td><code>run_once</code> 驅動 <code>ProductionSession</code> 記憶體狀態機，統一收取、掃包和落賬</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/workshop.py">workshop.py</a></td>
+<td><code>Workshop</code> 核對木材、草藥、微粒與成品星級，開工前複核實際選料</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/buildings.py">buildings.py</a></td>
+<td><code>BuildingNavigator</code> 進入列表、檢查遮擋、翻頁索引可見建築（含雲遊戲重疊視口畫素去重）、雙向翻頁、開啟和關閉詳情及返回主頁</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/production.py">production.py</a></td>
+<td><code>ProductionPanel</code> 繫結導航器與目標建築，查詢配方、切換頁籤和品質、讀槽位、設定數量、核對開工結果</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/forge.py">forge.py</a></td>
+<td><code>ForgePanel</code> 封裝鍛造鋪配方選擇、多選一選料對齊、防誤用定向織造圖譜（<code>ForgeTargetingOccupiedError</code>）、佇列空閒判定與批次開工確認</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/harvest.py">harvest.py</a></td>
+<td><code>claim_home(task)</code> 退出建築列表、處理上限確認和升級彈窗、收取建築和牧場產物。終端、家園每日、訂單和裝備鍛造共用</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/hatch.py">hatch.py</a></td>
+<td><code>HatchCollector</code> 遍歷孵化柱、避開通知遮擋、處理誤入討伐後的恢復。領取結果無法核實時丟擲 <code>HatchClaimFailed</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/incubate.py">incubate.py</a></td>
+<td><code>HatchIncubator</code> 複用領取流程，在離開每座樁之前按順序補蛋，處理星結卡提示並核實入隊</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/farm_hut.py">farm_hut.py</a></td>
+<td><code>FarmHut</code> 合併掃描種子和產物，進入耕作小屋讀取十二格，按計劃存取、補量並調整種植順序</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/seed_plan.py">seed_plan.py</a></td>
+<td><code>SeedStock.plan</code> 按物品 ID、全部星級、種子數量或產物庫存生成有序的十二格佈局和存取列表</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/reading.py">reading.py</a></td>
+<td>批次 OCR、簡繁與空白歸一化、比例解析、畫面讀取異常 <code>HomeReadError</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/inventory.py">inventory.py</a></td>
+<td><code>HomeInventory.scan(items)</code> 掃描常規堆疊分類並按物品 ID 去重；<code>scan_tabs(tabs)</code> 在單次開啟背包內按 <code>TabKey</code> 合併讀取微粒彈窗、指定常規頁籤與指定裝備部位子頁簽下的全部可鍛造裝備並返回統一計數</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/orders/board.py">orders/board.py</a></td>
+<td>讀取訂單、複核提交按鈕，按看板剩餘數量確認交單</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/sales.py">sales.py</a>、<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/market.py">market.py</a></td>
+<td>進入貨品出售，讀取和快取行商手記，按背包物品 ID 定量或整堆出售並核對到賬</td>
+</tr>
+</tbody></table>
+<h2 id="貨品出售和今日行情">貨品出售和今日行情</h2>
+<p>在持有遊戲操作權的任務中建立 <code>HomeSales(task)</code>。各品質使用獨立的背包物品 ID。</p>
+<pre><code class="language-python">from src.home.sales import HomeSales
+
+sales = HomeSales(task)
+flags = sales.price_increases([9002901, 9000301])
+all_increased = sales.market().increased
+</code></pre>
+<p><code>sales.is_price_increased(item_id)</code> 查詢單件。當天沒有快取時，查詢會進入貨品出售並查詢手記。
+單獨呼叫 <code>sales.open()</code> 或出售時，遇到自動彈出的手記會先記錄再關閉。沒有自動彈窗時，
+只有查詢行情才會主動開啟手記。讀取失敗會丟擲 <code>HomeReadError</code>，不會快取空行情。</p>
+<p>識別只取手記上方今日行情的三枚原料圖示。通過 <code>home_exchange_tag</code> 定位標籤，
+與 <code>home_exchange_event</code> 的完整組合核對，再取 <code>home_exchange_item</code> 中命中任一標籤的所有物品，
+包括不同品質和背包裡沒有的成品。標籤 999 不參與漲價。
+<code>user_data/home/market.json</code> 按區服和賬號儲存當天的事件 ID。
+行情和定時出售記錄按北京時間 00:00 切日。兩服使用同一時刻，獨立於日常重置。
+可對照<a href="https://promilia.wiki/">國服行情同步記錄</a>和<a href="https://azurpromilia.wikiru.jp/?%E8%BE%B2%E5%9C%92/%E5%B8%82%E5%A0%B4%E7%9B%B8%E5%A0%B4">日服市場行情觀測</a>。</p>
+<table>
+<thead>
+<tr>
+<th>客戶端</th>
+<th>行情更新</th>
+<th>預設開始嘗試出售</th>
+<th>日常重置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>國服（北京時間）</td>
+<td>00:00</td>
+<td>前一天 23:30</td>
+<td>04:00</td>
+</tr>
+<tr>
+<td>日服（日本時間）</td>
+<td>01:00</td>
+<td>當天 00:30</td>
+<td>05:00</td>
+</tr>
+</tbody></table>
+<p>以下兩種呼叫每次最多提交一單，返回核實的周收入增量。
+<code>sales.last_sold</code> 只記錄本單確認售出的物品 ID 和數量。</p>
+<ul>
+<li><code>sales.sell({9002901: 2})</code> 使用定量模式，最多出售指定數量。數量必須是正整數。</li>
+<li><code>sales.sell_max([9002901, 9000301])</code> 優先使用最大模式出售這兩個 ID 的全部庫存。
+重複 ID 只處理一次。每次放入後重新定位剩餘貨品，按放入前的庫存核對出售箱數量。</li>
+</ul>
+<p>一單最多接受 16 種可售物品。空集合、空字典或本週已賣滿時返回 0。
+開始時出售箱須為空。按連續幀的周收入和本箱實際報價計算數量。超過剩餘額度時，
+<code>minimum_cover</code> 在庫存和指定數量以內選出達到額度的最小總價，需要拆堆時切到定量模式。
+提交前核對每格物品、品質、數量、總價和原周收入。提交後核對出售箱清空及周收入增量。
+最後一單允許周收入顯示完整總額或封頂值。庫存不足或無法核實整單時停止，已放入的物品可退出介面取消。</p>
+<p>連續確認空箱且已滿，或核實最後一單到賬後，
+在 <code>user_data/home/market.json</code> 的 <code>weekly_full</code> 中按區服和賬號儲存本週一的日期。
+這條記錄跨行情日保留，北京時間週一 00:00 失效。
+命中時跳過出售相關的掃包、行情查詢和提交，清理已檢查的完工出售待辦，定時收菜照常執行。</p>
+<p>提交前在 <code>user_data/home/sale_pending.json</code> 儲存物品、數量、預期收入和提交前周收入。
+核實到賬後自動移除該記錄。若中斷後記錄仍在，後續出售會被阻止。
+先通過背包和周收入人工核對這筆交易，再清除檔案中對應賬號的記錄。跨日不會自動清除。</p>
+<h2 id="庫存與請求">庫存與請求</h2>
+<ol>
+<li>第一次掃描只建立基準。每次由任務接手遊戲時，從空的 <code>scanned</code> 開始。
+完整讀完的頁籤中，未出現的物品按 0 計。
+開啟背包或切換分類時，只有新幀仍能確認入口或原分類才重試點選。
+翻頁滾屏按每批 4 格、間隔 0.06 秒分批發送，
+避免衝穿虛擬列表預載入緩衝觸發中段彈性回滾，
+並按底行位置將下一未讀行對準 <code>y = 250</code> 附近。
+切換和滾動後，目標標籤必須保持選中，物品網格連續穩定至少 0.18 秒後才讀取數量。
+未能核實的物品保留上一次快照和耗料。</li>
+<li>可用庫存為上次讀數減去期間已確認消耗。掃描增量按實際物品 ID 計算，先分給已開工的批次，再移除到期且已盤點的批次。</li>
+<li>補貨規則儲存在 <code>user_data/home/rules.json</code>。完整常規盤點後，庫存嚴格低於閾值且沒有同物品請求或批次時才下固定數量。日常的兩個步驟共用本輪已觸發的物品集合。</li>
+<li>看板訂單保留每張卡片的原料行，按未消耗的行展開總需求。全部備齊後，
+排程器呼叫 <code>consume_home_orders</code>。每確認交付一張就儲存行號和耗料，
+最後一張交付後移除請求。</li>
+<li>首先預留固定材料，再分配可替換的木材和草藥。
+啟用元素石爐轉換後可自動補制低階材料能轉換的中間物。
+九種元素微粒隨常規背包掃描入賬並計入預覽與 <code>MAX</code>，
+在石爐開工前仍按面板核對。</li>
+</ol>
+<p>例如庫存有 4 塊軟木板，製作兩件苗雞木雕需要 10 塊。
+如果同時請求新做 6 塊板，兩項合計只需做 6 塊。
+板材開工後減少待安排數量，實際入包後才能用於木雕。</p>
+<h2 id="食物星級與選料">食物星級與選料</h2>
+<ul>
+<li>只有 <code>affects_quality</code> 為真的槽參與計算。每個槽一次只選一個堆疊，按每份用量加權。
+指定目標星級時要求 <code>Σ((原料星级 − 目标星级) × 用量) = 0</code>。
+例如暖洋洋燉菜的四槽用量是 2、4、2、2，選 5、3、4、5 星時加權均值為 4，
+選 2、4、5、3 星時為 3.6，後者預覽顯示 3 星並有升星機率，不能用於指定 3 星。</li>
+<li>先嚐試同星，再用精確混星補齊。按庫存拆批，必要時回溯調整組合。
+為保證大額缺料請求的介面響應，組合搜尋有上限，未找到完整方案時按目標星級列出缺口。
+預估磨坊用料時合併同一作物的直接消耗和加工消耗。無星輔料仍按實際用量扣除。</li>
+<li>指定星級逐槽比較計劃和星標，必要時手動選料。開工前兩幀核對原料星級與成品星級一致，不再額外攔截升星機率。
+不限星級使用遊戲的高或低品質優先開關。手選後按鈕文字可能不變，已在目標檔位時先切走再切回。
+只檢查選料方向、各槽實際星級與計劃一致且能讀出成品星級，允許機率升星。核對失敗不點選開工。</li>
+<li>不限星級的請求鍵為 <code>-(2 × 配方 ID + 方向)</code>，高品質方向為 0，低品質為 1。
+背包、增量和看板只使用真實物品 ID。補貨閾值使用同一配方的各星級庫存合計。
+同一物品的新增數量優先計入指定星級批次，再計入不限星級批次。重複掃描同一庫存不會重複計入。</li>
+</ul>
+<h2 id="建築與批次">建築與批次</h2>
+<p>狀態機依次同步庫存、消耗就緒配方、探測普通建築、排程、派發和等待，遇到庫存變化再同步。
+同一終端例項保留批次對應的建築例項和滿槽退避次數。鎖定配方只在本次呼叫中跳過。
+詳情見<a href="../home_terminal_rewrite/#4-%E8%B0%83%E5%BA%A6%E6%B5%81%E7%A8%8B">排程流程</a>。</p>
+<p><code>BuildingNavigator</code> 進入列表並定位候選格。開啟詳情後在同一幀核對建築與槽位。位置只在本輪訪問中有效。滿槽時優先換同類空閒建築。
+同類建築都滿槽且現貨夠開工時，檢查佇列右側是否有領取籃子。
+籃子可能在完成文字之後出現，滿槽時最多再觀察 1.2 秒。
+看到籃子就從家園統一收取，盤點後重新探測空槽。同一次回訪最多因籃子觸發一次收取，仍滿槽則按原規則等待。</p>
+<p>普通製作按實際庫存、計劃次數和配方單批上限設定數量。遊戲下調數量時，只有讀數穩定且無法由漏輸目標數字得到該值時，才採用實際預覽。
+<code>ProductionPanel.start_batch</code> 在新幀複核配方、選料、數量、紅字和空槽。只有原預覽持續有效時才允許節流重試。
+連續兩幀確認空槽恰好減少一格後，排程器一次登記實際耗料和產量。未確認開工時記錄日誌並結束本次操作。</p>
+<p>同一建築按先後順序估算結束時間，不同建築可並行。普通生產在開工預覽中同時讀取加速時間和基礎時間。
+基礎時間與配方及實際數量相符、加速時間更短時，本輪按加速後的時間提前收取一次。小時級顯示省略秒，按該分鐘的最後一秒回訪。
+賬本仍保留基礎時間。提前收取只按背包實增結算，未收完的批次保留到原定時間。重啟或無法核實預覽時按賬本排程。
+回訪時間 <code>wake_at</code> 取提前收取、材料夠開工一次或整單交付、
+滿槽建築釋放自有槽位、外部佔槽退避到期、鍛造到期和普通批次全部到期中的最早時刻。
+手動製作等待期間可通過 <code>due_for_collection</code> 檢查其他到期批次並提前收取。
+回訪先統一收取和掃描，按實際新增數量結算，再安排缺口。等待由手動任務或<a href="../super_queue/">超級佇列</a>控制。</p>
+<h2 id="家園每日">家園每日</h2>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/gui/home_daily_tab.py">HomeDailyTab</a> 和任務共用 <a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/daily/home_config.py">HomeSettings</a>。
+啟動先用 <code>claim_home</code> 收菜。<code>SeedShop</code> 先讀取耕作小屋十二格，再按需掃描背包，
+合計基礎檔庫存後只對低於上限的種子選 MAX，核對購物車再付款。
+切換商品時，等數量數字顯白後再判斷加號是否置灰，避免把淡入畫面當成已選 MAX。
+餘額顯示為 <code>2m</code> 等縮寫時只核對保守下界。由於小額扣款可能不改變這個讀數，提交後只核驗到賬彈窗，不再補點。
+看板選單時排除舊的 <code>home.orders</code> 請求，讀完看板後按本次盤點的版本一次替換。
+製作清單逐項讀取最新賬本，用 <code>max_craftable</code> 扣除預留份數，
+按 <code>home.daily/{item}</code> 去重。
+<code>HomeDailyTask.prepare</code> 完成下單，返回帶終端、已掃描物品和本輪出售視窗的 <a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/home_production.py">ProductionJob</a>。
+獨立執行最後統一呼叫 <code>run_production</code>。一鍵日常使用<a href="../super_queue/#%E4%B8%80%E9%94%AE%E6%97%A5%E5%B8%B8%E7%9A%84%E5%8D%95%E8%BD%AE%E9%98%9F%E5%88%97">單輪佇列</a>啟動製作，
+收到等待時間便執行後續任務。已有超級佇列呼叫時，直接把請求和出售視窗交給外層佇列。</p>
+<p>終端在實收結清請求時創建出售待辦。若額外產出使請求提前達標，本輪仍按該請求最後一批已核實的預覽時間回訪。
+到期收取並盤點所有對應品質後再處理該待辦，其他商品和定時出售照常執行。此回訪時間只在本輪有效。
+普通完工檢查先用當日行情快取排除未漲價的浮動價物品，只為剩餘候選補掃庫存。
+<code>process_sales</code> 合併完工和到點的物品，過濾在辦用料和空庫存。快取能排除全部候選時不打開出售頁。
+篩選優先信任當期行情，未命中快取才主動讀手記。首次進入時若出現昨日出貨結算，
+核對收入圖例、按鈕位置和文字後關閉，再識別手記或出售頁。
+出售按出貨箱上限分批呼叫 <code>sell_max</code>。
+僅漲價時出售的貨品在裝箱前還要確認實際單價高於基礎價，確認到賬才按實際售出的數量沖銷庫存。賣滿後不再處理後續批次。
+<code>SaleWindow</code> 從下次行情更新倒推配置的分鐘數，按行情日期和賬號記錄嘗試，停機不補開任務。</p>
+<h3 id="耕作小屋">耕作小屋</h3>
+<p>種子倉庫每排六格，先上排後下排，每排從左到右。<code>SeedStock.plan(targets)</code> 和 <code>FarmHut.ensure(targets)</code>
+按傳入順序從第一格開始安排種子。<code>FarmHut.adjust_daily(ratios)</code> 一次掃描全部種子和比例大於零的作物的所有星級產物。
+<code>SeedStock.daily_targets</code> 在有種子的作物中，按產物總量與比例的商由缺到足排序，同分按介面列表順序。
+每種作物按小屋與背包合計的同星種子數量從多到少、同數量高星優先排列，並在支配偏序（更缺且數量不少於當前項的種子必先入選）下按稀缺順序輪選最多十二格，最後按更缺的型別優先、同類型數量從多到少、同數量高星優先排序。
+複用盤點快照呼叫 <code>ensure(..., exact=True)</code>，不足十二格時其餘格子留空。全零比例或沒有可用種子時不改動倉庫。</p>
+<p>需要控制種植順序時，把本輪所有需求放進同一次 <code>ensure</code>。它將種子與候選產物合併到一次背包「素材」頁掃描中，
+進入小屋後批次讀取十二格，再規劃和執行。返回時停留在種子倉庫。</p>
+<pre><code class="language-python">from src.data.home_seeds import SeedKind
+from src.home.farm_hut import FarmHut
+from src.home.seed_plan import AllGrades, LeastProduct, MostAbundant
+
+hut = FarmHut(task)
+targets = [
+    AllGrades(SeedKind.WHEAT),
+    MostAbundant(SeedKind.CORN),
+    SeedKind.POTATO.at(3),
+    LeastProduct([SeedKind.PEPPER, SeedKind.TOMATO, SeedKind.PUMPKIN]),
+]
+result = hut.ensure(targets, exact=True)
+</code></pre>
+<ul>
+<li><code>SeedStack</code> 給出 <code>kind</code>、<code>grade</code>、<code>item_id</code> 和 <code>count</code>。
+月麻、雲棉用 0 星。指定星級可傳 <code>SeedKind.WHEAT.at(3)</code> 或對應物品 ID。</li>
+<li><code>AllGrades(kind)</code> 在當前位置按星級從高到低展開。<code>ensure_all(kind)</code> 將這些種子排在最前，合併背包中的同星級餘量。</li>
+<li><code>ensure_most(kind)</code> 按同種同星的倉庫和背包數量之和選一檔。並列時優先已入倉的，再優先高星。</li>
+<li><code>ensure_least_product(candidates)</code> 跳過沒有種子的候選。傳種類時按各星級常規產物合計數量從少到多選一種，
+再取該種子數量最多的一檔。傳具體種子 ID 時只比較同星產物，
+例如 <code>[SeedKind.CORN.at(2), SeedKind.WHEAT.at(3)]</code>。
+產物庫存相同按候選順序選。比較範圍包括十二種耕地作物，不計驚喜掉落。果樹沒有單一對應產物，傳入會報錯。</li>
+<li>同一種子 ID 多次出現時只保留第一次。<code>ensure(targets)</code> 預設把其餘種子按原有相對順序排在目標之後，
+放不下時從末尾移出多餘的非目標堆疊。空列表保持原樣。<code>exact=True</code> 只保留指定目標，要求目標非空。
+指定種子無貨或目標超過 12 堆時，在存取前丟擲 <code>ValueError</code>。</li>
+</ul>
+<p>只查看十二格可用 <code>hut.read_slots()</code>，按畫面順序返回，空格為 <code>None</code>。
+需要先預覽再執行時，把上例最後一行換成下面這段，複用剛取得的庫存快照。</p>
+<pre><code class="language-python">stock = hut.read()
+plan = stock.plan(targets, exact=True)
+result = hut.ensure(targets, exact=True, stock=stock)
+assert result.slot_ids == plan.slots
+</code></pre>
+<ul>
+<li><code>stock.slot_ids</code> 和 <code>plan.slots</code> 分別給出當前與目標的十二格 ID 元組，空位為 <code>None</code>。
+<code>stock.stored</code> 按格子順序列出非空 ID。<code>stock.slots</code> 還保留每堆數量。</li>
+<li><code>plan.required</code> 是展開、去重後的目標 ID 元組。<code>plan.withdraw</code> 列出要移出的種子。
+<code>plan.deposit</code> 和 <code>plan.refill</code> 分別列出整堆拖入和一鍵新增的種子。
+<code>plan.refill_first</code> 表示在下架前一鍵新增。</li>
+<li><code>hut.read()</code> 一次取得種子和所有常規產物。
+可用 <code>stock.least_product(candidates)</code> 獲取產物最少的可用種子 ID。</li>
+</ul>
+<p>倉庫已達標時不發輸入。僅順序不同時直接互換，每個長度為 n 的置換環只需 n−1 次拖動。
+需要存取時，將一次點選或一次完整拖動各計作一次操作。</p>
+<ol>
+<li>背包種子全部可存且空位足夠時，一鍵新增後核對每堆的實際落位和數量。若下架會讓無關種子回到橫欄，
+先新增再下架。背包混有無關種子時，只有滿倉才能安全地一鍵合併在倉餘量。</li>
+<li>下架會使後面的種子前移。規劃器列舉保留哪些位置，比較先交換再下架、直接下架和延後下架的交換次數。
+例如倉庫為 A、B、C，目標為 D、B、C，且有空位時，先拖入 D，
+再互換 D 與 A，最後移出末尾的 A。B 和 C 都不用動。</li>
+<li>從橫欄長按拖入會合並整堆或填入首個空格。每次按本頁可見種子沿錯位鏈選擇上架順序，
+讓後續互換儘量少。橫欄只向右滾動，上一堆消失且畫面停穩後重新定位。跨頁時優先避免折返。</li>
+<li>每次拖入核對格子和總數，互換後按新畫面核對十二格。吞輸入時只在原操作條件仍成立時重試。</li>
+</ol>
+<p>開啟倉庫期間假定庫存只受本輪操作影響。無法核實時丟擲 <code>HomeReadError</code>，已完成的操作仍然生效，本輪不重掃背包或重排計劃。</p>
+<h3 id="孵化奇波">孵化奇波</h3>
+<p>「一鍵日常」單獨排程 <code>HomeIncubateTask</code>，預設逐樁領取，
+開啟「自動孵蛋」才補蛋。閃亮奇珍另由 <code>ShinyTreasureTask</code> 執行。</p>
+<p>孵化樁按五列展示奇波蛋。<code>src/image/home_hatch.py</code> 通過巢右下角的麥稈定位，滾動後只讀完整格子。
+本樁的蛋會移到列表前部並出現狀態條或完成標記。其他樁的蛋仍在原位置，列表上可能沒有標記。
+任務會跳過本輪已放入的蛋，遇到無法從列表判斷的蛋時檢視右頁。只有選中光圈、特殊標誌設定、星結卡用量、
+「開始孵化」和空位數都符合預期，才允許點選開始。原狀態未變時按間隔重試，彈窗或槽位變化後停止點開始。右頁顯示「取消孵化」時不會提交。</p>
+<p>點選開始後，只要看見彈窗就停止重試開始，即使首幀還讀不清正文。
+任務核對孵化提示和單張星結卡用量，同時比較空框與已勾選模板。
+日文問句會換行，勾選框也隨之下移。先勾選「本次登入不再提示」，在新幀看到已勾選才確認。
+首次確認前，單幀空幀、彈窗漏檢、正文暫時不可讀、勾選狀態不明或單幀正文不一致只跳過當前幀；
+後續新幀重新核實正文和勾選狀態，條件成立即可補勾選或確認，不要求連續兩幀。首次可讀正文先記為核對基線。
+載入或通知幀、可讀正文連續兩幀改變或空位改變後仍停止輸入。
+確認後，只有同一消耗正文和勾選狀態持續可見，才能間隔至少 1.5 秒補點一次；彈窗消失或狀態改變後只觀察結果。
+輸入裝置拒絕的點選仍需等待重試間隔，不計入確認次數。
+彈窗和佇列同時可見時，空位一旦改變就停止輸入。
+等彈窗消失，再連續兩幀核實空位恰好減少一格，才處理下一顆。
+超時後保留待核對狀態。</p>
+<h2 id="裝備鍛造">裝備鍛造</h2>
+<p>主排程只替裝備請求生產中間物。獨立訂單關閉裝備處理時連中間物也跳過。離線預覽仍包含鍛造次數。
+<code>forge_gap</code> 在普通生產等待或無普通待辦時，只用現貨給沒有同池在制批次的目標下單。
+每批落賬、收菜重新整理後複核主生產喚醒時間，退出時統一呼叫 <code>leave()</code>。</p>
+<p>按目標裝備 ID 取候選配方，按現有掉落權重、微粒用量、難度和配方 ID 順序選擇。
+同批可能產出的其他已請求裝備也要在開工前盤點。常規更新庫存保留裝備的原有讀數。
+鍛造面板確認套裝、難度、定向圖譜槽、最終選料和數量後，按連續三幀穩定的空位變化回傳實際次數。
+整批共享可入賬件數上限。存在相關批次時暫緩再次鍛造，其他能投料的配方繼續執行。</p>
+<h2 id="擴充套件與迴歸">擴充套件與迴歸</h2>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/tests/test_home_architecture.py">依賴測試</a>檢查模組匯入方向。
+共享元件不匯入任務入口、GUI 或業務排程。
+單幀識別放在 <code>src/image/</code>，跨幀操作放在 <code>src/home/</code>。
+新增資源遵守<a href="../development/#%E7%9B%AE%E5%BD%95%E8%81%8C%E8%B4%A3">目錄職責</a>和<a href="../development/#%E5%AE%B6%E5%9B%AD%E9%85%8D%E6%96%B9%E5%92%8C%E5%AE%B6%E5%9B%AD%E7%BB%88%E7%AB%AF">配方提取約定</a>。</p>
+<pre><code class="language-powershell">$env:QT_QPA_PLATFORM = &quot;offscreen&quot;
+uv run --locked python -m unittest discover -s tests -p &quot;test_home*.py&quot;
+uv run --locked python -m unittest `
+    tests.test_daily_feature tests.test_task_login_patch `
+    tests.test_seed_shop_task tests.test_extract_home tests.test_extract_recipes
+</code></pre>
+<p>實機檢查重點包括收集彈窗、跨頁建築定位、品質和選料切換、並行批次結束後的掃描次數、停止恢復和看板交單。</p>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/docs/dev/home_refactor.md"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月26日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#模組分工" style="margin-left:0px">模組分工</a><a href="#貨品出售和今日行情" style="margin-left:0px">貨品出售和今日行情</a><a href="#庫存與請求" style="margin-left:0px">庫存與請求</a><a href="#食物星級與選料" style="margin-left:0px">食物星級與選料</a><a href="#建築與批次" style="margin-left:0px">建築與批次</a><a href="#家園每日" style="margin-left:0px">家園每日</a><a href="#耕作小屋" style="margin-left:10px">耕作小屋</a><a href="#孵化奇波" style="margin-left:10px">孵化奇波</a><a href="#裝備鍛造" style="margin-left:0px">裝備鍛造</a><a href="#擴充套件與迴歸" style="margin-left:0px">擴充套件與迴歸</a></nav></aside></main>
+  <footer class="site-footer"><div class="container footer-row"><span>以 AGPL-3.0 授權開源。文件由專案原始碼自動產生。</span><div class="footer-links"><a class="github-link" href="https://github.com/longer-sausage/ok-ap"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a><a href="../../../../../zh-TW/">全部專案</a></div></div></footer>
+  <script src="../../../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

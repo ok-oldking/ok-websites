@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-ap">
   <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap-zh-cn.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-ap — 蓝色星原：旅谣 · 视觉自动化 · Windows">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="开发指南 · 开发 · ok-ap · 简体中文"><meta name="twitter:description" content="本项目基于 ok-script。应用配置集中在 src/config.py ，任务与 Tab 均在此注册。 Python 模块 — ok-ap 简体中文文档"><meta name="twitter:image" content="https://ok-script.com/assets/social/ok-ap-zh-cn.png"><meta name="twitter:image:alt" content="ok-ap — 蓝色星原：旅谣 · 视觉自动化 · Windows">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"开发指南 · 开发 · ok-ap · 简体中文","description":"本项目基于 ok-script。应用配置集中在 src/config.py ，任务与 Tab 均在此注册。 Python 模块 — ok-ap 简体中文文档","url":"https://ok-script.com/ok-ap/docs/dev/development/","inLanguage":"zh-CN","dateModified":"2026-12-19T23:43:34+08:00","image":"https://ok-script.com/assets/social/ok-ap-zh-cn.png","author":{"@type":"Organization","name":"ok-ap","url":"https://github.com/longer-sausage/ok-ap"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-ap","item":"https://ok-script.com/ok-ap/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://ok-script.com/ok-ap/docs/"},{"@type":"ListItem","position":3,"name":"开发指南","item":"https://ok-script.com/ok-ap/docs/dev/development/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"开发指南 · 开发 · ok-ap · 简体中文","description":"本项目基于 ok-script。应用配置集中在 src/config.py ，任务与 Tab 均在此注册。 Python 模块 — ok-ap 简体中文文档","url":"https://ok-script.com/ok-ap/docs/dev/development/","inLanguage":"zh-CN","dateModified":"2026-12-26T03:26:12+08:00","image":"https://ok-script.com/assets/social/ok-ap-zh-cn.png","author":{"@type":"Organization","name":"ok-ap","url":"https://github.com/longer-sausage/ok-ap"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-ap","item":"https://ok-script.com/ok-ap/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://ok-script.com/ok-ap/docs/"},{"@type":"ListItem","position":3,"name":"开发指南","item":"https://ok-script.com/ok-ap/docs/dev/development/"}]}]}</script>
 
   <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../../assets/site.css?v=df803d22ad">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -30,7 +30,7 @@
       <button class="icon-button" type="button" data-theme-toggle aria-label="切换明暗模式" title="切换明暗模式">◐</button>
       <button class="icon-button menu-button" type="button" data-menu aria-label="打开菜单" aria-expanded="false">☰</button>
     </div>
-  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文档目录</h2><nav class="docs-nav" aria-label="文档目录"><a href="../../">项目首页</a><a href="../../workshop/">创意工坊</a><a href="../quickstart/">快速上手</a><a href="./" class="active" aria-current="page">开发指南</a><a href="../super_queue/">超级队列</a><a href="../screen_loops/">截图状态循环</a><a href="../jenga_judgment/">祖赞卡之梯判定分析</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../../">ok-ap</a><span>/</span><span>文档</span></div><div class="markdown-body"><h1 id="开发指南-development">开发指南（DEVELOPMENT）</h1>
+  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文档目录</h2><nav class="docs-nav" aria-label="文档目录"><a href="../../">项目首页</a><a href="../../workshop/">创意工坊</a><a href="../quickstart/">快速上手</a><a href="./" class="active" aria-current="page">开发指南</a><a href="../home_refactor/">家园操作与调度</a><a href="../home_terminal_rewrite/">家园终端接口</a><a href="../home_terminal_ledger_design/">家园账本算法</a><a href="../home_terminal_callers/">家园终端调用</a><a href="../super_queue/">超级队列</a><a href="../screen_loops/">截图状态循环</a><a href="../jenga_judgment/">祖赞卡之梯判定分析</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../../">ok-ap</a><span>/</span><span>文档</span></div><div class="markdown-body"><h1 id="开发指南-development">开发指南（DEVELOPMENT）</h1>
 <h2 id="架构">架构</h2>
 <p>本项目基于 <a href="https://github.com/ok-oldking/ok-script">ok-script</a>。应用配置集中在 <code>src/config.py</code>，任务与 Tab 均在此注册。</p>
 <p>Python 模块文件统一用 <code>snake_case.py</code>，<code>tests/</code> 中的测试文件用 <code>test_*.py</code>；
@@ -89,12 +89,20 @@
 <td>定位游戏窗口，手动截图前后核对捕获目标，仅在子会话内处理截图焦点</td>
 </tr>
 <tr>
+<td><code>src/core/game_lifecycle.py</code></td>
+<td>等待回访期间安全关闭游戏、无窗口离线等待，并在到点后重新拉起游戏与登录归位（覆盖普通窗口、子会话和云游戏）</td>
+</tr>
+<tr>
 <td><code>src/core/gathering.py</code></td>
 <td>自动收集和路线收集共用的 F 提示定位、选中行图标与名称检查</td>
 </tr>
 <tr>
 <td><code>src/core/user_data.py</code></td>
-<td>角色模板、战斗方案、路线及其调度配置、路线方案、账号覆盖、按键映射和日常汇总的持久化路径</td>
+<td>角色模板、战斗方案、路线及其调度配置、路线方案、子路线开关、账号覆盖、按键映射和日常汇总的持久化路径</td>
+</tr>
+<tr>
+<td><code>src/core/subroute_settings.py</code></td>
+<td>在 <code>user_data/configs/subroute_settings.json</code> 中独立持久化路线与巡游的子路线启用状态，不修改路线或巡游目录文件；子路线变更或工坊更新后自动丢弃旧配置</td>
 </tr>
 <tr>
 <td><code>src/core/local_meta.py</code></td>
@@ -110,7 +118,7 @@
 </tr>
 <tr>
 <td><code>src/combat/</code></td>
-<td><code>meta.py</code> 提供默认战斗方案，<code>registry.py</code> 管理本地方案、选择与元数据校验。<code>Combat</code> 校验实机队伍，管理战斗生命周期和切人。<code>CombatState</code> 保存全队状态，<code>BaseScheduler</code> 定义调度接口，<code>DefaultScheduler</code> 决定默认行动和轮换，<code>TeamManager</code> 与 <code>CharFactory</code> 识别和实例化队员</td>
+<td><code>meta.py</code> 提供默认战斗方案，<code>registry.py</code> 管理本地方案、优先级列表与元数据校验。<code>Combat</code> 按优先级依次匹配实机队伍，管理战斗生命周期和切人。<code>CombatState</code> 保存全队状态，<code>BaseScheduler</code> 定义调度接口，<code>DefaultScheduler</code> 决定默认行动和轮换，<code>TeamManager</code> 与 <code>CharFactory</code> 识别和实例化队员</td>
 </tr>
 <tr>
 <td><code>src/image/team_portraits.py</code></td>
@@ -130,7 +138,7 @@
 </tr>
 <tr>
 <td><code>src/data/char_templates.py</code></td>
-<td>本机角色头像与绑定索引</td>
+<td>内置角色头像加载、本机头像与绑定索引</td>
 </tr>
 <tr>
 <td><code>src/interaction/</code></td>
@@ -150,11 +158,19 @@
 </tr>
 <tr>
 <td><code>src/home/</code></td>
-<td><a href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/docs/dev/home_refactor.md">家园操作与调度</a>。收菜、孵化、背包、建筑导航、生产面板、库存快照、物品规划、批次调度、装备锻造和共用 OCR。每次运行由宿主任务提供取帧、输入和活跃时间</td>
+<td><a href="../home_refactor/">家园操作与调度</a>。收菜、孵化、买种子、耕作、出售、背包、建筑导航、生产面板、分账号账本、配方展开、批次调度、装备锻造和共用 OCR。每次运行由宿主任务提供取帧、输入和活跃时间</td>
+</tr>
+<tr>
+<td><code>src/home/optimization/</code></td>
+<td>通用约束建模与求解，不依赖家园数据、游戏操作或任务入口</td>
 </tr>
 <tr>
 <td><code>src/home/orders/</code></td>
 <td>订单看板识别、需求读取和交单确认</td>
+</tr>
+<tr>
+<td><code>src/home/sales.py</code>、<code>src/home/market.py</code></td>
+<td>货品定量和整堆出售、行商手记查询、按账号和行情更新周期缓存行情及计算出售窗口、保存待核对的出售记录</td>
 </tr>
 <tr>
 <td><code>src/super_queue/</code></td>
@@ -178,15 +194,19 @@
 </tr>
 <tr>
 <td><code>src/tasks/daily/</code></td>
-<td>多步骤任务的编排（四态统计、失败标记、分账号轮次、汇总报告）</td>
+<td>家园每日配置、一键日常的单轮队列、账号轮次、五态统计与汇总报告</td>
+</tr>
+<tr>
+<td><code>src/tasks/home_production.py</code></td>
+<td>手动任务、单轮日常和超级队列共用的制作回访与到点出售，独立制作的等待循环</td>
 </tr>
 <tr>
 <td><code>src/tasks/account_session.py</code></td>
-<td>解析家园终端账号归属，切号前检查家园请求并标记库存过期</td>
+<td>解析本次任务的终端账号，核对当前会话与账本账号</td>
 </tr>
 <tr>
 <td><code>src/gui/</code></td>
-<td>按键映射设置、账号配置、角色管理、战斗方案、家园终端、路线管理和创意工坊页。工坊的网络请求、打包和安装由后台线程处理，界面线程更新控件</td>
+<td>按键映射设置、账号配置、角色管理、战斗方案、家园每日、家园终端、路线管理和创意工坊页。工坊的网络请求、打包和安装由后台线程处理，界面线程更新控件</td>
 </tr>
 <tr>
 <td><code>src/workshop/</code></td>
@@ -214,7 +234,15 @@
 </tr>
 <tr>
 <td><code>src/data/home_orders.py</code></td>
-<td>背包物品、订单需求、按产物和建筑查找的配方索引</td>
+<td>背包物品、订单需求、出售基价、行情标签与涨价物品、按产物和建筑查找的配方索引</td>
+</tr>
+<tr>
+<td><code>src/data/home_seeds.py</code></td>
+<td>耕作小屋的种子种类、星级、堆叠数量及种子与常规收获物的 ID 对应关系</td>
+</tr>
+<tr>
+<td><code>src/home/seed_plan.py</code>、<code>src/home/farm_hut.py</code></td>
+<td>一次盘点背包和仓库，按种植顺序规划十二格，结合下架前移、整堆拖入和一键添加减少换位，逐格核验</td>
 </tr>
 <tr>
 <td><code>src/data/home_forging.py</code></td>
@@ -229,6 +257,14 @@
 <td>家园物品纹理缓存、图标匹配、矿场预览图和画面缩放</td>
 </tr>
 <tr>
+<td><code>src/image/home_sales.py</code></td>
+<td>行商手记的今日原料栏、货品卡片、定量面板和出售箱的单帧识别</td>
+</tr>
+<tr>
+<td><code>src/image/home_farm_hut.py</code></td>
+<td>耕作小屋的空槽、种子图标与星标、背包横栏和存入弹窗的单帧识别</td>
+</tr>
+<tr>
 <td><code>src/image/home_recipes.py</code></td>
 <td>生产卡片、已选产物、同图配方的原料、选料弹窗和缺料红字的单帧识别</td>
 </tr>
@@ -238,7 +274,7 @@
 </tr>
 <tr>
 <td><code>src/image/home_inventory.py</code>、<code>src/image/home_order_board.py</code></td>
-<td>背包常规分类与装备 5 部位子页签、单目标装备双掩码匹配与重叠行去重、订单行与卡片的单帧识别</td>
+<td>背包常规分类与装备 5 部位子页签、按部位全量装备两阶段粗筛与双掩码精验、重叠行去重，以及订单行与卡片的单帧识别</td>
 </tr>
 <tr>
 <td><code>src/image/home_hatch.py</code></td>
@@ -274,7 +310,7 @@
 </tr>
 <tr>
 <td><code>assets/home/orders/</code></td>
-<td>订单需求和背包物品索引</td>
+<td>订单需求、背包物品索引，以及从交易站配置表提取的出售和行情数据</td>
 </tr>
 <tr>
 <td><code>assets/map/</code></td>
@@ -313,6 +349,10 @@
 <td>从去重日志包<a href="#%E6%81%A2%E5%A4%8D%E6%97%A5%E5%BF%97%E6%88%AA%E5%9B%BE">恢复截图</a>，根据标注信息重绘识别框</td>
 </tr>
 <tr>
+<td><code>tools/extract_char_portraits.py</code></td>
+<td>按角色和服装表更新内置透明头像与角色索引</td>
+</tr>
+<tr>
 <td><code>tools/extract_home.py</code></td>
 <td>家园资产统一入口，选择区服、版本和输出目录，一次更新全部家园资产</td>
 </tr>
@@ -322,7 +362,11 @@
 </tr>
 <tr>
 <td><code>tools/sync_game_text.py</code></td>
-<td>按游戏 ID 核对国服、日服和台服文本，更新 gettext、地图名称和 OCR 回归样本</td>
+<td>按游戏 ID 核对国服、日服和台服文本，更新 gettext、地图名称、奇波进化表和 OCR 回归样本</td>
+</tr>
+<tr>
+<td><code>tools/sync_game_update.py</code></td>
+<td>一站式同步游戏热更新：解析显式版本或本地游戏目录，预检三服清单与 OCR 规则，更新 <code>RELEASES</code> 并按依赖顺序同步家园、规划器预计算、地图、角色头像、三服文本与 i18n</td>
 </tr>
 <tr>
 <td><code>tests/</code></td>
@@ -344,7 +388,10 @@
 路线、音游等调用 <code>send_key_down(..., activate=False)</code> 或被动转向时
 只核对焦点，失焦返回 <code>False</code>。
 输入恢复最小化窗口时会重建该窗口的 WGC 会话。仅关闭旧会话会导致执行器的
-<code>connected()</code> 检查失败，无法继续取帧。框架仍可能因最小化暂停任务。</p>
+<code>connected()</code> 检查失败，无法继续取帧。框架仍可能因最小化暂停任务。
+手动还原窗口后，若 Python WGC 在同一会话中报告捕获尺寸变化，
+丢弃这一帧并核对窗口身份。在原目标上重建一次会话，重新取得画面和对应的时间戳。
+此过程不改变窗口焦点或最小化状态。</p>
 <p>本机仅提供 <code>WGC</code> 和 <code>BitBlt_RenderFull</code>，默认优先 WGC。<code>src/config.py</code> 在框架筛选后端前安装
 <code>src/patches/window_capture_patch.py</code>，升级 ok-script 时需复核两个入口。</p>
 <ul>
@@ -362,7 +409,7 @@
 两次取帧间隔达到 1.5 秒时重新计时，防止漏掉两帧之间的弹窗。
 小月卡通过卡框顶部的宝石识别。每帧先看“获得”弹窗，弹窗仍在就重试关闭。仅当小月卡仍可见时才补点卡框底部。
 动画自行结束时，导航也能直接识别“获得”弹窗。等待期间沿用导航的总超时。</p>
-<p>“牵绊提升”可能遮住任意页面。<a href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/src/image/bond_level_up.py">识别器</a>检查蓝色等级条、
+<p>“牵绊提升”可能遮住任意页面。<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/image/bond_level_up.py">识别器</a>检查蓝色等级条、
 新旧等级之间的双箭头和底部关闭提示的笔画，不依赖区服文案、角色立绘或“前往查看”按钮。
 导航优先处理遮挡，只点底部空白处。新帧仍显示同类弹窗时至少间隔 0.5 秒重试，
 关闭后重新识别当前页面。超级队列也会在<a href="../super_queue/#%E5%A4%B1%E8%B4%A5%E9%87%8D%E8%AF%95%E4%B8%8E%E8%B7%B3%E8%BF%87">成员异常后</a>检查这种弹窗。</p>
@@ -438,21 +485,41 @@ view = self.open_region_map(101000)  # 保持弗利斯城邦的区域地图打�
 <code>MapLocalizationError</code>（可见地形或箭头不足）。三者均继承 <code>MapUnavailableError</code>。
 入口缺失、按钮被遮挡、无法靠近路牌或落点核对失败时也会抛出
 <code>MapUnavailableError</code>。</p>
-<h3 id="从更新-cdn-提取地图和家园资产">从更新 CDN 提取地图和家园资产</h3>
-<p>地图和家园资产提取工具共用 <code>tools/game_cdn.py</code> 下载 PC 热更新资源，由 <code>tools/game_assets.py</code>
-解析清单、配置表和纹理。生成时不需要安装游戏，应用运行时只读仓库中的生成结果。
+<h3 id="从更新-cdn-提取地图-角色头像和家园资产">从更新 CDN 提取地图、角色头像和家园资产</h3>
+<p>地图、角色头像和家园资产提取工具共用 <code>tools/game_cdn.py</code> 下载 PC 热更新资源，
+由 <code>tools/game_assets.py</code> 解析清单、配置表和纹理。
+生成时不需要安装游戏，应用运行时只读仓库中的生成结果。
 默认使用 <code>RELEASES</code> 中锁定的国服资源，<code>--server jp</code> 选择日服，<code>--server tw</code> 选择台服。
-地图和家园每次各从一个区服提取。三个区服分别使用 <code>chs</code>、<code>jp</code>、<code>cht</code> 语言表。
-台服 PC 的字符串池、配置表和纹理清单均锁定为 <code>3384957</code>，清单前缀为 <code>0release</code>。
+每次提取使用同一区服的数据。三个区服分别使用 <code>chs</code>、<code>jp</code>、<code>cht</code> 语言表。
+台服 PC 的字符串池、配置表和纹理清单均锁定为 <code>36053139</code>，清单前缀为 <code>0release</code>。
 同包的 <code>en</code> 表含带 <code>[AI]</code> 标记的文本，繁中同步只读取 <code>cht</code>。
 字符串池和配置表共用 <code>--version</code>。若同次更新的纹理清单 <code>default_package</code> 单独编号，
 用 <code>--texture-version</code> 一起指定。试用未锁定的表版本时，省略纹理号会按表版本查找纹理，
 缺包时会报错。工具不会自动追踪新版本或回退到旧包。</p>
-<p>12 月 17 日的日服客户端使用表 <code>35107086</code> 和纹理 <code>3510739</code>。
-国服表已更新到 <code>35102511</code>。因国服本次纹理号尚未确认，显式锁定国服 <code>3403586</code>。
-家园和地图引用的 619 个纹理资源在新表中都能按原路径定位，
-且与新版日服对应资源的 SHA-256 逐项一致。
-此核对只覆盖项目用到的资源。</p>
+<p>12 月 25 日热更后，三服锁定版本分别为：
+国服表 <code>36013498</code> / 纹理 <code>35950337</code>，日服表与纹理 <code>36073714</code>，台服表与纹理 <code>36053139</code>。</p>
+<h4 id="一站式同步游戏更新">一站式同步游戏更新</h4>
+<p>后续游戏热更时，优先使用 <code>tools/sync_game_update.py</code> 统一编排预检与同步：</p>
+<pre><code class="language-powershell"># 1. 只读预检（可手动指定版本，或从已安装游戏目录自动读取当前清单版本）
+uv run --locked python tools/sync_game_update.py `
+    --cn 36013498:35950337 `
+    --from-install &quot;D:\YostarGames\AZUPRO_JP&quot; `
+    --tw 36053139
+
+# 2. 若预检报告 OCR 规则不匹配，先按提示更新 assets/lang/*.json，再落盘并跑测试
+uv run --locked python tools/sync_game_update.py `
+    --cn 36013498:35950337 `
+    --from-install &quot;D:\YostarGames\AZUPRO_JP&quot; `
+    --tw 36053139 --write --test
+</code></pre>
+<p>默认模式不修改仓库文件，会先校验各服 <code>raw_base_package</code>、
+<code>raw_streaming_package</code>、<code>default_package</code> 清单，
+汇总全部不匹配的 OCR 规则、译名变化、奇波进化变化及国服资产摘要。
+存在任意 OCR 规则失败时即使加上 <code>--write</code> 也会在写入前中止；全部通过后才更新
+<code>tools/game_cdn.py</code> 的 <code>RELEASES</code>，并按依赖顺序通过独立子进程依次执行
+<code>extract_home</code> → <code>build_planner_data</code> → <code>extract_maps</code> →
+<code>extract_char_portraits</code> → <code>sync_game_text --write</code> →
+<code>i18n format/compile</code>。可用 <code>--server</code>、<code>--steps</code>、<code>--skip</code> 按需裁剪范围。</p>
 <p>清单按对应的 <code>.hash</code> 校验，按需下载包含所选资源的 <code>.r</code> 包，核对文件大小、CRC 和切片。
 缓存位于 <code>cache/game_cdn/&lt;区服&gt;/&lt;实际包版本&gt;/&lt;包名&gt;/</code>，可用 <code>--cache</code> 改位置。
 清单缺失或资源校验持续失败时，先确认区服和版本。要复查新版本，先用
@@ -466,6 +533,42 @@ view = self.open_region_map(101000)  # 保持弗利斯城邦的区域地图打�
 试提取日服地图时可用 <code>--output tmp/map_jp</code> 保留项目中的简中名称。
 简中、繁中和日文区域及点位名称的 OCR 对照保存在 <code>assets/lang/map_names.json</code>。
 更新各服译名只需<a href="#%E5%90%8C%E6%AD%A5%E6%B8%B8%E6%88%8F%E6%96%87%E6%9C%AC">同步游戏文本</a>，无需下载纹理。</p>
+<h4 id="更新角色和皮肤头像">更新角色和皮肤头像</h4>
+<p>在仓库根目录运行以下命令，更新 <code>assets/char_portraits/</code> 中的透明 WebP 和 <code>index.json</code>。</p>
+<pre><code class="language-powershell">uv run --locked python tools/extract_char_portraits.py
+uv run --locked python -m unittest tests.test_char_portraits tests.test_character_management
+</code></pre>
+<p>核对新版本时用 <code>--version</code>、<code>--texture-version</code> 指定表和纹理版本，用
+<code>--output tmp/portraits</code> 试导出。日服、台服默认输出到 <code>&lt;缓存目录&gt;/&lt;区服&gt;/&lt;表版本&gt;/char_portraits/</code>。
+工具逐张核对游戏原图和无损 WebP 的 RGBA 像素，全部通过后才更新索引，
+只清理旧索引中已不再使用的图片。提交时一并检查索引和图片的增删。</p>
+<p>工具从 <code>hero.isUsable</code> 筛选可用角色，按 <code>hero_clothing.hero</code> 关联所有服装，
+读取 <code>avatarTexture</code> 和 <code>icon</code> 中的 <code>HeroM</code> 路径，保留原文件名并改用 <code>.webp</code> 扩展名。
+皮肤可以使用独立编号，例如涂山小玉的 <code>101029</code> 和原版 <code>101010</code> 都绑定到 <code>TushanXiaoyu</code>。
+新增皮肤只需重新导出。新角色的 <code>hero.englishName</code> 忽略大小写、空格和标点后与
+<code>src/char/</code> 中的类名匹配。尚无对应类时工具会提示并暂记为 <code>BaseChar</code>，补齐类后重新导出即可。</p>
+<p>普通角色使用 336×336 的 <code>HeroM</code>，主角按 <code>player_avatar.heroid</code> 单独处理。
+内置头像只能从游戏数据导出，截图仅用于比对测试。纹理缺失或引用冲突时会停止导出。</p>
+<h4 id="核对星临者的战斗头像">核对星临者的战斗头像</h4>
+<p>游戏提供男女星临者的默认战斗照片，也支持按外观生成个人照片。
+运行以下命令可查看当前版本的默认图片路径、清单收录情况、拍摄配置和队伍栏绑定。
+可加 <code>--server jp</code> 或 <code>--server tw</code>，版本参数与静态头像导出相同。</p>
+<pre><code class="language-powershell">uv run --locked python tools/extract_char_portraits.py --inspect-player
+</code></pre>
+<p>以下资源路径均相对于 <code>Assets/ResourcesAssets/UI/</code>。</p>
+<ul>
+<li>捏脸和换装页面的 <code>Pages/MOD/Module/moduleAvatarCapture.prefab</code> 包含
+<code>HeroCapture</code> 和透明背景相机 <code>camera_capture</code>，相机视野角为 10°。
+预制体的 <code>assetInfo</code> 引用了 <code>Pages/MOD/ModPhotoInfos.asset</code>。</li>
+<li>工具在照片配置中按 <code>ModDataKey == battleHeadUrl</code> 找到 <code>Name</code>，当前为 <code>head3</code>。
+对应的两张透明原图是 <code>Texture/Mod/default_femalehead3.png</code> 和
+<code>Texture/Mod/default_malehead3.png</code>，均为 664×664，统一绑定 <code>Starborn</code>。
+男女主角有各自的相机位置，截取矩形起点为 (750, 360)。
+普通头像 <code>headImgUrl</code> 和奇波对决的 <code>kiboDuelAvatar</code> 属于其他用途。</li>
+<li>队伍槽位 <code>CommonModules/cellHeroAvatar.prefab</code> 的 <code>imgPlayer</code> 绑定
+<code>Lens.Framework.UI.LPhotoImage</code>。服装表中的男女主角 <code>HeroM</code> 路径在当前纹理清单中没有对应图片。</li>
+</ul>
+<p>两张默认照片不包含账号的个性化捏脸数据。本机角色绑定与内置库独立保存。</p>
 <h4 id="家园配方和家园终端">家园配方和家园终端</h4>
 <p>在仓库根目录运行以下命令即可更新 <code>assets/home/</code> 下的配方、建筑、订单和物品图标。
 首次提取时可以从空目录开始。提交时一起检查四个子目录的改动。</p>
@@ -476,7 +579,7 @@ gettext 原文的中文名称。<code>--output</code> 指定四个子目录的�
 以下命令演示导出国服核对数据、试提取日服和台服资产以及运行回归测试。</p>
 <pre><code class="language-powershell">uv run --locked python tools/extract_home.py --output tmp/home_cn --csv tmp/home_recipes.csv
 uv run --locked python tools/extract_home.py --server jp `
-    --version 35107086 --texture-version 3510739 --output tmp/home_jp
+    --version 36073714 --texture-version 36073714 --output tmp/home_jp
 uv run --locked python tools/extract_home.py --server tw
 uv run --locked python tools/extract_maps.py --server tw
 uv run --locked python -m unittest discover -s tests -p &quot;test_extract*.py&quot;
@@ -578,18 +681,26 @@ uv run --locked python -m unittest discover -s tests -p &quot;test_home*.py&quot
 （如织造图谱），保留订单等级与需求、背包物品 ID、分类、星级、品质和图标。
 背包物品复用同版本配方、锻造和矿场预览图标，其余物品图标补充到 <code>items/</code>。
 更新数据时运行家园订单回归，检查所有中高级需求的产物和图标。</li>
-<li>一次性任务和家园终端的「更新背包库存」共用 <code>HomeInventoryTask</code>，一键收集后扫描背包，核对入包量、应用补货规则并继续制作。</li>
+<li>一次性任务和家园终端的「更新背包库存」共用 <code>HomeInventoryTask</code>，一键收集后扫描背包，核对入包量并应用补货规则。「自动开始制作」默认开启，家园终端启动的这一次更新临时关闭。</li>
 <li><code>HomeInventory(task).scan()</code> 从菜单打开背包，返回以常规物品 ID 为键的 <code>Counter</code>，不会访问「装备」分类。
 未持有的物品查得 0。默认扫描配方、订单、家园出售涉及的可入包物品，以及材料和食材分类（含种子）。
 传入 ID 集合时只访问相关分类，只对命中格子的数量做批量识别。
 滚动重叠按 ID 去重，同图的作物和食材按星级或品质条区分，两个相同图标的罗盘通过详情标题区分。</li>
-<li><code>HomeInventory(task).count_equipment(target)</code> 独立进入背包「装备」分类，
-仅打开目标装备所属的单个部位子页签（武器、上装、下装、头饰、手饰，无「全部」子页签），
-用 <code>94×94</code> 双掩码匹配目标图标，低置信度命中还要与同部位其他图标比对，并按相邻页网格局部块最大差跳过滚动重叠行，
-统计不可堆叠的同名装备总件数。</li>
-<li>看板每行最多四张。首次查看缺料的中高级订单时，按等级、数量和图标确定所需物品。普通订单只检查可提交状态。交单后先确认总数减少，再继续下一单。</li>
-<li><code>HomeOrderTask</code> 开始时调用 <code>claim_home(task)</code>。<code>BoardScan</code> 只返回缺料订单和提交数。需要补产、处理待办或检查补货规则时，共用这次收集并扫描一次背包。按能完成的整单预留已有物品，向家园终端请求净缺口。回看板时复核提交按钮，达到计划单数即停。</li>
-<li><code>TerminalState.snapshot</code> 只接收完整背包扫描结果。物品变化取相邻快照的有符号差值。预留、点击开工、读到完成槽位和交单均不改写库存。交单使快照过期，下一次需要使用时再更新。元素微粒属于货币，在元素石炉选料页单独核对。</li>
+<li><code>HomeInventory(task).scan_tabs(tabs)</code> 进入背包「装备」分类时，
+按部位子页签（武器、上装、下装、头饰、手饰，无「全部」子页签）一次翻页扫描该部位下全部可锻造装备：
+逐格先用去角标 <code>24×24</code> 粗筛定位候选
+（底行裁切同步截断归一化，偏移/遮挡时自动多偏移补全），
+再用 <code>94×94</code> 双掩码精确核验并确保每格唯一归属，
+按相邻页网格局部块最大差跳过滚动重叠行，完整翻页后未出现的同部位装备记为 0。</li>
+<li>看板每行最多四张。按等级、需求数量和图标读取中高级订单，包括材料齐备的卡片。普通订单独立处理，仅在开启相应选项时提交。</li>
+<li><a href="../home_refactor/#%E5%AE%B6%E5%9B%AD%E6%AF%8F%E6%97%A5">家园每日</a>启动先收菜。买种子、调整耕作小屋、家园订单、制作与出售各自读取同一份配置快照。
+每次按当前看板选出能完成的整单，以新的 <code>VirtualRecipe</code> 替换同账号的旧看板请求。原料齐备后回看板复核，每确认一单就登记对应行。</li>
+<li>「一键日常」用<a href="../super_queue/#%E4%B8%80%E9%94%AE%E6%97%A5%E5%B8%B8%E7%9A%84%E5%8D%95%E8%BD%AE%E9%98%9F%E5%88%97">单轮队列</a>按账号执行清单。等待制作时继续孵化、委托等后续任务。
+家园每日独立运行时最后统一制作，已有超级队列调用时由随队制作接手。</li>
+<li><code>HomeTerminal(account)</code> 保存请求、实际库存、批次和已完工的出售待办。
+调度器将可靠读数一次交给 <code>apply_scan</code>，未扫描的物品保留原值。
+微粒按具体种类计数，开工时核对实际选料。
+详见<a href="../home_terminal_ledger_design/">账本算法</a>。</li>
 </ul>
 <h5>家园建筑识别与生产</h5>
 <p>游戏新增建筑时，在 <code>src/data/home_buildings.py</code> 补充对应游戏 ID 并重新提取资源。
@@ -602,23 +713,22 @@ uv run --locked python -m unittest discover -s tests -p &quot;test_home*.py&quot
 <p>二进制模板无法还原动画。逐帧回归直接从 <code>cache/game_cdn/</code> 读取国服资源包，只在内存中解码。
 测试期间不会下载资源。缺少缓存时，依赖原始帧的用例会跳过，先运行上面的国服提取命令即可补齐。
 实机截图、遮挡物干扰和模板完整性测试始终使用仓库中的资源。</p>
-<p>家园的 <code>Page</code> 导航只保留家园主页和订单。
-领取已孵化的奇波、自动孵蛋、家园订单、家园终端和装备制作
-都通过 <code>BuildingNavigator</code> 进入建筑管理。
+<p>家园的 <code>Page</code> 导航连接家园主页、订单与外层菜单，可从种子仓库经耕作小屋返回家园。
+孵化奇波、家园终端和装备制作通过 <code>BuildingNavigator</code> 进入建筑管理。
 已在列表时直接扫描。仍在家园主页就重试管理入口，仍在生产详情就重试返回。
 详情面板尚未完全消失时，列表页签可能已经出现。等卡片间的纸面露出后再识别和点击。
 列表按列定位，根据可见区域核对局部明暗和颜色，避免奇波和收获图标主导结果。
 普通生产、装备制作和采集的详情页分别有自己的建筑位置。
 手动请求、自动补货和订单共用 <code>ProductionPanel.start_batch()</code> 核验配方、选料、数量和新增槽位。
-点击前持久化待核对数量，确认后标记为制作中。批次入包前不重复开工。
-同一轮能并行的槽位统一收集和扫描。详见<a href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/docs/dev/home_refactor.md">家园操作与调度</a>。</p>
+确认开工后才记录整批实际耗料和预计时间。回访先收取并扫描，按入包增量和期间已确认消耗结算。
+详见<a href="../home_refactor/">家园操作与调度</a>。</p>
 <p>生产任务在同一帧核对建筑和队列。工作台与防具台共用贴图，详情页按生产类型区分布局。
 风铜、闪锡、镜铁、空铁矿场也共用贴图，列表只能定位候选格，详情页还要核对采集清单的首项。
 收获图标有时显示副产物，无法据此判断矿种。</p>
 <p>终端「道具」页指定星级时按常规背包物品 ID 下单。<code>ITEM_RECIPES</code> 关联可生产的常规物品和配方，不同星级各占一项。
 <code>TERMINAL_RECIPES</code> 另为多星级配方提供高、低品质优先两种请求。
 <code>FOOD_PRIORITIES</code> 记录游戏选料方向，<code>output_ids</code> 将请求映射到可核销的实际成品。
-不限星级的请求键不进入背包、库存差值或看板。选料和核销规则见<a href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/docs/dev/home_refactor.md#%E9%A3%9F%E7%89%A9%E6%98%9F%E7%BA%A7%E4%B8%8E%E9%80%89%E6%96%99">家园终端</a>。
+不限星级的请求键不进入背包、库存差值或看板。选料和核销规则见<a href="../home_refactor/#%E9%A3%9F%E7%89%A9%E6%98%9F%E7%BA%A7%E4%B8%8E%E9%80%89%E6%96%99">家园终端</a>。
 <code>CRAFTS_BY_BUILDING</code> 按建筑和配方 ID 去重，供生产面板核对候选卡片。
 从 <code>RECIPES_BY_ID</code> 提取配方时请检查建筑映射、页签、品质控件、每次产量和物品译名。
 同图物品需要额外核对星级或原料。锻造掉落和建筑等其他类型不进入 <code>ITEM_RECIPES</code>。</p>
@@ -629,25 +739,16 @@ uv run --locked python -m unittest discover -s tests -p &quot;test_home*.py&quot
 <code>src/patches/cascade_dropdown_patch.py</code> 供通用多级分组配置使用），
 提供全部 132 件可锻造装备的部位与套装/品质联动筛选、拼音搜索和
 新增制作数量 <code>+N</code> 下单。
-点击终端「制作」启动 <code>HomeProductionTask</code> → <code>TerminalRunner.run()</code> 后，
-若仅存在装备请求则直接跳过常规五页签背包扫描进入装备锻造阶段
-（超级队列的 <code>TerminalRunner.advance()</code> 仅处理常规道具波次）。
-<code>ForgeRunner</code>（<code>src/home/forge.py</code>）先调用 <code>claim_home</code> 在家园主界面一键收取已完成建筑产物，
-再调用 <code>HomeInventory.count_equipment</code> 盘点背包对应部位子页签中的件数，
-锁定起始基准 <code>baseline</code>。之后按相邻两次盘点的正增量累计 <code>done</code>，
-持久化最近一次盘点数 <code>current</code>。
-新增入包量 <code>done</code> 已满请求数量 <code>quantity</code> 时直接完成并从 <code>equip_requests</code>
-移除（全程不进入建筑管理或锻造铺）。
-未满时进入锻造铺核验空闲槽位稳定，按候选配方优先级
-（掉率降序、元素微粒消耗升序、难度升序）选择配方。
-<code>ForgePanel</code> 针对锻造铺 206 像素竖卡网格、左对齐难度胶囊、左多选一右固定的 4 格原料槽及数量控件防呆
-（拦截未解锁时的「前往委托」且不消耗定向织造图谱；配方未解锁或缺料时自动回退下一候选配方），
-每波按空闲槽位排产后先按半程预计耗时休眠，再在面板只读观察槽位完成态
-（适配奇波工作加速，绝不在锻造铺内点篮子领奖），
-本波全部就绪后立即退回 <code>page_home</code> 经 <code>claim_home</code> 一键收取并回背包对应部位重数，
-通过 <code>on_progress</code> 实时写回 <code>TerminalStore</code> 的 <code>equip_stock</code> 与 <code>equip_requests</code>，不做获得弹窗图标识别。
-第一次收取前将常规库存标为过期。每批单独扫描与订单预留重叠的原料，按当前选料的可支配量限制开工数量。
-点击前先持久化「批次待核对」，确认空槽减少后才改为「制作中」。未确认的批次需在终端人工核对后续跑。</p>
+终端「制作」和超级队列随队制作共用 <code>src/home/scheduler.py</code> 的 <code>run_once</code>。
+<code>planner.py</code> 展开需求并调用 <code>optimization/</code> 求解，<code>building_session.py</code> 管理建筑实例探测和面板复用。
+<code>ProductionSession</code> 在内存中依次同步、消耗、探测、规划、派发和等待。
+同一终端实例保留批次对应的建筑实例和满槽退避次数，每次调用重新判断配方锁定状态。
+普通排程保留锻造备料。等待期间由 <code>forge_gap</code> 单独下单，
+每批落账和收菜刷新后检查主生产唤醒时间。
+详见<a href="../home_terminal_rewrite/#4-%E8%B0%83%E5%BA%A6%E6%B5%81%E7%A8%8B">调度流程</a>。
+<code>HomeInventory.scan_tabs()</code> 在同一次背包访问中按 <code>TabKey</code> 读取所需常规页签、微粒和装备部位子页签下的全部可锻造装备，缺少的中间物按普通配方展开。
+<code>ForgePanel</code> 负责套装、难度、选料和数量，遇到定向图谱槽占用时停止，确认未解锁时由调度器换下一个候选。
+开工按实测占用的槽数登记锻造次数。实际入包的装备按请求先后分配，同一批计入的总件数受尝试次数限制。</p>
 <p>配方和矿场预览图统一为 252×252 RGBA 无损 WebP。提取时启用 <code>exact=True</code>，
 并用 OpenCV 与源图逐像素比对，确保全透明像素的 RGB 也不会改变。
 识别时按游戏画面高度统一缩放。
@@ -683,7 +784,8 @@ uv run --locked python -m unittest discover -s tests -p &quot;test_home*.py&quot
 各点按数组顺序连接，<code>x</code> 和 <code>z</code> 是世界坐标，<code>height</code> 是停稳后的相对升降米数。
 起点和途径点均支持 −1000 到 1000 米，0 表示保持高度。
 全程、子路线和单点均可携带 <code>options</code> 对象。编辑、调序、合并和分享会保留这些参数。
-在「巡游管理」中可直接新增、导入、调序、重命名、删除子路线，或将多条巡游合并为一条新巡游。</p>
+在「巡游管理」中可直接新增、导入、调序、重命名、删除子路线，点击「子路线管理」单独启用或禁用子路线（配置独立保存在
+<code>user_data/configs/subroute_settings.json</code>，不修改 <code>patrol.json</code>），或将多条巡游合并为一条新巡游。</p>
 <p>巡游作为超级队列成员运行，每项独立加载调度器并输出报告。管理页可单独试跑。
 旧 <code>user_data/configs/patrol_plans.json</code> 只用于导入。</p>
 <p>跨图巡游报告除总览 <code>map.png</code> 外，还会为每张地图单独输出 <code>map_&lt;area_id&gt;.png</code>。</p>
@@ -776,7 +878,7 @@ META = {&quot;name&quot;: &quot;悬停巡游&quot;, &quot;scheduler&quot;: Surve
 </tr>
 <tr>
 <td><code>run()</code></td>
-<td>可接管顺序、重试或停止条件。调用 <code>go_to_start()</code> 传送起飞，<code>go_to_point(i)</code> 导航并执行到点动作，<code>change_height(m)</code> 原地升降。自定义顺序可覆盖 <code>remaining_seconds()</code>。保留 <code>execute()</code> 管理报告和异常</td>
+<td>可接管顺序、重试或停止条件。用 <code>is_subroute_enabled(s)</code> 检查子路线，调用 <code>go_to_start(s)</code> 传送起飞，<code>go_to_point(i)</code> 按全局索引导航并执行到点动作，<code>change_height(m)</code> 原地升降。自定义顺序可覆盖 <code>remaining_seconds()</code>。保留 <code>execute()</code> 管理报告和异常</td>
 </tr>
 </tbody></table>
 <p>升降按 <code>ascent_speed</code>、<code>descent_speed</code>（米/秒）估算，<code>cruise_speed</code> 是水平速度初值。
@@ -792,11 +894,16 @@ META = {&quot;name&quot;: &quot;悬停巡游&quot;, &quot;scheduler&quot;: Surve
 （<code>MapArrivalTimeout</code>）或区域地图定位失败时可用小地图复核。临时传送错误最多重试一次。</p>
 <p>默认 <code>run()</code> 逐点发布进度。手动跳过可在当前点结束时生效，定时插队只发生在子路线之间。
 同一次运行中，让位时通过 <code>queue_context</code> 传递下一条子路线的索引。
-停止或异常退出后重新启动，管理页和超级队列都从第一条子路线起飞。
+停止或异常退出后重新启动，管理页和超级队列都从第一条已启用的子路线起飞。
 每次通过 <code>local_package</code> 加载当前作品，覆盖 <code>run()</code> 的策略自行管理执行顺序。
 报告中的 <code>completed_segments</code> 记录已完成点，轨迹、发现和耗时按每次执行独立保存。
+<code>started</code>/<code>finished</code> 是带本地时区的 ISO 时间，<code>Progress</code> 的
+<code>started</code>/<code>finished</code> 和报告一致，管理页状态行据此显示开始和结束时间。
 GUI 读取任务发布的 <code>Progress</code> 快照。地图、报告和工坊预览共用世界坐标投影。
-运行结束后可通过 <code>task.progress.report</code> 取得报告目录。</p>
+运行结束后可通过 <code>task.progress.report</code> 取得报告目录。
+重启后巡游管理页用 <code>latest_report</code> 从匹配当前路线文档的最近报告中
+重建 <code>Progress</code> 显示，只用于查看，不参与调度。
+报告中的 <code>subroute</code> 是 1 起始的子路线号，旧报告缺失时按当前路段或最后完成点推断。</p>
 <h3 id="路线导航与类型扩展">路线导航与类型扩展</h3>
 <p>所有路线由 <code>SuperQueueTask</code> 接入游戏执行器。在「路线管理」中选中路线，
 点击「打开路线目录」，即可找到 <strong><code>user_data/route/&lt;路线目录&gt;/meta.py</code></strong>。
@@ -827,15 +934,18 @@ META = {&quot;name&quot;: &quot;单次导航&quot;, &quot;scheduler&quot;: Defau
 <p><strong>替换整个流程。</strong> 在用户配置中继承 <code>BaseScheduler</code>，实现 <code>run()</code>。
 调度器负责一次执行中的传送、路段顺序和异常重试，完成后应返回，让任务推进队列。
 已有自定义 <code>run()</code> 若自行循环，需要移除该循环。
-下面的例子只走到第一个途径点，停留两秒后结束。</p>
+下面的例子只走到第一条已启用子路线的第一个途径点，停留两秒后结束。</p>
 <pre><code class="language-python">from src.route import BaseScheduler
 
 
 class FirstPointScheduler(BaseScheduler):
     def run(self):
-        self.go_to_start()
-        self.go_to_point(0)
-        self.task.sleep(2)
+        for index in range(len(self.route.subroutes)):
+            if self.is_subroute_enabled(index):
+                self.go_to_start(index)
+                self.go_to_point(self.route.subroute_offset(index))
+                self.task.sleep(2)
+                return
 
 
 META = {&quot;name&quot;: &quot;仅第一点&quot;, &quot;scheduler&quot;: FirstPointScheduler}
@@ -859,7 +969,11 @@ META = {
 调度器也可以是接收 <code>(task, route)</code> 并返回新实例的工厂。</li>
 </ul>
 <p><code>self.task</code> 提供取帧、输入、暂停感知的 <code>loop</code> 等接口。
-<code>self.route</code> 提供起点、途径点、参数和原始路段。整条运行前会校验并缓存各段。
+<code>self.route</code> 提供起点、途径点、参数和原始路段。运行前会校验并缓存已启用子路线的路段。
+路线和巡游在每次 <code>execute()</code> 开始时读取开关。
+自定义 <code>run()</code> 应通过 <code>is_subroute_enabled(index)</code> 跳过禁用项。
+向 <code>go_to_start</code> 或 <code>go_to_point</code> 传入禁用子路线的起点或途径点时，
+调度器会在移动前抛出 <code>RouteNavigationError</code>。
 <code>go_to_point(i)</code> 从该段起点沿录制轨迹到达终点，索引从 0 开始。
 动作导致角色偏离时，可用 <code>go_to_point(i, rejoin=True)</code> 尝试接回该段。
 跳段时由调度器负责先到达合适的出发位置。</p>
@@ -1008,7 +1122,7 @@ OpenCV 定位单个清晰图标，在同一位置核对蓝紫主体、粉耳和�
 刷闪与巡游各自维护 <code>ShinyConfirmation</code>。小地图和野外分别确认，当前帧须与前两次有效扫描之一在同一视图命中，
 间隔不超过 0.65 秒。按 960×540 参考坐标计算，
 右耳位移上限为小地图 16 像素、野外 48 像素。
-详见<a href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/docs/dev/shiny.md">训练、回放与标注约定</a>。</p>
+详见<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/docs/dev/shiny.md">训练、回放与标注约定</a>。</p>
 <h4 id="路线存储格式-v3">路线存储格式 V3</h4>
 <p><code>src/route/store.py</code> 只读写 V3。
 每条路线占用 <code>user_data/route/</code> 下的一个目录，目录名是任务保存的选择。
@@ -1039,26 +1153,32 @@ OpenCV 定位单个清晰图标，在同一位置核对蓝紫主体、粉耳和�
 </tbody></table>
 <p>所有坐标均为世界坐标 <code>[x, z]</code>。各处 <code>options</code> 都必须是对象，无参数时写 <code>{}</code>。
 自定义字段放入相应的 <code>options</code>。切换类型只更新 <code>type</code>。
-在「路线管理」中可为路线新增、导入、调序、重命名、删除子路线，
+在「路线管理」中可为路线新增、导入、调序、重命名、删除子路线，点击「子路线管理」单独启用或禁用子路线（配置保存在
+<code>user_data/configs/subroute_settings.json</code>，不修改 <code>route.json</code>），
 或将多条从任意传送点出发的路线合并为一条新路线；原单起点路线与工坊旧包保持直接兼容。
-调度器按子路线顺序传送并执行
+调度器按子路线顺序传送并执行已启用的子路线
 （<code>go_to_start(subroute)</code>、<code>begin_subroute(subroute, lap)</code>），
 <code>self.route.points</code> 与 <code>on_point(index, lap)</code> 沿用全局顺序索引；
 某条子路线触发重试时只重跑当前子路线。</p>
-<p>列表只读路段首行，录完第一段后以该段的 <code>start</code> 显示实际起点。回放时核对首尾记录与段头坐标、相邻路段的衔接距离。整条运行在移动前校验所有路段。重录时核对前后段衔接，完整写入后原子替换单段文件。</p>
+<p>路线与巡游的开关按目录名保存，忽略大小写。编辑途径点、重录路段或切换路线类型会保留开关。
+增删、导入、调序、重命名子路线或更改起始传送点，以及工坊更新、回滚和卸载时，保存流程会清除该作品的旧开关。
+浏览旧页面不会清除新设置。开关文件无法读取时，无法启动受影响的路线或修改开关，修复文件后可重新加载。
+本地运行允许跳过已禁用的空子路线，分享和导入仍要求所有子路线完整。</p>
+<p>列表只读路段首行，录完第一段后以该段的 <code>start</code> 显示实际起点。回放时核对首尾记录与段头坐标、相邻路段的衔接距离。重录时核对前后段衔接，完整写入后原子替换单段文件。</p>
 <h3 id="角色模板与账号数据">角色模板与账号数据</h3>
 <p>只有本项目功能自行读写的持久化用户数据放入 <code>./user_data/</code>。
 角色头像和绑定在 <code>char/</code>，超级队列方案在 <code>configs/super_queue_plans.json</code>。旧的路线和巡游方案只供手动导入。
 超级队列的正式运行和试跑各自从头调度。正式运行在 <code>super_queue/timing.json</code> 保存定时和冷却记录。
 试跑不读写这些记录。执行进度、重试和让位状态只保存在内存中。
-家园终端账本在 <code>home/terminal.json</code>。账号覆盖在
+家园终端账本在 <code>home/terminal.json</code>，补货规则在 <code>home/rules.json</code>。账号覆盖在
 <code>configs/account_scoped_overrides.json</code>，日常任务生成的汇总在 <code>reports/</code>。首次访问账号覆盖时，如果新文件尚未建立，
 存储层会迁入原先的 <code>./configs/account_scoped_overrides.json</code>。两个文件都存在时优先使用新文件，旧文件保留在原位。</p>
 <p><code>account_key</code> 将已登记的账号名解析为稳定 ID，未登记的本机标签按原值处理。账号列表与注册表分开保存，
 删减列表不回收 ID。注册和修改覆盖时用进程内锁和 <code>QLockFile</code> 保护读取、合并和原子写入。
-换绑终端时同时核对当前账号和已保存规则的归属，多个标识指向同一账号时拒绝合并。</p>
-<p><code>src/account/</code> 不依赖任务入口、家园、超级队列或 GUI。日常的 <code>AccountMixin</code> 在多账号登录前调用
-<code>prepare_account_switch</code> 检查家园请求并标记库存过期。默认的 <code>login_flow</code> 调用
+终端按账号隔离库存、请求、批次和补货规则，编辑队列方案只更改方案的账号。</p>
+<p><code>src/account/</code> 不依赖任务入口、家园、超级队列或 GUI。多账号登录成功后，
+在 <code>use_account</code> 作用域中选择对应终端，重新盘点。
+默认的 <code>login_flow</code> 调用
 <code>login_account(task, username)</code>，账号列表和选中栏都唯一匹配时才允许点击登录。
 在同一账号的登录页仍可见时重试，看到登录完成标志后才返回成功。核对失败时停止后续轮次。
 多账号日常结束后，宿主结束本次队列。</p>
@@ -1094,7 +1214,8 @@ OpenCV 定位单个清晰图标，在同一位置核对蓝紫主体、粉耳和�
 当前队伍中使用同一 UUID 的槽位会同步更新。
 角色名可对照<a href="https://azurpromilia.manjuu.com/home/news/detail/912772234182004736">国服角色公告</a>和<a href="https://azurpromilia.jp/character">日服角色介绍</a>。</p>
 <p>角色管理页和 <code>Combat.load_chars()</code> 共用 <code>TeamManager</code>。它从同一帧按游戏客户区比例裁剪三个槽位，
-用 OpenCV 逐槽比较本机模板。只有用户点击截图才会录入新模板。
+用 OpenCV 逐槽比较本机模板。未命中本机绑定时，再匹配<a href="#%E6%9B%B4%E6%96%B0%E8%A7%92%E8%89%B2%E5%92%8C%E7%9A%AE%E8%82%A4%E5%A4%B4%E5%83%8F">内置角色和皮肤头像</a>，
+按透明通道排除背景，识别阈值为 0.78。只有用户点击截图才会录入新模板。
 专属角色模板的识别阈值为 0.82，基类模板的复用阈值为 0.98。
 截图相似度达到 0.98 时复用已有头像文件，其他新外观单独分配 UUID。
 基类槽位统一显示「默认」，角色识别置信度为 0。
@@ -1105,9 +1226,10 @@ OpenCV 定位单个清晰图标，在同一位置核对蓝紫主体、粉耳和�
 <h2 id="战斗状态与调度">战斗状态与调度</h2>
 <p>在触发任务里启用「自动战斗」后，手动进入战斗即可接管。实机可从 F4 的「日常委托」选择「结晶萃取」或「首领挑战」，进入单人挑战，再走到调查点。</p>
 <p>自动战斗、委托每日和刷闪通过 <code>Combat(self)</code>
-或对应子类使用「战斗方案」选中的方案。
-检测到入战且队伍 HUD 就绪时读取所选方案，本场调度和收尾共用同一份实现。
-需要固定方案的调用方可直接传入字典 <code>Combat(self, META)</code>。
+或对应子类按「战斗方案」优先级列表选择方案。
+检测到入战且队伍 HUD 就绪时，从上到下依次将当前队伍与列表中各方案的要求匹配，
+首个命中的方案立即生效并跳过后续方案；均不匹配时由末尾固定的内置调度器（<code>META</code>）兜底，本场调度和收尾共用同一份实现。
+需要固定方案的调用方可直接传入字典 <code>Combat(self, META)</code>（不匹配时抛出 <code>CombatTeamError</code>）。
 内置判据识别委托倒计时或敌方血条，入战还需确认队伍 HUD。
 小怪血条须在同一帧内同时有浅红上沿、深红下沿，以及左端附近上方的元素圆徽。
 红色填充很短时还会核对右侧相连的空血槽。入战和脱战检测均使用这套判据。
@@ -1254,10 +1376,12 @@ OpenCV 定位单个清晰图标，在同一位置核对蓝紫主体、粉耳和�
 在上下文外捕获 <code>FlashDefensePreempted</code>，按需在动作返回后检查 <code>preempted.is_set()</code>，
 由调度器决定如何恢复。原有动作保护和 <code>allow_preempt</code> 仍然生效。</p>
 <h3 id="自定义战斗元数据">自定义战斗元数据</h3>
-<p>默认方案直接使用 <code>src/combat/meta.py</code> 的 <code>META</code>。
-自定义方案使用 <code>user_data/combat/&lt;目录名&gt;/meta.py</code>。「战斗方案」把所选目录名写入
-<code>user_data/combat/selected.json</code>，空字符串表示内置方案。
-列表静态读取名称，查看所选方案及入战时会执行其 Python 代码，只使用可信方案。</p>
+<p>默认方案直接使用 <code>src/combat/meta.py</code> 的 <code>META</code>，并固定排在优先级列表末尾作为兜底。
+自定义方案使用 <code>user_data/combat/&lt;目录名&gt;/meta.py</code>。「战斗方案」把有序的自定义方案目录名列表写入
+<code>user_data/combat/selected.json</code>（<code>{&quot;plans&quot;: [&quot;plan_a&quot;, &quot;plan_b&quot;]}</code>），
+兼容读取旧版 <code>{&quot;plan&quot;: &quot;...&quot;}</code> 单选格式。
+可添加下拉框仅静态读取名称，不会执行未加入列表方案的代码；
+添加、查看列表中方案及入战时会执行其 Python 代码，只添加可信方案。</p>
 <p>在 <code>meta.py</code> 中声明 <code>META</code> 字典。</p>
 <ul>
 <li><code>name</code> 填写下拉框显示的方案名。建议直接写字符串，列表无法静态读取名称时使用目录名。同名方案会附上目录名。</li>
@@ -1302,7 +1426,138 @@ META = {
     &quot;chars&quot;: (SkillStarborn, None, None),
 }
 </code></pre>
-<p>在「战斗方案」刷新并选择「星临者首发」。<code>SkillStarborn</code> 继承 <code>Starborn</code>，因此界面会检查星临者的头像绑定。至少有一张可读取的已绑定头像时显示已绑定。缺少模板时仍可保存选择，随后到「角色管理」补齐。</p>
+<p>在「战斗方案」刷新并将「星临者首发」添加到优先级列表。
+列表会展示该方案要求的 3 个角色头像槽位（未限定的位置显示「任意」）。
+<code>SkillStarborn</code> 继承 <code>Starborn</code>，因此界面会优先检查本机绑定头像，
+没有本机模板时回退使用内置头像预览；两者皆缺时提示到「角色管理」补齐。</p>
+<h3 id="战斗音效触发">战斗音效触发</h3>
+<p>在设置的「声音检测」里开启「使用声音检测」后，调度器可以在 <code>run()</code> 中调用
+<code>combat.listen_audio(*templates)</code>，一次注册本场需要的全部样例。设置默认关闭，在下次入战时读取。
+关闭时接口返回 <code>None</code>，方案按自己的定时流程处理。
+监听器随战斗结束关闭。Windows 本机捕捉当前游戏进程树，子会话在 Agent 内捕捉同一目标。
+子会话监听使用本场 Windows 授权，随监听结束撤销。
+子会话的游戏音频通过现有 Agent 连接传给宿主，信任范围是同一 Windows 账户。
+声音检测开关控制 OK-AP 的战斗调度。
+采集的 PCM、计算用的频谱和待消费的命中都保存在内存，战斗线程通过 <code>poll()</code> 读结果。</p>
+<h4 id="制作音效模板">制作音效模板</h4>
+<p>多次触发目标动作，从游戏音频中截取最有辨识度的短声。可以先试 80 到 250 ms。
+<code>AudioTemplate.from_wav()</code> 接受 PCM16 单声道或双声道 WAV，
+采样率为 16 至 96 kHz，时长为 60 ms 至 1.5 秒。
+已有内存采样时，可用 <code>AudioTemplate.from_samples()</code> 传入范围为 <code>[-1, 1]</code> 的单声道浮点采样和采样率。</p>
+<p>用另外几次目标动作复核命中，再用普通攻击、背景音乐和人物语音检查误触发。
+如果目标声和对照声音的分数重叠，优先重新选取片段。<code>threshold</code> 控制最低匹配分数，<code>cooldown</code>
+控制同一模板两次触发之间的最短秒数。</p>
+<p>在仓库根目录用项目环境运行下面示例，将 <code>cue.wav</code> 换成裁好的音效，将 <code>my_plan</code> 换成战斗方案目录名。
+导出的 <code>.npz</code> 保存在方案的 <code>audio/</code> 子目录，可通过
+<code>AudioTemplate.from_fingerprint()</code> 加载。</p>
+<pre><code class="language-python">from pathlib import Path
+
+import numpy as np
+
+from src.audio.matching import SAMPLE_RATE, AudioTemplate, _BINS, _HOP, _WINDOW
+
+template = AudioTemplate.from_wav(
+    &quot;example_cue&quot;,
+    Path(&quot;cue.wav&quot;),
+    threshold=0.85,
+    cooldown=0.25,
+)
+plan_audio = Path(&quot;user_data/combat/my_plan/audio&quot;)
+plan_audio.mkdir(parents=True, exist_ok=True)
+output = plan_audio / f&quot;{template.name}.npz&quot;
+np.savez_compressed(
+    output,
+    version=1,
+    name=template.name,
+    spectrum=template.spectrum,
+    threshold=template.threshold,
+    cooldown=template.cooldown,
+    match_sample_rate=SAMPLE_RATE,
+    window_samples=_WINDOW,
+    hop_samples=_HOP,
+    bins=(_BINS.start, _BINS.stop),
+)
+AudioTemplate.from_fingerprint(output)
+</code></pre>
+<h4 id="千代示例">千代示例</h4>
+<p>按上节步骤从实机声音制作两份模板，放在战斗方案自己的 <code>audio/</code> 子目录。
+制作普攻末段模板时，将 <code>from_wav()</code> 的 <code>name</code> 设为 <code>chiyo_normal_finisher</code>。
+制作二段蓄力模板时，将 <code>name</code> 设为 <code>chiyo_charge_2</code>。
+导出脚本用该名称生成 <code>.npz</code> 文件名，同时写入文件内部供 <code>poll()</code> 查询。
+将该子目录与 <code>meta.py</code> 一同打包，工坊安装或回退方案时会带上该版本的模板。
+二段提示音用普通重击做对照，普攻末段用其他普攻片段做对照。
+以下是实测用的文件名和参考参数。</p>
+<ul>
+<li><code>chiyo_normal_finisher.npz</code> 对应普攻最后一段，片段长 230 ms，阈值 0.827。</li>
+<li><code>chiyo_charge_2.npz</code> 对应二段蓄力提示音，片段长 150 ms，阈值 0.850。</li>
+</ul>
+<p>在调度器的 <code>run()</code> 中调用 <code>listen_for_chiyo()</code>，将返回值交给千代本轮的动作逻辑。
+下面演示没有通过 E 或 R 获得加速时的普攻分支。
+进入尾刀识别后最多等待 7 秒、输入 14 次普攻，开场普攻单独计数。
+<code>normal_hold</code> 和 <code>fast_hold</code> 由方案提供，作为对应蓄力的超时。</p>
+<pre><code class="language-python">from pathlib import Path
+from time import perf_counter, sleep
+
+from src.audio.matching import AudioTemplate
+from src.interaction.key import release_held_input
+
+FINISHER = &quot;chiyo_normal_finisher&quot;
+CHARGE_TWO = &quot;chiyo_charge_2&quot;
+PLAN_AUDIO = Path(__file__).with_name(&quot;audio&quot;)
+
+
+def listen_for_chiyo(combat):
+    if not combat.audio_enabled:
+        return None
+    try:
+        finisher = AudioTemplate.from_fingerprint(PLAN_AUDIO / f&quot;{FINISHER}.npz&quot;)
+        charge_two = AudioTemplate.from_fingerprint(PLAN_AUDIO / f&quot;{CHARGE_TWO}.npz&quot;)
+        if (finisher.name, charge_two.name) != (FINISHER, CHARGE_TWO):
+            raise ValueError(&quot;请按文档设置两个模板的内部名称&quot;)
+    except (OSError, ValueError) as exc:
+        combat.task.log_info(f&quot;无法加载千代音效模板，使用定时蓄力。{exc}&quot;)
+        return None
+    return combat.listen_audio(finisher, charge_two)
+
+
+def charge_after_normals(chiyo, audio, *, normal_hold, fast_hold):
+    if audio is None:
+        return chiyo.hold_attack(normal_hold)
+
+    first_press = None
+    next_attack = 0.0
+    attacks_sent = 0
+    max_hold = normal_hold
+
+    for _ in chiyo.action_frames(7.0):
+        if first_press is not None:
+            if audio.poll(FINISHER, since=first_press) is not None:
+                max_hold = fast_hold
+                break
+        if attacks_sent &gt;= 14 or chiyo.task.active_time() &lt; next_attack:
+            continue
+
+        with chiyo.combat.input_lock:
+            interaction = chiyo.task.executor.interaction
+            try:
+                if interaction.mouse_down(key=&quot;left&quot;) is False:
+                    continue
+                if first_press is None:
+                    first_press = perf_counter()
+                sleep(chiyo.ATTACK_DOWN_TIME)
+            finally:
+                release_held_input(interaction, &quot;left&quot;, mouse=True)
+        attacks_sent += 1
+        next_attack = chiyo.task.active_time() + chiyo.ATTACK_INTERVAL
+
+    def charge_ready(pressed_at):
+        return audio.poll(CHARGE_TWO, since=pressed_at) is not None
+
+    return chiyo.hold_attack(max_hold, release_when=charge_ready)
+</code></pre>
+<p><code>poll()</code> 只消费新鲜命中，可用 <code>since</code> 排除输入确认前开始的声音。
+<code>ready</code>、<code>peak</code> 和 <code>error</code> 可用于检查是否收到采样、最新分块的峰值音量、采集故障。
+子会话的静音状态和应用自身的游戏音效设置需要在实机上验证。</p>
 <h2 id="自动收集">自动收集</h2>
 <p><code>AutoPickupTask</code> 先定位唯一的 F 提示，再在同一行匹配已启用类别的图标。每次按 F 前都会重新检查选中行，所以相邻的两个同名矿物可以依次采集。</p>
 <p>普通拾取通过 OCR 读取交互名称，同时检查 <code>assets/lang/resource_gathering.json</code> 中的内置规则和用户的拾取黑名单。挖矿、砍树只在各自的黑名单有规则时读取名称。自定义正则支持换行、逗号和顿号分隔。需要读取名称时，识别不清或规则无效会跳过当前目标。</p>
@@ -1963,7 +2218,8 @@ uv run --locked python tools/sync_game_text.py --server jp --write
 uv run --locked python -m unittest discover -s tests -p test_game_text.py
 </code></pre>
 <p>第二条命令只写入日服数据。省略 <code>--server</code> 时，<code>--write</code> 会依次更新所有区服。
-试用新表时同时指定 <code>--server</code> 和 <code>--version</code>，确认后更新 <code>RELEASES</code> 并重新生成。</p>
+试用新表时同时指定 <code>--server</code> 和 <code>--version</code>，确认后更新 <code>RELEASES</code> 并重新生成；
+若需联动更新家园、规划器预计算、地图、头像和三服文本，使用上文的 <code>tools/sync_game_update.py</code>。</p>
 <p>国服提供项目使用的简中名称。工具按主表 ID 和字段取各服的语言表引用。
 <code>words</code> 按标题定位，保留完整的有符号文本 ID。
 缺少原文、装备引用变化或同一简中名对应不同译名时，先核对差异再同步。</p>
@@ -1989,8 +2245,18 @@ OCR 文件只自动写入 <code>assets/lang/map_names.json</code> 对应语言�
 <code>btnStartCultivation</code> 包含直径 96 的圆钮和独立的重置键。画面缩放到 800×450 后，
 国服截图的启行圆心约为 (580, 289)，日服截图约为 (580, 319)。
 日服客户端切换简中后仍会沿用日服布局。
-<a href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/src/image/chiyo.py">识别器</a>按当前帧定位圆钮，首次引导也复用该坐标。
-以下命令可复验两种布局和三服文本。</p>
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/image/chiyo.py">识别器</a>按当前帧定位圆钮，首次引导也复用该坐标。</p>
+<p>首个结局后的「益友」引导和第二个结局后的「试炼」引导都可作为任务起点。
+识别时同时核对蒙层、提示框和高亮卷轴的两侧边缘。益友卷轴还需定位红色箭头，
+试炼短卷轴则需核对白底和枫糖。大赛旅迹前两行都显示 <code>0/1</code> 且第三行已领取时，
+会进入试炼并继续核对存档分数。</p>
+<p>首领出场时试用标签可能比三人头像更早恢复。任务等队伍槽位齐全才进入战斗。
+出征失败时根据三行积分门槛和黑金双按钮定位「退出」，看到「狩猎失败」后
+清除本局的编队、狩猎和修行进度，回到主页重新核对奖励。</p>
+<p>返技冲分时优先培养星临者，最多持续到星临者协助 10 次或完成 12 次修行。
+结缘护符生效时可提前比较各项目。优先取四项预览增量之和，增量不完整时
+用基础属性总和乘以修行加成倍率估算。每次修行只在结算页计数一次。</p>
+<p>以下命令可复验两种布局和三服文本。</p>
 <pre><code class="language-powershell">uv run --locked python -m unittest tests.test_chiyo_task tests.test_game_text
 </code></pre>
 <h3 id="每日委托名称的来源">每日委托名称的来源</h3>
@@ -2038,8 +2304,8 @@ OCR 另外接受「急熾之禦」和「千錘百錬」等字形。</li>
 uv run python main.py          # Release
 uv run python main_debug.py    # Debug（更多日志、overlay、热重载）
 </code></pre>
-<p>命令行参数只有三个：<code>-t &lt;1 起的序号&gt;</code>、<code>-e</code>（跑完退出）、<code>-h</code>（headless）。
-注意 <code>-t</code> <strong>只接受序号</strong>，不接受任务名。</p>
+<p>命令行参数支持 <code>-t &lt;1 起的序号 / 任务名 / 类名&gt;</code>、<code>-e</code>（跑完退出）、
+<code>-h</code>（headless）与 <code>-r &lt;宽x高&gt;</code>（启动后调整窗口客户区尺寸）。</p>
 <h2 id="发布">发布</h2>
 <ul>
 <li><p>发版流程：<code>.github/workflows/release.yml</code>，
@@ -2107,6 +2373,6 @@ China 支持 Mirror 酱和 GitHub，无 CDK 时可从 GitHub 下载。Global 只
 <li>新增任务类必须注册进 <code>src/config.py</code>，否则 UI 中不可见。</li>
 <li>任务/配置相关文档与代码同步更新。</li>
 </ul>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/longer-sausage/ok-ap/blob/87af42332c0f7588018e1e709c3ce6e8e52d59f8/docs/dev/development.md"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月20日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#架构" style="margin-left:0px">架构</a><a href="#目录职责" style="margin-left:10px">目录职责</a><a href="#页面导航与加载" style="margin-left:0px">页面导航与加载</a><a href="#地图定位与传送" style="margin-left:0px">地图定位与传送</a><a href="#从更新-cdn-提取地图和家园资产" style="margin-left:10px">从更新 CDN 提取地图和家园资产</a><a href="#彩色显示地图" style="margin-left:10px">彩色显示地图</a><a href="#用户数据与实机配队" style="margin-left:0px">用户数据与实机配队</a><a href="#巡游调度器" style="margin-left:10px">巡游调度器</a><a href="#路线导航与类型扩展" style="margin-left:10px">路线导航与类型扩展</a><a href="#角色模板与账号数据" style="margin-left:10px">角色模板与账号数据</a><a href="#战斗状态与调度" style="margin-left:0px">战斗状态与调度</a><a href="#自动闪避与弹反" style="margin-left:10px">自动闪避与弹反</a><a href="#自定义战斗元数据" style="margin-left:10px">自定义战斗元数据</a><a href="#自动收集" style="margin-left:0px">自动收集</a><a href="#小游戏触发任务" style="margin-left:0px">小游戏触发任务</a><a href="#奇波好伙伴" style="margin-left:0px">奇波好伙伴</a><a href="#花瓣音游-自动演奏" style="margin-left:0px">花瓣音游：自动演奏</a><a href="#祖赞卡之梯-自动放置图腾" style="margin-left:0px">祖赞卡之梯：自动放置图腾</a><a href="#宝箱开锁-颜色带检测与开锁任务" style="margin-left:0px">宝箱开锁：颜色带检测与开锁任务</a><a href="#检测器-src-image-treasure-band-detector-py" style="margin-left:10px">检测器 src/image/treasure_band_detector.py</a><a href="#存在性判定为什么不用-find" style="margin-left:10px">存在性判定为什么不用 find()</a><a href="#开锁任务-src-tasks-trigger-treasure-unlock-task-py" style="margin-left:10px">开锁任务 src/tasks/trigger/treasure_unlock_task.py</a><a href="#固定-box-按钮检测-中央文本带-无-ocr" style="margin-left:0px">固定 Box 按钮检测（中央文本带，无 OCR）</a><a href="#循环与重试规范-self-loop" style="margin-left:0px">循环与重试规范（self.loop）</a><a href="#为什么使用-self-loop" style="margin-left:10px">为什么使用 self.loop</a><a href="#输入重试" style="margin-left:10px">输入重试</a><a href="#辅助星结-可射击光圈检测与辅助任务" style="margin-left:0px">辅助星结：可射击光圈检测与辅助任务</a><a href="#检测器-src-image-glow-target-detector-py" style="margin-left:10px">检测器 src/image/glow_target_detector.py</a><a href="#任务-src-tasks-trigger-star-link-assist-task-py" style="margin-left:10px">任务 src/tasks/trigger/star_link_assist_task.py</a><a href="#任务配置项的显示与隐藏" style="margin-left:0px">任务配置项的显示与隐藏</a><a href="#用-前缀隐藏调优项" style="margin-left:10px">用 _ 前缀隐藏调优项</a><a href="#调试任务只在-debug-模式露面" style="margin-left:10px">调试任务只在 debug 模式露面</a><a href="#配置键迁移" style="margin-left:0px">配置键迁移</a><a href="#i18n" style="margin-left:0px">i18n</a><a href="#维护-ui-翻译" style="margin-left:10px">维护 UI 翻译</a><a href="#维护-ocr-匹配文本" style="margin-left:10px">维护 OCR 匹配文本</a><a href="#同步游戏文本" style="margin-left:10px">同步游戏文本</a><a href="#源千代活动入口" style="margin-left:10px">源千代活动入口</a><a href="#每日委托名称的来源" style="margin-left:10px">每日委托名称的来源</a><a href="#测试" style="margin-left:0px">测试</a><a href="#恢复日志截图" style="margin-left:10px">恢复日志截图</a><a href="#运行" style="margin-left:0px">运行</a><a href="#发布" style="margin-left:0px">发布</a><a href="#目录约定" style="margin-left:0px">目录约定</a></nav></aside></main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/docs/dev/development.md"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月26日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#架构" style="margin-left:0px">架构</a><a href="#目录职责" style="margin-left:10px">目录职责</a><a href="#页面导航与加载" style="margin-left:0px">页面导航与加载</a><a href="#地图定位与传送" style="margin-left:0px">地图定位与传送</a><a href="#从更新-cdn-提取地图-角色头像和家园资产" style="margin-left:10px">从更新 CDN 提取地图、角色头像和家园资产</a><a href="#彩色显示地图" style="margin-left:10px">彩色显示地图</a><a href="#用户数据与实机配队" style="margin-left:0px">用户数据与实机配队</a><a href="#巡游调度器" style="margin-left:10px">巡游调度器</a><a href="#路线导航与类型扩展" style="margin-left:10px">路线导航与类型扩展</a><a href="#角色模板与账号数据" style="margin-left:10px">角色模板与账号数据</a><a href="#战斗状态与调度" style="margin-left:0px">战斗状态与调度</a><a href="#自动闪避与弹反" style="margin-left:10px">自动闪避与弹反</a><a href="#自定义战斗元数据" style="margin-left:10px">自定义战斗元数据</a><a href="#战斗音效触发" style="margin-left:10px">战斗音效触发</a><a href="#自动收集" style="margin-left:0px">自动收集</a><a href="#小游戏触发任务" style="margin-left:0px">小游戏触发任务</a><a href="#奇波好伙伴" style="margin-left:0px">奇波好伙伴</a><a href="#花瓣音游-自动演奏" style="margin-left:0px">花瓣音游：自动演奏</a><a href="#祖赞卡之梯-自动放置图腾" style="margin-left:0px">祖赞卡之梯：自动放置图腾</a><a href="#宝箱开锁-颜色带检测与开锁任务" style="margin-left:0px">宝箱开锁：颜色带检测与开锁任务</a><a href="#检测器-src-image-treasure-band-detector-py" style="margin-left:10px">检测器 src/image/treasure_band_detector.py</a><a href="#存在性判定为什么不用-find" style="margin-left:10px">存在性判定为什么不用 find()</a><a href="#开锁任务-src-tasks-trigger-treasure-unlock-task-py" style="margin-left:10px">开锁任务 src/tasks/trigger/treasure_unlock_task.py</a><a href="#固定-box-按钮检测-中央文本带-无-ocr" style="margin-left:0px">固定 Box 按钮检测（中央文本带，无 OCR）</a><a href="#循环与重试规范-self-loop" style="margin-left:0px">循环与重试规范（self.loop）</a><a href="#为什么使用-self-loop" style="margin-left:10px">为什么使用 self.loop</a><a href="#输入重试" style="margin-left:10px">输入重试</a><a href="#辅助星结-可射击光圈检测与辅助任务" style="margin-left:0px">辅助星结：可射击光圈检测与辅助任务</a><a href="#检测器-src-image-glow-target-detector-py" style="margin-left:10px">检测器 src/image/glow_target_detector.py</a><a href="#任务-src-tasks-trigger-star-link-assist-task-py" style="margin-left:10px">任务 src/tasks/trigger/star_link_assist_task.py</a><a href="#任务配置项的显示与隐藏" style="margin-left:0px">任务配置项的显示与隐藏</a><a href="#用-前缀隐藏调优项" style="margin-left:10px">用 _ 前缀隐藏调优项</a><a href="#调试任务只在-debug-模式露面" style="margin-left:10px">调试任务只在 debug 模式露面</a><a href="#配置键迁移" style="margin-left:0px">配置键迁移</a><a href="#i18n" style="margin-left:0px">i18n</a><a href="#维护-ui-翻译" style="margin-left:10px">维护 UI 翻译</a><a href="#维护-ocr-匹配文本" style="margin-left:10px">维护 OCR 匹配文本</a><a href="#同步游戏文本" style="margin-left:10px">同步游戏文本</a><a href="#源千代活动入口" style="margin-left:10px">源千代活动入口</a><a href="#每日委托名称的来源" style="margin-left:10px">每日委托名称的来源</a><a href="#测试" style="margin-left:0px">测试</a><a href="#恢复日志截图" style="margin-left:10px">恢复日志截图</a><a href="#运行" style="margin-left:0px">运行</a><a href="#发布" style="margin-left:0px">发布</a><a href="#目录约定" style="margin-left:0px">目录约定</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span>以 AGPL-3.0 协议开源。文档由项目源码自动生成。</span><div class="footer-links"><a class="github-link" href="https://github.com/longer-sausage/ok-ap"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a><a href="../../../../">全部项目</a></div></div></footer>
   <script src="../../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

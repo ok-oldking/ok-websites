@@ -1,0 +1,805 @@
+<!doctype html><html lang="zh-TW" data-theme="light" itemscope itemtype="https://schema.org/WebPage"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+  <title>家園終端呼叫 · 开发 · ok-ap · 繁體中文</title><meta name="description" content="重寫方案 · 賬本演算法 · 終端頁面 · 更新背包 · 手動製作 · 家園訂單 · 超級佇列 · 日常與賬號 · 聯動算例 — ok-ap 繁體中文文件"><meta name="keywords" content="ok-ap, okap, GitHub, longer-sausage/ok-ap, longer-sausage, 藍色星原：旅謠, 視覺自動化, Windows, 遊戲自動化, 電腦視覺, 圖像辨識, 開源軟體, Windows 自動化, documentation, 文件"><meta name="author" content="longer-sausage">
+  <meta itemprop="name" content="家園終端呼叫 · 开发 · ok-ap · 繁體中文"><meta itemprop="image" content="https://ok-script.com/assets/social/ok-ap.jpg"><link rel="image_src" href="https://ok-script.com/assets/social/ok-ap.jpg">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="googlebot" content="index,follow"><link rel="canonical" href="https://ok-script.com/ok-ap/zh-TW/docs/dev/home_terminal_callers/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="OK Automation"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:title" content="家園終端呼叫 · 开发 · ok-ap · 繁體中文"><meta property="og:description" content="重寫方案 · 賬本演算法 · 終端頁面 · 更新背包 · 手動製作 · 家園訂單 · 超級佇列 · 日常與賬號 · 聯動算例 — ok-ap 繁體中文文件" itemprop="description"><meta property="og:url" content="https://ok-script.com/ok-ap/zh-TW/docs/dev/home_terminal_callers/">
+  <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-ap">
+  <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap-zh-tw.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-ap — 藍色星原：旅謠 · 視覺自動化 · Windows">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="家園終端呼叫 · 开发 · ok-ap · 繁體中文"><meta name="twitter:description" content="重寫方案 · 賬本演算法 · 終端頁面 · 更新背包 · 手動製作 · 家園訂單 · 超級佇列 · 日常與賬號 · 聯動算例 — ok-ap 繁體中文文件"><meta name="twitter:image" content="https://ok-script.com/assets/social/ok-ap-zh-tw.png"><meta name="twitter:image:alt" content="ok-ap — 藍色星原：旅謠 · 視覺自動化 · Windows">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"家園終端呼叫 · 开发 · ok-ap · 繁體中文","description":"重寫方案 · 賬本演算法 · 終端頁面 · 更新背包 · 手動製作 · 家園訂單 · 超級佇列 · 日常與賬號 · 聯動算例 — ok-ap 繁體中文文件","url":"https://ok-script.com/ok-ap/zh-TW/docs/dev/home_terminal_callers/","inLanguage":"zh-TW","dateModified":"2026-12-26T03:26:12+08:00","image":"https://ok-script.com/assets/social/ok-ap-zh-tw.png","author":{"@type":"Organization","name":"ok-ap","url":"https://github.com/longer-sausage/ok-ap"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-ap","item":"https://ok-script.com/ok-ap/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://ok-script.com/ok-ap/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"家園終端呼叫","item":"https://ok-script.com/ok-ap/zh-TW/docs/dev/home_terminal_callers/"}]}]}</script>
+
+  <link rel="icon" href="../../../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../../../assets/site.css?v=df803d22ad">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+  </head><body><a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header"><nav class="container nav" aria-label="Primary">
+    <div class="custom-dropdown project-switcher" data-dropdown>
+    <button class="dropdown-trigger project-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false"><span class="dropdown-current-icon"><img src="https://ok-script.com/assets/social/ok-ap.jpg" srcset="../../../../../assets/project-icons/ok-ap.webp 1x" alt="" width="27" height="27" decoding="async"></span><span>ok-ap</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
+    <div class="dropdown-menu project-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option" role="menuitem" href="../../../../../zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-script.svg" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-script</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-ww/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-ww.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-ww</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-manager/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-manager.svg" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-manager</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-nte/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-nte.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-nte</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-star-resonance/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-star-resonance.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-star-resonance</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-end-field/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-end-field.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-end-field</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-onmyoji/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-onmyoji.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-Onmyoji</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-sp/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-sp.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-sp</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-kibo/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-kibo.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-kibo</span></a><a class="dropdown-option" role="menuitem" href="../../../" aria-current="page"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-ap.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-ap</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-gf2/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-gf2.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-gf2</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-duet-night-abyss/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-duet-night-abyss.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-duet-night-abyss</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-bd2/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-bd2.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-bd2</span></a></div>
+  </div>
+    <div class="nav-links" data-nav-links>
+      <a href="../../" aria-current="page">文件</a>
+      <a href="../../../../../zh-TW/#projects">專案</a>
+      <a class="github-link" href="https://github.com/longer-sausage/ok-ap"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a>
+    </div>
+    <div class="nav-actions">
+      <div class="custom-dropdown language-dropdown" data-dropdown>
+    <button class="dropdown-trigger language-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Language"><span class="language-symbol" aria-hidden="true">文</span><span>繁體中文</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
+    <div class="dropdown-menu language-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option language-option" role="menuitem" href="../../../../docs/" data-language-code="zh-CN"><span class="language-code">zh-CN</span><span>简体中文</span></a><a class="dropdown-option language-option" role="menuitem" href="../../" data-language-code="zh-TW" aria-current="page"><span class="language-code">zh-TW</span><span>繁體中文</span></a></div>
+  </div>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="切換明暗模式" title="切換明暗模式">◐</button>
+      <button class="icon-button menu-button" type="button" data-menu aria-label="開啟選單" aria-expanded="false">☰</button>
+    </div>
+  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文件目錄</h2><nav class="docs-nav" aria-label="文件目錄"><a href="../../">專案首頁</a><a href="../../workshop/">創意工坊</a><a href="../quickstart/">快速上手</a><a href="../development/">開發指南</a><a href="../home_refactor/">家園操作與排程</a><a href="../home_terminal_rewrite/">家園終端介面</a><a href="../home_terminal_ledger_design/">家園賬本演算法</a><a href="./" class="active" aria-current="page">家園終端呼叫</a><a href="../super_queue/">超級佇列</a><a href="../screen_loops/">截圖狀態迴圈</a><a href="../jenga_judgment/">祖贊卡之梯判定分析</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../../">ok-ap</a><span>/</span><span>文件</span></div><div class="markdown-body"><h1 id="現有呼叫方怎麼使用新家園終端">現有呼叫方怎麼使用新家園終端</h1>
+<p><a href="../home_terminal_rewrite/#3-hometerminal-%E7%9A%84%E4%B8%BB%E8%A6%81%E6%96%B9%E6%B3%95">重寫方案</a> ·
+<a href="../home_terminal_ledger_design/">賬本演算法</a> · <a href="#2-%E5%AE%B6%E5%9B%AD%E7%BB%88%E7%AB%AF%E9%A1%B5%E9%9D%A2">終端頁面</a> ·
+<a href="#3-%E6%9B%B4%E6%96%B0%E8%83%8C%E5%8C%85%E5%92%8C%E8%87%AA%E5%8A%A8%E8%A1%A5%E8%B4%A7">更新背包</a> ·
+<a href="#4-%E6%89%8B%E5%8A%A8%E5%88%B6%E4%BD%9C%E6%80%8E%E6%A0%B7%E6%8C%81%E7%BB%AD%E6%89%A7%E8%A1%8C">手動製作</a> ·
+<a href="#5-%E5%AE%B6%E5%9B%AD%E8%AE%A2%E5%8D%95%E6%80%8E%E6%A0%B7%E6%8F%90%E4%BA%A4%E8%99%9A%E6%8B%9F%E9%85%8D%E6%96%B9%E5%92%8C%E6%8F%90%E4%BE%9B%E6%B6%88%E8%80%97%E5%87%BD%E6%95%B0">家園訂單</a> ·
+<a href="#6-%E8%B6%85%E7%BA%A7%E9%98%9F%E5%88%97%E7%9A%84%E4%B8%A4%E4%B8%AA%E5%85%A5%E5%8F%A3">超級佇列</a> · <a href="#7-%E8%B4%A6%E5%8F%B7%E5%92%8C%E6%97%A5%E5%B8%B8%E4%BB%BB%E5%8A%A1">日常與賬號</a> ·
+<a href="#8-%E4%B8%80%E6%AC%A1%E8%B7%A8%E5%85%A5%E5%8F%A3%E7%9A%84%E8%B0%83%E7%94%A8%E7%A4%BA%E4%BE%8B">聯動算例</a></p>
+<p>這是重寫後的呼叫約定。文中的原始碼連結指向當前要改的位置，Python 示例使用擬定的
+新介面。一次下單可以跨多個任務完成，開啟頁面、退出任務或重啟程式都不需要重新提
+交請求。</p>
+<p><strong>所有制作都用 <code>add_request(item, quantity)</code> 下單。普通物品和裝備傳整數 ID，家
+園訂單直接傳 <code>VirtualRecipe</code>，數量為 1。只想更新庫存就呼叫
+<code>refresh_inventory</code>。需要實際製作才呼叫 <code>run_once</code>。</strong> 下單的那個任務可以先結
+束，後續任務用同一賬號的賬本繼續。</p>
+<table>
+<thead>
+<tr>
+<th>使用者操作</th>
+<th>誰下單</th>
+<th>誰操作遊戲</th>
+<th>什麼時候算這次操作成功</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>在終端新增道具或裝備</td>
+<td><code>HomeTerminalTab</code></td>
+<td>無</td>
+<td>拿到請求 ID</td>
+</tr>
+<tr>
+<td>在終端點“更新背包庫存”</td>
+<td><code>HomeInventoryTask</code> 根據規則下單</td>
+<td>該任務收取、掃包</td>
+<td>本次常規掃描和規則檢查完成。即使有請求也不自動製作</td>
+</tr>
+<tr>
+<td>獨立執行“更新背包庫存”</td>
+<td>同上</td>
+<td>該任務按“自動開始製作”決定是否繼續</td>
+<td>開啟自動製作時還要等製作完成，缺料則報告未完成</td>
+</tr>
+<tr>
+<td>在終端點“製作”</td>
+<td>無</td>
+<td><code>HomeProductionTask</code></td>
+<td>全部製作完成。材料齊備時排程器也會執行配方的消耗函式</td>
+</tr>
+<tr>
+<td>家園每日</td>
+<td>看板卡片組成 <code>VirtualRecipe</code>，清單按 MAX 減預留份數下單</td>
+<td>獨立時統一執行，佇列中交給隨隊製作</td>
+<td>確認交付後扣料，確認完工後檢查出售</td>
+</tr>
+<tr>
+<td>超級佇列的“終端下單”</td>
+<td><code>SuperQueueTask._execute()</code></td>
+<td>無</td>
+<td>請求已登記。相同成員已有請求時跳過</td>
+</tr>
+<tr>
+<td>超級佇列的“隨隊製作”</td>
+<td>無</td>
+<td><code>SuperQueueTask._produce()</code></td>
+<td>完成當前排程，或把回訪時間交給佇列。需要交付時由看板確認</td>
+</tr>
+<tr>
+<td>一鍵日常</td>
+<td>家園每日和庫存更新共用本輪補貨記錄</td>
+<td>單輪佇列交替執行日常和到期製作</td>
+<td>全部勾選項與在辦製作收尾後歸檔本賬號，外層佇列啟動時由外層接管制作</td>
+</tr>
+</tbody></table>
+<h2 id="舊方法對應的新呼叫">舊方法對應的新呼叫</h2>
+<table>
+<thead>
+<tr>
+<th>舊終端呼叫</th>
+<th>重寫後</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>全域性 <code>home_terminal</code>、<code>bind_empty()</code>、<code>rebind()</code></td>
+<td>在任務或頁面選定賬號後建立 <code>HomeTerminal(account_key(account))</code></td>
+</tr>
+<tr>
+<td><code>read_snapshot()</code>、<code>read()</code></td>
+<td><code>snapshot = terminal.read()</code>，修訂號取 <code>snapshot[&quot;revision&quot;]</code></td>
+</tr>
+<tr>
+<td><code>plan_execution()</code>、<code>preview()</code>、<code>max_craftable()</code></td>
+<td><code>plan_crafting(snapshot)</code>，預覽時只改變副本</td>
+</tr>
+<tr>
+<td><code>add_request()</code>、<code>queue_order()</code></td>
+<td><code>terminal.add_request(item, quantity)</code>，自動入口增加 <code>owner</code></td>
+</tr>
+<tr>
+<td><code>cancel_request()</code>、<code>cancel_pending()</code></td>
+<td>按頁面確認的請求 ID 呼叫 <code>terminal.cancel_request(id)</code></td>
+</tr>
+<tr>
+<td><code>set_rule()</code>、<code>delete_rule()</code></td>
+<td>介面儲存補貨配置，庫存任務讀取規則並決定何時下單</td>
+</tr>
+<tr>
+<td><code>refresh()</code>、<code>mark_stale()</code></td>
+<td><code>refresh_inventory(task, terminal)</code>，任務用 <code>scanned</code> 管理本輪可複用的讀數</td>
+</tr>
+<tr>
+<td><code>run()</code>、<code>advance()</code></td>
+<td>呼叫 <code>run_once(task, terminal, scanned=scanned)</code>，一次訪問內排完所有當前可執行的製作與消耗</td>
+</tr>
+<tr>
+<td><code>fulfil_orders()</code></td>
+<td>根據當前看板構建 <a href="#5-%E5%AE%B6%E5%9B%AD%E8%AE%A2%E5%8D%95%E6%80%8E%E6%A0%B7%E6%8F%90%E4%BA%A4%E8%99%9A%E6%8B%9F%E9%85%8D%E6%96%B9%E5%92%8C%E6%8F%90%E4%BE%9B%E6%B6%88%E8%80%97%E5%87%BD%E6%95%B0"><code>VirtualRecipe</code></a>，呼叫 <code>terminal.replace_virtual_request</code> 替換舊請求</td>
+</tr>
+<tr>
+<td><code>edit()</code></td>
+<td>刪除外部直接寫入。<a href="#9-%E8%BF%81%E7%A7%BB%E6%97%B6%E9%80%90%E9%A1%B9%E6%A3%80%E6%9F%A5">8 處修改清單</a>列出各自的新位置</td>
+</tr>
+</tbody></table>
+<h2 id="1-下單與重複觸發">1. 下單與重複觸發</h2>
+<pre><code class="language-python">from src.account.store import account_key
+from src.data.home_orders import output_ids
+from src.home.terminal import HomeTerminal, allocate_batches
+from src.home.scheduler import plan_crafting, refresh_inventory, run_once
+
+terminal = HomeTerminal(account_key(account))
+wood_id = terminal.add_request(350000, 10)  # 新做 10 块软木板
+gear_id = terminal.add_request(50045, 2)  # 新获得 2 件云霞涌
+snapshot = terminal.read()
+</code></pre>
+<p><code>account</code> 來自頁面當前選中的賬號、任務本次登入的賬號或佇列方案。<code>HomeTerminal</code>
+只繫結這個賬號，多個呼叫方可以各自建立例項，共用該賬號已儲存的資料。頁面啟動任
+務時直接傳當前例項。<code>read()</code> 返回獨立副本，修改副本不會影響賬本。</p>
+<h3 id="請求從哪裡來">請求從哪裡來</h3>
+<p><strong>手動下單每點一次就是一條新請求。</strong> 自動入口可以傳 <code>owner</code>。終端只比較字串
+是否相同，不解析其中的業務含義。</p>
+<table>
+<thead>
+<tr>
+<th>來源</th>
+<th><code>owner</code> 示例</th>
+<th>重複觸發怎麼處理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>手動新增</td>
+<td>省略</td>
+<td>連點兩次做 10 塊，保留兩個獨立的 10 塊請求</td>
+</tr>
+<tr>
+<td>佇列成員</td>
+<td><code>queue/{plan.id}/{member.id}</code></td>
+<td>同一方案同一成員的舊請求還在就跳過。另一成員做同一物品可以下單</td>
+</tr>
+<tr>
+<td>補貨規則</td>
+<td><code>rule/{item}</code></td>
+<td>每物品一條規則，同輪還受 <code>issued</code> 限制</td>
+</tr>
+<tr>
+<td><a href="#5-%E5%AE%B6%E5%9B%AD%E8%AE%A2%E5%8D%95%E6%80%8E%E6%A0%B7%E6%8F%90%E4%BA%A4%E8%99%9A%E6%8B%9F%E9%85%8D%E6%96%B9%E5%92%8C%E6%8F%90%E4%BE%9B%E6%B6%88%E8%80%97%E5%87%BD%E6%95%B0">家園訂單</a></td>
+<td><code>home.orders</code></td>
+<td>同一賬號同時只提交一份看板需求。其他消耗函式可以有獨立來源</td>
+</tr>
+</tbody></table>
+<ul>
+<li><code>add_request</code> 在同一把寫鎖內檢查該賬號未完成請求的 <code>owner</code>。相同來源、目標、
+原始數量及石爐選項都相同就返回原 ID，不增加修訂號，不重置進度。已做 6 塊的
+10 塊請求重試後仍只欠 4 塊。</li>
+<li>同一來源改了目標或數量，呼叫方先顯示原請求，等它完成或顯式取消。直接提交衝突
+引數時拒絕覆蓋。完成或取消後可在下一次有效觸發時再次下單。定時、冷卻和本輪執
+行次數仍由呼叫方判斷。</li>
+<li><code>kiln=True</code> 只授權該請求使用元素石爐轉換。合併需求時保留各請求的許可範圍，不
+能因為一條允許就為其他請求開啟轉換。裝備不傳此選項。</li>
+<li>虛擬配方直接傳 <code>VirtualRecipe</code>。目標按 <code>ingredients</code> 的原始順序、重複行和
+<code>consumer</code> 名稱比較。終端生成的虛擬物品 ID 和已確認的 <code>consumed_slots</code> 不參
+與比較。</li>
+<li>遊戲物品使用整數 ID。裝備傳目標裝備 ID。道具指定星級時傳背包 ID，不限星級料
+理可傳
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/data/home_orders.py#L53-L62">FOOD_PRIORITIES 中的負數請求鍵</a>。掃
+描時用 <a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/data/home_orders.py#L86-L101">output_ids()</a> 展開為真實物
+品。<code>-1</code> 表示微粒彙總，不能下單。</li>
+<li>所有呼叫方共用 <code>read</code>、<code>add_request</code>、<code>cancel_request</code>。新介面不傳 <code>kind</code>、
+<code>verify_output</code> 或單次呼叫的 <code>account</code>。遊戲產物按實際入包數量結算，消耗函式
+按已經確認的實際消耗結算。</li>
+</ul>
+<h2 id="2-家園終端頁面">2. 家園終端頁面</h2>
+<h3 id="直接從賬本讀取製作計劃">直接從賬本讀取製作計劃</h3>
+<pre><code class="language-python">snapshot = terminal.read()
+recipe_runs, missing = plan_crafting(snapshot)
+order = next(
+    (r for r in snapshot[&quot;requests&quot;] if r.get(&quot;owner&quot;) == &quot;home.orders&quot;),
+    None,
+)
+</code></pre>
+<p>頁面按普通請求顯示“家園訂單 × 1”。展開後按物品合計所需數量、現有庫存、已開工的
+確定產量，另列尚未交付的原卡片。備齊後顯示“可交付”，最後一張確認交付才移除。
+<code>order[&quot;recipe&quot;][&quot;ingredients&quot;]</code> 中跳過 <code>consumed_slots</code> 裡的行號就能顯示剩餘
+材料。訂單本身的進度始終是 0/1 或 1/1。</p>
+<p>補貨規則的讀寫函式放在 <code>home_inventory_task.py</code>，供規則編輯和完整盤點共用。用
+戶資料路徑集中在 <a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/core/user_data.py#L15-L22">user_data.py</a> 定義。</p>
+<h3 id="讀取和顯示">讀取和顯示</h3>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/gui/home_terminal_tab.py#L435-L480">HomeTerminalTab._tick()</a> 和
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/gui/home_terminal_tab.py#L765-L807">_apply_state()</a> 改為一次讀取整
+份快照。比較 <code>(账号, revision)</code> 決定是否更新。虛擬訂單逐張交付也會更新修訂號。
+規則編輯由配置頁面通知重新整理。切換賬號後關閉舊彈窗，丟棄舊預覽。兩本賬的請求 ID
+可以相同。</p>
+<pre><code class="language-python">def request_rows(snapshot):
+    allocations, unassigned = allocate_batches(snapshot[&quot;requests&quot;], snapshot[&quot;batches&quot;])
+    for request in snapshot[&quot;requests&quot;]:
+        rid = request[&quot;id&quot;]
+        if rid not in unassigned:  # 装备单独显示实际锻造次数
+            continue
+        remaining = request[&quot;remaining&quot;]
+        yield {
+            &quot;id&quot;: rid,
+            &quot;completed&quot;: request[&quot;quantity&quot;] - remaining,
+            &quot;crafting&quot;: remaining - unassigned[rid],
+            &quot;to_start&quot;: unassigned[rid],
+        }
+</code></pre>
+<p><code>allocations</code> 是 <code>(批次 ID, 请求 ID, 数量)</code> 的列表，點開一行可以定位到批次及其
+<code>eta_at</code>。<code>unassigned</code> 包含每條確定產量請求的未安排件數，包括零。虛擬物品也參
+與分配，沒有在制批次時顯示還需執行 1 次。按
+<a href="../home_terminal_rewrite/#2-%E8%B4%A6%E6%9C%AC%E7%BB%93%E6%9E%84">示例賬本</a>中 ID 2 和 4 的順序，兩行分別顯
+示“製作中 4，還需安排 0”和“製作中 4，還需安排 2”。</p>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/gui/home_terminal_tab.py#L639-L705">詳情頁</a>要區分請求和配方。請求行
+用上面三個數。配方行直接顯示 <code>plan_crafting</code> 返回的未開工次數和基礎材料缺口，
+不能再扣一次製作中數量。裝備行顯示已獲得、尚缺、相關批次實際鍛造次數和最近回訪
+時間，鍛造 2 次不能顯示為已有 2 件在途裝備。</p>
+<h3 id="預覽-最大數量和確定下單">預覽、最大數量和確定下單</h3>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/gui/home_terminal_tab.py#L1107-L1175">道具彈窗</a>和
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/gui/home_terminal_tab.py#L939-L1007">裝備彈窗</a>共用下面的預覽。已有
+虛擬訂單會隨快照一起參與試算。預覽不會建立真實請求。</p>
+<pre><code class="language-python">def preview(snapshot, item, quantity, *, kiln=False):
+    extra = {
+        &quot;id&quot;: snapshot[&quot;revision&quot;] + 1,
+        &quot;item&quot;: item,
+        &quot;quantity&quot;: quantity,
+        &quot;remaining&quot;: quantity,
+        &quot;kiln&quot;: kiln,
+    }
+    trial = {**snapshot, &quot;requests&quot;: [*snapshot[&quot;requests&quot;], extra]}
+    before = plan_crafting(snapshot)
+    after = plan_crafting(trial)
+    return before, after
+</code></pre>
+<p>兩次返回的都是 <code>(各配方次数, 各基础材料缺口)</code>。檢視總計劃用 <code>after</code>，檢視本次
+新增的成本比較兩次結果。做兩件木雕需要 10 塊板，背包裡已有 4 塊，原計劃就要新
+做 6 塊。此時再下單做 6 塊板，新增的板材配方次數是 0。確認下單依然傳 6，未來做
+出的同一批板可以同時滿足這兩件事。</p>
+<p>“最大”用同一份庫存和全部已有請求試算，找不增加缺料且不擠佔已分配材料的最大可做
+數量。庫存未掃全時標出缺少的讀數，不把未知數量顯示成零。裝備只展示當前材料支援
+的鍛造次數，不按掉率承諾件數。按
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/gui/home_terminal_tab.py#L1177-L1194">確定</a>時再次檢查賬號和預覽所用
+修訂號，資料變化先重新整理預覽，最終只調用一次 <code>add_request</code>。</p>
+<h3 id="取消-重新整理-製作和停止">取消、重新整理、製作和停止</h3>
+<table>
+<thead>
+<tr>
+<th>當前入口</th>
+<th>改寫後的操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/gui/home_terminal_tab.py#L1195-L1260">_cancel_request()、_cancel()</a></td>
+<td>單條傳 <code>request_id</code>。全部取消時鎖定當前賬號和使用者確認過的 ID 列表，逐個 <code>cancel_request(id)</code>。併發新加的請求不受影響。取消虛擬訂單隻需取消這一個 ID，餘下卡片不再參與配方展開</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/gui/home_terminal_tab.py#L1033-L1098">_rule_dialog()</a></td>
+<td>讀寫當前賬號的補貨規則。儲存規則不立即下單，刪除規則不撤回已經下的單</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/gui/home_terminal_tab.py#L1310-L1343">_launch()</a></td>
+<td>保留連線、任務互斥和啟動失敗清理。按按鈕選擇 <code>HomeInventoryTask</code> 或 <code>HomeProductionTask</code>，設定 <code>task.requested_terminal = self.terminal</code>，再 <code>start_task(task, self)</code></td>
+</tr>
+<tr>
+<td>停止</td>
+<td><code>stop_task(task)</code> 只停止當前任務。頁面繼續顯示已確認的批次、實際耗料和剩餘請求。取消請求也不能撤銷遊戲內已開工的批次</td>
+</tr>
+</tbody></table>
+<p>Qt 執行緒不讀遊戲畫面。任務在 <code>run()</code> 開頭取走並清空一次性的
+<code>requested_terminal</code>，啟動失敗或停用也清空。保留
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/patches/task_login_patch.py#L131-L153">啟動入口檢查</a>。去掉舊的開工
+處理彈窗，點選“製作”直接啟動任務。</p>
+<h2 id="3-更新背包和自動補貨">3. 更新背包和自動補貨</h2>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/onetime/home_inventory_task.py">HomeInventoryTask.run() 和 prepare()</a>
+按下面的順序選終端。</p>
+<ol>
+<li>由佇列排程，包括佇列裡的日常子任務，使用 <code>ctx.host.home_terminal</code>。</li>
+<li>由終端頁面直接啟動且沒有繫結其他任務的賬號，取走 <code>requested_terminal</code>。已綁
+定的日常子任務不能拿走另一次頁面啟動的引數。</li>
+<li>獨立任務或普通日常子任務根據 <code>account_key(task.current_account_id)</code> 建立終
+端。進入遊戲前按<a href="#7-%E8%B4%A6%E5%8F%B7%E5%92%8C%E6%97%A5%E5%B8%B8%E4%BB%BB%E5%8A%A1">賬號規則</a>核實歸屬。</li>
+</ol>
+<pre><code class="language-python">def update_inventory(task, terminal, rules, issued, scanned):
+    snapshot = refresh_inventory(task, terminal, scanned=scanned)
+    busy = {row[&quot;item&quot;] for row in snapshot[&quot;requests&quot;] + snapshot[&quot;batches&quot;]}
+    for item, rule in rules.items():
+        if not rule[&quot;enabled&quot;] or item in issued or item in busy:
+            continue
+        ids = output_ids(item)
+        if not scanned.issuperset(ids):
+            continue
+        stock = snapshot[&quot;stock&quot;]
+        available = sum(stock[k][&quot;last_count&quot;] - stock[k][&quot;consumed&quot;] for k in ids)
+        if available &lt; rule[&quot;threshold&quot;]:
+            terminal.add_request(item, rule[&quot;quantity&quot;], owner=f&quot;rule/{item}&quot;, kiln=rule[&quot;kiln&quot;])
+            issued.add(item)
+    return terminal.read()
+</code></pre>
+<p>規則按<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/terminal.py#L1194-L1212">現有的嚴格小於條件</a>觸發。補貨規
+則只檢查真實物品的請求和批次。若規則另有明確的新制作需求，按普通配方合併數量。
+不限星級料理按 <code>output_ids(item)</code> 展開，全部讀到後彙總。規則保留在當前賬號的補
+貨配置裡，<code>issued</code> 是本輪已觸發的物品集合，由呼叫任務建立，下一輪再清空。僅在
+完整常規盤點後執行規則，區域性補掃和每批到期收取不重複觸發。</p>
+<p>例如閾值 10、每次做 6 塊，庫存 2 塊就下單做 6 塊。做到 8 塊時這條製作請求已經
+完成。同一輪不會再補 2 塊，也不會再下一條 6 塊的請求。下一次獨立執行庫存任務時
+重新判斷。</p>
+<table>
+<thead>
+<tr>
+<th>入口</th>
+<th>完成規則檢查之後</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>終端頁面觸發</td>
+<td>使用本次臨時配置關閉“自動開始製作”。重新整理成功就返回頁面</td>
+</tr>
+<tr>
+<td>獨立執行</td>
+<td>開啟“自動開始製作”時複用本次 <code>scanned</code> 執行下節迴圈</td>
+</tr>
+<tr>
+<td>一鍵日常</td>
+<td>開啟時提交給本賬號的單輪佇列。已有製作等待回訪時，用本次讀數提前喚醒同一個製作成員</td>
+</tr>
+<tr>
+<td>超級佇列直接呼叫或通過日常呼叫</td>
+<td>臨時關閉自動製作，返回佇列，由 <code>PRODUCTION</code> 決定何時製作。未啟用隨隊製作就保留請求</td>
+</tr>
+</tbody></table>
+<h3 id="哪些掃描可以複用">哪些掃描可以複用</h3>
+<p><code>scanned</code> 是當前任務接手遊戲以來仍有效的真實物品 ID 集合，初始為 <code>set()</code>。呼叫
+方只傳遞和清空它。<code>refresh_inventory</code> 與 <code>run_once</code> 在成功提交掃描後把實際覆蓋
+的 ID 加進去，數量始終取自 <code>terminal.read()</code>。省略集合時按新接手處理。</p>
+<ul>
+<li><code>refresh_inventory(task, terminal)</code> 主動收取並掃描常規背包和微粒。
+<code>items={350000, 50045}</code> 則只要求木板和雲霞湧的實際讀數。指定範圍是本次要讀的
+內容，不能因為集合裡已有 ID 就跳過主動重新整理。</li>
+<li><code>run_once</code> 只補掃本次缺少的讀數。例如剛掃過常規背包，首次鍛造仍要補掃相應裝
+備。<strong>批次到期時強制收取並重掃相關產物</strong>，即使它們已在 <code>scanned</code> 裡。只要產
+物可能被提前收取，也要在下次使用或交付前重讀。</li>
+<li>其他任務接手、賬號切換、交單、外部消耗或重啟後丟棄失效的範圍。不能判斷範圍就
+清空集合。保留賬本內的舊數量和耗料，下一次仍需要用它們算新增產量。</li>
+<li>掃描失敗不能用空表代替結果。區域性成功只更新可靠的 ID。完整盤點沒有完成時，不
+下補貨單，不增加任務的 <code>completed_runs</code>，保留暫停、停止和異常傳播。</li>
+</ul>
+<h2 id="4-手動製作怎樣持續執行">4. 手動製作怎樣持續執行</h2>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/onetime/home_inventory_task.py">HomeProductionTask.run()</a>
+只接受終端頁面顯式傳來的例項，保留 <code>owns_game</code> 和與超級佇列互斥的約束。手動製作、
+獨立的庫存更新和家園每日共用 <a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/home_production.py">run_production</a>。
+該函式呼叫 <code>ProductionJob.advance</code> 推進一次製作，等待時按秒檢查停止、請求撤銷、批次到期和定時出售。
+可以通過 <code>request_id</code> 指定只等某個請求。</p>
+<p><a href="../super_queue/#%E4%B8%80%E9%94%AE%E6%97%A5%E5%B8%B8%E7%9A%84%E5%8D%95%E8%BD%AE%E9%98%9F%E5%88%97">一鍵日常的單輪佇列</a>和隨隊製作也呼叫 <code>advance</code>，
+由各自的排程器處理返回的等待時間。家園每日或更新背包庫存的 <code>prepare</code> 只執行一次，
+回訪直接複用終端，避免重複買種子、調整小屋或下單。</p>
+<p>使用者點“製作”後，任務核實賬號，再呼叫 <code>run_production(self, terminal, set())</code>。
+庫存任務已做完整盤點時，把最後一個引數換成本輪的 <code>scanned</code>。單個請求示例沿用當
+前頁面在任務執行期間停用取消按鈕的做法。停止和撤銷必須中斷對應的等待，不能把用
+戶撤銷當作完成。</p>
+<p><code>task.loop</code> 在這裡管理整個任務的生命週期，實際收取、翻頁、點選及其檢查各自有總
+超時。<code>task.sleep</code> 只用於已離開生產面板後的定時等待，不能用於判斷開工成功。</p>
+<table>
+<thead>
+<tr>
+<th><code>run_once</code> 返回</th>
+<th>詳情和後續動作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>(&quot;waiting&quot;, eta_at)</code></td>
+<td>當前能開工的批次已全部排完，已退出建築。詳情是最早回訪的 Unix 時間戳，單位為秒。到時呼叫同一個函式收取、結算並繼續排產</td>
+</tr>
+<tr>
+<td><code>(&quot;blocked&quot;, (reason, message))</code></td>
+<td><code>reason</code> 是供任務判斷的原因碼，例如 <code>&quot;materials&quot;</code>。<code>message</code> 是可直接展示的本地化說明。原請求保留，手動任務報告未完成</td>
+</tr>
+<tr>
+<td><code>(&quot;done&quot;, None)</code></td>
+<td>本次範圍內的製作、收取和消耗均已完成。虛擬物品需等全部材料消耗成功才算完成。<code>include_equipment=False</code> 時裝備可以仍有剩餘</td>
+</tr>
+</tbody></table>
+<p><strong>這三種返回值回答的是本輪訪問結束後任務接下來做什麼。一次面板開工仍只有確認成
+功和未開工兩種結果。</strong> 實際次數為正數時排程器寫一次賬本並繼續排下一批。返回 0
+時不寫入開工記錄，立即離開建築並返回 <code>blocked</code>。點選後超時也按 0 處理，記錄運
+行錯誤並結束這次操作，呼叫方不得當成缺料迴圈補點。取消、讀屏失敗、檔案寫入失敗
+沿任務異常路徑退出，不能返回成功。</p>
+<p>舉例，單次呼叫 <code>run_once</code> 連續開工兩批後，庫存已不足以繼續，隨即退出建築並返回
+<code>(&quot;waiting&quot;, 1800000060)</code>。到點再呼叫一次 <code>run_once</code> 即可。它自己收取、掃包、
+結算、重算並排完下一輪，呼叫方不用先刪批次、單獨掃描或再下一筆單。</p>
+<h2 id="5-家園訂單怎樣提交虛擬配方和提供消耗函式">5. 家園訂單怎樣提交虛擬配方和提供消耗函式</h2>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/onetime/home_daily_task.py">HomeDailyTask</a> 負責讀卡片
+和下單。<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/orders/board.py#L166-L206">OrderBoard</a> 負責在最終操作
+時核對並提交卡片。兩個步驟可以由不同任務在不同時間執行。它們只通過普通製作請求
+和隨請求儲存的配方關聯。</p>
+<h3 id="5-1-把選中的卡片組成-virtualrecipe-直接下單">5.1 把選中的卡片組成 <code>VirtualRecipe</code> 直接下單</h3>
+<pre><code class="language-python">from src.home.planner import select_orders
+
+
+def request_home_orders(terminal, snapshot, cards, *, kiln=False):
+    owner = &quot;home.orders&quot;
+    other = [r for r in snapshot[&quot;requests&quot;] if r.get(&quot;owner&quot;) != owner]
+    recipe = select_orders({**snapshot, &quot;requests&quot;: other}, cards, kiln)
+    return terminal.replace_virtual_request(
+        snapshot[&quot;revision&quot;],
+        owner,
+        recipe,
+        kiln=kiln,
+    )
+</code></pre>
+<p><code>cards</code> 是 <a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/data/home_tabs.py#L37-L40">Order(item, quantity)</a> 的列
+表。例如 <code>[Order(350000, 4), Order(350000, 3), Order(1200001, 1)]</code>。<code>kiln</code> 沿
+用“使用元素石爐轉換”。<code>replace_virtual_request</code> 一次儲存
+<a href="../home_terminal_rewrite/#%E8%99%9A%E6%8B%9F%E9%85%8D%E6%96%B9%E5%92%8C%E6%99%AE%E9%80%9A%E9%85%8D%E6%96%B9%E7%94%A8%E5%90%8C%E4%B8%80%E4%B8%AA%E4%B8%8B%E5%8D%95%E6%8E%A5%E5%8F%A3">配方和請求</a>，返
+回請求 ID。新請求的 <code>quantity</code> 和 <code>remaining</code> 都從 1 開始。</p>
+<ul>
+<li>每次選單排除本賬號的舊 <code>home.orders</code> 請求，保留其他請求和在制批次的用料與產量。
+按盤點版本核對賬本後，一次撤銷舊單並登記新配方。沒有可接訂單時只撤銷舊單。
+看板識別失敗、選單超時或賬本版本變化時，保留原請求。</li>
+<li><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/orders/board.py"><code>OrderBoard.scan()</code></a> 在選單時只讀中高階卡片。
+已備齊卡片也要核對圖示和數量。卡片顯示 <code>2/7</code> 就傳
+入 7，顯示 <code>7/7</code> 也傳入 7。指定星級按實際背包 ID 區分。相同的卡片保留兩行。</li>
+<li><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/data/home_orders.py#L24-L35">部分普通卡片</a>當前只識別能否點選，可
+能含多種材料。無法完整識別時保留原有獨立的“提交普通訂單”操作，不能憑按鈕狀態
+編造配方。與本批配方分開執行，發生消耗後重新盤點。同一張卡片只走一條路徑。</li>
+</ul>
+<h3 id="5-2-看板消耗函式">5.2 看板消耗函式</h3>
+<p>消耗函式放在 <code>src/home/orders/board.py</code>，複用
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/orders/board.py#L166-L206"><code>scan(planned=..., on_delivery=...)</code></a>
+和現有的逐卡確認邏輯。它只處理這次傳入的原料行。</p>
+<pre><code class="language-python">from src.data.home_tabs import Order
+
+
+def consume_home_orders(task, inputs, confirm):
+    cards = {slot: Order(item, count) for slot, (item, count) in inputs.items()}
+
+    def delivered(card):
+        slot = next(key for key, value in cards.items() if value == card)
+        confirm([slot])
+        del cards[slot]
+
+    OrderBoard(task).scan(planned=list(cards.values()), on_delivery=delivered)
+</code></pre>
+<p><code>inputs</code> 是行號到已選物品和數量的只讀對映。這裡使用的 <code>OrderBoard</code> 就是同一文
+件已有的看板操作類。假如已交第 0 行，重啟後收到
+<code>{1: (350000, 3), 2: (1200001, 1)}</code>。即使兩張卡的內容相同，第一次確認從本次局
+部字典刪除一個行號，下一次就會匹配剩下的行號。卡片可以按遊戲顯示順序交付。</p>
+<p>只有
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/orders/board.py#L48-L121">原卡片、數量和提交前狀態一致，且看板總數恰好減少一</a>
+時才呼叫 <code>delivered</code>。點選不計耗料。每次 <code>confirm([slot])</code> 都同步儲存這一行，
+最後一行同時完成產出。函式無需拿到終端、請求 ID、庫存副本或計劃物件。它也不能
+自行刪除請求。</p>
+<h3 id="5-3-重啟後按-consumer-找到消耗函式">5.3 重啟後按 <code>consumer</code> 找到消耗函式</h3>
+<p>在 <code>src/home/scheduler.py</code> 載入時將專案內的模組級函式登記到
+<a href="../home_terminal_rewrite/#%E6%9C%80%E5%90%8E%E4%B8%80%E6%AD%A5%E7%9A%84-callable-%E6%8E%A5%E5%8F%A3"><code>CONSUMERS</code></a>。所有會下單或
+執行的入口共用這次初始化，不依賴哪一個任務先執行。</p>
+<pre><code class="language-python">from src.home.terminal import CONSUMERS
+from src.home.orders.board import consume_home_orders
+
+CONSUMERS[&quot;home.submit_orders&quot;] = consume_home_orders
+</code></pre>
+<p>賬本在 <code>recipe[&quot;consumer&quot;]</code> 中儲存 <code>&quot;home.submit_orders&quot;</code>。重啟後，排程器用
+<code>CONSUMERS[recipe[&quot;consumer&quot;]]</code> 取得 <code>consume_home_orders</code>。當前任務、畫面坐
+標、閉包和 <code>confirm</code> 都不儲存。表中名稱必須唯一，不允許另一函式覆蓋同一個名
+稱。</p>
+<h3 id="5-4-誰啟動執行">5.4 誰啟動執行</h3>
+<table>
+<thead>
+<tr>
+<th>場景</th>
+<th>處理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>獨立執行家園每日</td>
+<td>完成四步下單後統一執行終端待辦，包括看板提交與完工出售</td>
+</tr>
+<tr>
+<td>一鍵日常</td>
+<td>下單後立即排產，等待時做後續任務，在子任務邊界回訪</td>
+</tr>
+<tr>
+<td>超級佇列開啟隨隊製作</td>
+<td>家園每日下單後返回，<code>_produce()</code> 呼叫 <code>run_once</code> 並在到點時喚醒收菜出售</td>
+</tr>
+<tr>
+<td>關閉隨隊製作</td>
+<td>保留請求，等下一次製作時執行</td>
+</tr>
+<tr>
+<td>開啟頁面、預覽、僅重新整理庫存</td>
+<td>從不呼叫 <code>consume</code>。即使已全部備齊，也要等執行任務接手</td>
+</tr>
+</tbody></table>
+<p><strong>“製作”會執行完整配方，包含實際交單。</strong> 頁面在確認下單和展示請求時標明將消耗
+哪些物品。是否自動開始由任務配置決定。已啟動的排程器無須再判斷是哪一種任務建立
+了請求。</p>
+<h3 id="5-5-部分交付-中斷與取消">5.5 部分交付、中斷與取消</h3>
+<p>一次消耗函式呼叫中，確認幾行就記幾行。材料尚未齊全時函式不會被呼叫。啟動以後若
+只成功交了一部分，剩餘行保留，停止本次執行並報告原因。下次只為剩餘行備料。已確
+認扣料會參與下次庫存差值補償。</p>
+<p>若交單時輸入中斷，沿用
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/orders/board.py">交付操作的安全退出邏輯</a>。
+只要可能已經提交，就停止重發並保留已確認行。先用新畫面核對實際剩餘卡片，避免按
+舊請求重複交付。遊戲已生效但本地寫入前崩潰仍存在漏記風險，單靠庫存差值不能判斷
+是哪一張卡。已經由新庫存快照覆蓋的消耗不能再次登記。</p>
+<p>放棄剩餘交付直接呼叫 <code>terminal.cancel_request(request_id)</code>。已交的材料不退回，
+已確認開工的批次和其他請求照常結算。</p>
+<h2 id="6-超級佇列的兩個入口">6. 超級佇列的兩個入口</h2>
+<h3 id="6-1-選擇終端與檢查待辦">6.1 選擇終端與檢查待辦</h3>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/onetime/super_queue_task.py#L244-L274">SuperQueueTask._load()</a>
+建立 <code>HomeTerminal(account_key(plan.account))</code>，儲存為本次佇列的
+<code>self.home_terminal</code>。已有同名只讀屬性改為返回本次例項。佇列結束釋放引用。載入
+方案不切遊戲、不遷移其他賬號的賬本、不寫入庫存。</p>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/onetime/super_queue_task.py#L180-L219">_check_home()</a> 只讀一
+次賬本快照，給 <a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/super_queue/scheduler.py#L100-L154">queue.select()</a>
+提供兩個判斷。</p>
+<ul>
+<li><code>production</code> 在啟用隨隊製作且有請求、批次或完工出售待辦時為真。
+定時出售到點也會喚醒家園，關閉隨隊製作時只收菜和嘗試出售。備齊的虛擬物品請求仍需
+執行一次消耗函式。即使請求已取消，遺留批次仍需收取。關閉隨隊製作時，重新整理庫存
+的成員仍可結算普通批次。</li>
+<li><code>blocked</code> 包含已有相同來源請求的終端下單成員，以及可能在錯誤賬號或錯誤庫存
+上操作的成員。讓位後可以執行不干擾本次產量統計的成員。切號和可能消耗正在統計
+的同一物品時需先處理衝突。</li>
+</ul>
+<h3 id="6-2-終端下單-成員">6.2 “終端下單”成員</h3>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/onetime/super_queue_task.py#L382-L396">_execute() 的 order 分支</a>
+只調用一次 <code>add_request</code>。不呼叫 <code>_prepare_member()</code>，不進入建築，不等待入包。</p>
+<pre><code class="language-python">def enqueue_member(terminal, plan, member):
+    owner = f&quot;queue/{plan.id}/{member.id}&quot;
+    return terminal.add_request(
+        int(member.target),
+        member.options.get(&quot;quantity&quot;, 1),
+        owner=owner,
+        kiln=member.options.get(&quot;kiln&quot;, False),
+    )
+</code></pre>
+<p>登記後返回 <code>Done()</code>，表示這次下單任務已經結束。請求存在期間不再觸發相同成員，
+下一次下單仍須符合原方案的定時或冷卻。試跑沿用當前語義，關閉隨隊製作和定時觸
+發，不讀寫正式計時記錄。實際執行非定時下單成員仍會寫入製作請求。</p>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/gui/super_queue_tab.py#L320-L335">成員編輯器</a>和
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/super_queue/model.py#L130-L148">方案校驗</a>同步去掉“核對產物”開關及
+<code>verify_output</code> 分支。保留數量、石爐選項、裝備數量上限及不限星級料理鍵的校驗。</p>
+<h3 id="6-3-隨隊製作-成員">6.3 “隨隊製作”成員</h3>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/onetime/super_queue_task.py">_produce()</a> 核實賬本賬號後呼叫
+<code>_prepare_member()</code> 歸位，通過 <code>ProductionJob.advance</code> 處理本賬號全部待辦。
+材料檢查、呼叫消耗函式和確認產出均由排程器完成。</p>
+<table>
+<thead>
+<tr>
+<th>發生了什麼</th>
+<th>佇列如何處理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>請求或批次有推進</td>
+<td>對比本次 <code>run_once()</code> 前後的 <code>requests</code> 與 <code>batches</code>，有變化時呼叫 <code>ctx.progress()</code> 一次</td>
+</tr>
+<tr>
+<td><code>waiting</code> 且有讓位中的日常或剩餘時間大於 <code>plan.threshold</code></td>
+<td>返回 <code>Defer(eta_at, {})</code>。佇列可執行別的成員，回訪時從賬本重新讀</td>
+</tr>
+<tr>
+<td>其他短等待</td>
+<td>用 <code>self.loop(..., yield_frame=False)</code> 分段等待，期間檢查取消和跳過（跳過時短暫 <code>Defer</code>）。到點再排程</td>
+</tr>
+<tr>
+<td><code>blocked</code> 且確實缺料</td>
+<td>在佇列歷史裡設定 <code>blocked_until = time.time() + 60</code>，返回 <code>Done(&quot;materials&quot;)</code>。下次重新查包，保留原請求</td>
+</tr>
+<tr>
+<td>其他阻塞或異常</td>
+<td>將具體原因交給成員的失敗處理。定向圖譜被佔用時停止鍛造。禁止借佇列重試重放上一次開工點選</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td>返回 <code>Done()</code>。佇列無需再查卡片或執行交付</td>
+</tr>
+</tbody></table>
+<p><code>reason</code> 應有可判斷的原因碼，例如 <code>&quot;materials&quot;</code>，顯示時走任務翻譯，不用本地化
+文本決定是否退避。已經完成一批、實際新增產量或確認交單才報告進展，重讀相同快照
+不能重置無進展計時。<code>Defer</code> 和 <code>Done</code> 是
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/super_queue/scheduler.py#L15-L30">當前佇列已有的返回值</a>，檢查點無需
+複製賬本或儲存下一次點選。</p>
+<p>預設<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/super_queue/model.py#L151-L163">等待閾值為 120 秒</a>。距離入包 18
+秒時可以原地等，距離 300 秒時直接掛起到預計時間。使用者中途停止後不會自動啟動，
+下一次顯式啟動重新排程。佇列恢復邏輯見
+<a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/queue_recovery.py#L53-L61">queue_recovery.py</a>，移除讀取舊開工
+狀態的分支，保留看板交付和輸入環境的獨立檢查。</p>
+<h2 id="7-賬號和日常任務">7. 賬號和日常任務</h2>
+<table>
+<thead>
+<tr>
+<th>當前程式碼</th>
+<th>改寫方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/account_session.py#L7-L31">account_session.py</a></td>
+<td>用 <a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/account/store.py#L497-L506">account_key()</a> 統一解析賬號名和 ID。<code>check_terminal_account(task, terminal)</code> 校驗任務本次賬號和 <code>terminal.account</code>。刪除對賬本歸屬、舊規則表的修改</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/gui/super_queue_tab.py#L639-L670">SuperQueueTab._rebind()</a></td>
+<td>改成選擇方案賬號。儲存方案不改終端檔案，也不把 A 賬號的未完成請求遷到 B</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/daily/account_mixin.py#L90-L107">每日切號</a></td>
+<td>先結束當前頁面操作，清空本次掃描範圍。登入成功並進入 <code>use_account</code> 後才取對應終端。回到原賬號時從原賬本繼續</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/onetime/daily_task.py">DailyTask</a></td>
+<td>家園每日在前，更新背包庫存排在最後。兩個步驟在同一輪共用補貨的 <code>issued</code>，由 <a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/daily/daily_queue.py">DailyQueue</a> 管理回訪</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/queue_members.py">MemberSession.bind_task()</a></td>
+<td>外層佇列啟動時注入 <code>queue_context</code> 和本次配置。庫存更新關閉自動製作，家園每日下單後直接交給外層佇列，不寫回使用者預設配置</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/onetime/home_daily_task.py">HomeDailyTask</a></td>
+<td>先收菜，訂單和清單共用盤點結果。按清單順序逐次核對可用材料</td>
+</tr>
+</tbody></table>
+<p>空賬號鍵 <code>&quot;&quot;</code> 只用於專案現有的“當前賬號”模式。它不能代替任意已指定的賬號。選擇
+方案或在頁面檢視賬號不會自動登入遊戲。已指定賬號而當前會話無法確認歸屬時，停止
+操作遊戲，不能用別的賬號掃描結果填賬。佇列方案固定在 A 賬號，某個日常子任務臨
+時登入 B 時，不能把 B 的背包交給 A 的 <code>ctx.host.home_terminal</code>。先結束或隔離該
+次操作，再按實際賬號繼續。</p>
+<h2 id="8-一次跨入口的呼叫示例">8. 一次跨入口的呼叫示例</h2>
+<p>同一賬號已有 2 塊軟木板。使用者手動下單做 3 塊，看板另有兩張卡要交 4 塊和 3 塊。
+佇列負責製作和交付，原料足夠。為方便對照，此處只看板材，混合木雕的例子見
+<a href="../home_terminal_ledger_design/#%E4%BB%A5-1-%E4%B8%AA%E8%99%9A%E6%8B%9F%E7%89%A9%E5%93%81%E4%B8%BA%E7%9B%AE%E6%A0%87%E5%B1%95%E5%BC%80%E6%99%AE%E9%80%9A%E9%85%8D%E6%96%B9">多層配方展開</a>。</p>
+<table>
+<thead>
+<tr>
+<th>順序</th>
+<th>呼叫</th>
+<th align="right">可用庫存</th>
+<th>賬本變化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>頁面 <code>add_request(350000, 3)</code></td>
+<td align="right">2</td>
+<td>手動請求欠 3。已有的 2 塊不計入新產量</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>replace_virtual_request(1, &quot;home.orders&quot;, recipe)</code></td>
+<td align="right">2</td>
+<td><code>VirtualRecipe</code> 的兩行原料分別為 4 塊和 3 塊板。隨請求儲存配方，將 1 次虛擬製作納入計劃</td>
+</tr>
+<tr>
+<td>3</td>
+<td>隨隊製作 <code>run_once</code></td>
+<td align="right">2</td>
+<td><code>max(0, 3, 7 − 2) = 5</code>。確認開工 5 塊。兩張卡的需求保持原樣</td>
+</tr>
+<tr>
+<td>4</td>
+<td>提前收取並掃描，實得 3 塊</td>
+<td align="right">5</td>
+<td>手動請求已完成。在制餘 2 塊，<code>7 − 5 − 2 = 0</code>，暫不加做，實際庫存尚不足交付</td>
+</tr>
+<tr>
+<td>5</td>
+<td>到期只再收到 1 塊</td>
+<td align="right">6</td>
+<td>移除到期批次。虛擬訂單仍需要 7 塊，<code>7 − 6 = 1</code>，排程器直接補做 1 塊</td>
+</tr>
+<tr>
+<td>6</td>
+<td>最後 1 塊入包</td>
+<td align="right">7</td>
+<td>材料備齊，排程器選中仍需執行 1 次的配方，呼叫 <code>consume_home_orders</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>確認交付 4 塊，<code>confirm([0])</code></td>
+<td align="right">3</td>
+<td>第 0 行已消費，<code>last_count=7, consumed=4</code>。還欠 1 個虛擬物品，餘下 3 塊已夠用</td>
+</tr>
+<tr>
+<td>8</td>
+<td>確認交付 3 塊，<code>confirm([1])</code></td>
+<td align="right">0</td>
+<td>確認產出 1 個虛擬物品，<code>remaining</code> 歸零並移除請求。之後掃描庫存為 0，木板新增產量為 0</td>
+</tr>
+</tbody></table>
+<p>第 3 步後重啟，讀取一個普通請求、一條虛擬訂單和一個真實製作批次。第 7 步後重
+啟，原配方仍有兩行，<code>consumed_slots=[0]</code>。只將第 1 行交給消耗函式。第 3 步若未
+確認開工，普通請求仍欠 3，虛擬訂單仍需 7，沒有新增批次或耗料。</p>
+<h2 id="9-遷移時逐項檢查">9. 遷移時逐項檢查</h2>
+<p>以當前倉庫的生產程式碼為範圍，<code>src/home/</code> 外有 6 個檔案直接匯入舊終端，另有佇列
+恢復程式碼間接讀取。下面 8 處外部 <code>edit()</code> 呼叫全部移走，不向新終端開放任意寫入
+介面。</p>
+<table>
+<thead>
+<tr>
+<th>當前直接修改</th>
+<th align="right">次數</th>
+<th>新位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/gui/super_queue_tab.py#L661-L669">超級佇列頁面重綁</a></td>
+<td align="right">1</td>
+<td>方案選賬號</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/onetime/home_daily_task.py">家園每日更新在辦訂單</a></td>
+<td align="right">1</td>
+<td>依據當前看板替換舊請求，沒有可接訂單時撤銷舊請求</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/home/orders/board.py">交單前關閉重發、逐卡確認、失敗恢復</a></td>
+<td align="right">3</td>
+<td>消耗函式按遊戲結果呼叫 <code>confirm</code>，由排程器統一登記耗料並結清請求</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/onetime/super_queue_task.py#L262-L273">佇列啟動時標記庫存過期</a></td>
+<td align="right">2</td>
+<td>新任務從空的 <code>scanned</code> 開始</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/tasks/onetime/super_queue_task.py#L435-L445">佇列缺料後標記庫存過期</a></td>
+<td align="right">1</td>
+<td>佇列負責延後，恢復時重掃受影響物品</td>
+</tr>
+</tbody></table>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/src/gui/home_terminal_tab.py#L67-L81">終端頁面的舊型別匯入</a>也一起刪除。
+頁面只用快照字典、配方資料和計算結果。數量範圍校驗由頁面和佇列編輯器共用，補貨
+規則按普通配置字典讀寫。切換時一併更新介面、任務入口、佇列配置校驗和測試。保留
+原有任務註冊、啟動互斥和使用者配置鍵。廢棄舊賬本，不讀入舊請求、批次或規則。</p>
+<p>以下場景可以直接作為呼叫方驗收條件。</p>
+<ul>
+<li>同一賬號手動下兩次同物品請求，取消其中一條，另一條和已開工的批次都保留。</li>
+<li>同一個佇列成員中斷重試只產生一條請求，另一個成員或賬號可獨立下單。</li>
+<li>從終端點重新整理只掃常規背包並檢查規則。再點製作時，缺少的裝備基準必須在鍛造前讀
+到。</li>
+<li>預覽、下單、取消、切換方案都沒有遊戲輸入。只有實際執行任務才觸發收取、掃描、
+開工或交單。</li>
+<li>連續吞輸入、輸入延遲、目標已達、來源消失和超時均不重複下單或記賬。確認成功一
+次儲存，未開工不建立批次。</li>
+<li>構造 <code>VirtualRecipe</code> 和預覽都不寫賬本。傳入未註冊的 <code>consumer</code> 或數量不為 1
+時拒絕下單。部分交付後用相同 <code>owner</code> 和完整原配方再次下單，返回原請求 ID，修
+訂號和 <code>consumed_slots</code> 不變。</li>
+<li>為不涉及看板的配方提供一個一次性消耗函式。檢查原料不足時呼叫 0 次，原料齊全
+時呼叫 1 次，只確認一次產出，重啟後不再執行。</li>
+<li>兩張同物品卡和一張木雕卡只建立一個請求。交單一張後立即重啟，剩餘需求、實際庫
+存和下一批數量一致。取消該請求後不能再為其投料。</li>
+<li>手動停止、佇列讓位、重新啟動、跨賬號登入後用實際庫存繼續。只收取、未掃描時不
+確認產量。交付中斷也不能自動重複提交同一張卡。</li>
+</ul>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/longer-sausage/ok-ap/blob/1c5efdeaf199f2cb4885b7d0f6ad5aa86cec6259/docs/dev/home_terminal_callers.md"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月26日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#舊方法對應的新呼叫" style="margin-left:0px">舊方法對應的新呼叫</a><a href="#1-下單與重複觸發" style="margin-left:0px">1. 下單與重複觸發</a><a href="#請求從哪裡來" style="margin-left:10px">請求從哪裡來</a><a href="#2-家園終端頁面" style="margin-left:0px">2. 家園終端頁面</a><a href="#直接從賬本讀取製作計劃" style="margin-left:10px">直接從賬本讀取製作計劃</a><a href="#讀取和顯示" style="margin-left:10px">讀取和顯示</a><a href="#預覽-最大數量和確定下單" style="margin-left:10px">預覽、最大數量和確定下單</a><a href="#取消-重新整理-製作和停止" style="margin-left:10px">取消、重新整理、製作和停止</a><a href="#3-更新背包和自動補貨" style="margin-left:0px">3. 更新背包和自動補貨</a><a href="#哪些掃描可以複用" style="margin-left:10px">哪些掃描可以複用</a><a href="#4-手動製作怎樣持續執行" style="margin-left:0px">4. 手動製作怎樣持續執行</a><a href="#5-家園訂單怎樣提交虛擬配方和提供消耗函式" style="margin-left:0px">5. 家園訂單怎樣提交虛擬配方和提供消耗函式</a><a href="#5-1-把選中的卡片組成-virtualrecipe-直接下單" style="margin-left:10px">5.1 把選中的卡片組成 VirtualRecipe 直接下單</a><a href="#5-2-看板消耗函式" style="margin-left:10px">5.2 看板消耗函式</a><a href="#5-3-重啟後按-consumer-找到消耗函式" style="margin-left:10px">5.3 重啟後按 consumer 找到消耗函式</a><a href="#5-4-誰啟動執行" style="margin-left:10px">5.4 誰啟動執行</a><a href="#5-5-部分交付-中斷與取消" style="margin-left:10px">5.5 部分交付、中斷與取消</a><a href="#6-超級佇列的兩個入口" style="margin-left:0px">6. 超級佇列的兩個入口</a><a href="#6-1-選擇終端與檢查待辦" style="margin-left:10px">6.1 選擇終端與檢查待辦</a><a href="#6-2-終端下單-成員" style="margin-left:10px">6.2 “終端下單”成員</a><a href="#6-3-隨隊製作-成員" style="margin-left:10px">6.3 “隨隊製作”成員</a><a href="#7-賬號和日常任務" style="margin-left:0px">7. 賬號和日常任務</a><a href="#8-一次跨入口的呼叫示例" style="margin-left:0px">8. 一次跨入口的呼叫示例</a><a href="#9-遷移時逐項檢查" style="margin-left:0px">9. 遷移時逐項檢查</a></nav></aside></main>
+  <footer class="site-footer"><div class="container footer-row"><span>以 AGPL-3.0 授權開源。文件由專案原始碼自動產生。</span><div class="footer-links"><a class="github-link" href="https://github.com/longer-sausage/ok-ap"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a><a href="../../../../../zh-TW/">全部專案</a></div></div></footer>
+  <script src="../../../../../assets/site.js?v=0be4bd0116" defer></script></body></html>
