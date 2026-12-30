@@ -78,6 +78,8 @@ const copy = {
     gf2Lead: '基于图像识别的《少女前线2：追放》PC 版自动化工具，一键完成日常、周常与清图，支持后台运行，不读取游戏内存、不修改游戏文件。',
     dnaEyebrow: '二重螺旋 · 后台自动化 · Windows', dnaTitle: '二重螺旋副本挂机，\n交给 ok-duet-night-abyss。',
     dnaLead: '基于图像识别的《二重螺旋》自动化工具，支持后台副本挂机，不读取游戏内存、不修改游戏文件。',
+    hbrEyebrow: '炽焰天穹 · 国服 PC 端 · Windows', hbrTitle: '炽焰天穹日常，\n交给 ok-hbr。',
+    hbrLead: '勾选要完成的任务，一键领取奖励、免费抽卡、消耗体力。想接着玩，取消勾选「关闭游戏」即可。',
     bd2Eyebrow: '棕色尘埃2 · PC 自动化 · Windows', bd2Title: '棕尘2日常，\n交给 ok-bd2。',
     bd2Lead: '基于图像识别的《棕色尘埃2》PC 版自动化工具，一键完成狩猎、跑商、跑图与每日奖励，不读取游戏内存、不修改游戏文件。',
     spEyebrow: '白银之城 · Windows 助手', spTitle: '白银之城\n日常助手', spLead: '用 ok-sp 查看日常任务、设置体力预算，或在咖啡工坊安排订单。仅支持简体中文游戏界面。游戏禁止自动操作，使用可能导致封号。',
@@ -171,6 +173,9 @@ const features = {
     en: [['◫','Background mode','Keep running while the game is minimized or covered.'],['◎','Smart recognition','Detect characters without hand-authored skill rotations.'],['4K','High resolution','From 720p through 4K, with partial ultrawide support.'],['♪','Automatic mute','Silence the game while automation runs in the background.']],
     'zh-TW': [['◫','背景模式','遊戲最小化或被遮擋時仍可執行。'],['◎','智慧辨識','自動辨識角色，不必手動設定技能序列。'],['4K','高解析度','支援 720p 至 4K，並相容部分超寬螢幕。'],['♪','自動靜音','背景執行時可自動靜音。']],
     ja: [['◫','バックグラウンド','最小化・遮蔽された状態でも動作。'],['◎','自動認識','キャラクターを認識し、手動設定を削減。'],['4K','高解像度','720p から 4K、一部ウルトラワイドに対応。'],['♪','自動ミュート','バックグラウンド実行中の音声を自動消音。']]
+  },
+  'ok-hbr': {
+    'zh-CN': [['✓','一键日常','按需组合免费抽卡、每周礼包、任务奖励和礼物领取。'],['◎','体力消耗','选择光球、棱镜战或废域，设置消耗来源和次数。'],['◷','活动提醒','查看炽天使遭遇战演习、恒星扫荡战和高分挑战的剩余时间。'],['◫','计划任务','设定每天运行日常的时间，电脑需保持唤醒并登录 Windows。']]
   },
   'ok-nte': {
     'zh-CN': [['✓','一键日常','自动完成经验与材料、咖啡舍、影院约会和羁遇赠礼。'],['◫','后台运行','游戏窗口置于后台时继续执行自动化任务。'],['◎','智能战斗','角色中心、特征管理与声音反馈共同驱动战斗。'],['♪','都市闲趣','自动完成钓鱼、鼓组音游与粉爪大劫案等活动。']],
@@ -939,7 +944,7 @@ async function faqFromMarkdown(project, locale) {
 function marketingContent(project, locale) {
   const t = localeCopy(locale.code);
   const isFramework = project.type === 'framework';
-  const key = project.id === 'ok-sp' ? 'sp' :
+  const key = project.id === 'ok-hbr' ? 'hbr' : project.id === 'ok-sp' ? 'sp' :
     project.id === 'ok-kibo' ? 'kibo' : project.id === 'ok-ap' ? 'ap' : project.id === 'ok-onmyoji' ? 'onmyoji' : project.id === 'ok-nte' ? 'nte' : project.id === 'ok-star-resonance' ? 'star' : project.id === 'ok-kes' ? 'kes' : project.id === 'ok-end-field' ? 'end' : project.id === 'ok-gf2' ? 'gf2' : project.id === 'ok-duet-night-abyss' ? 'dna' : project.id === 'ok-bd2' ? 'bd2' : project.id === 'ok-manager' ? 'manager' : isFramework ? 'framework' : 'app';
   const localized = name => t[name] || (locale.autoTranslated ? simplifiedToTraditional(copy['zh-CN'][name]) : copy.en[name]);
   const [titleA, titleB] = localized(`${key}Title`).split('\n');
@@ -1188,6 +1193,7 @@ function landingPage(project, locale, meta, faq = null) {
   const { eyebrow, titleA, titleB, lead } = marketingContent(project, locale);
   const docsUrl = relativeSiteUrl(project, currentUrl, project, `${docRoot(project, locale)}/`);
   const downloads = releaseDownloads(meta);
+  if (project.singleBuild && !downloads.hasChina && !downloads.hasGlobal) downloads.single = true;
   const chinaDefault = locale.code === 'zh-CN' ? (downloads.hasChina || !downloads.hasGlobal) : (downloads.hasChina && !downloads.hasGlobal);
   const primaryUrl = isFramework ? docsUrl : downloads[chinaDefault ? 'china' : 'global'];
   const pypiUrl = `https://pypi.org/project/${encodeURIComponent(project.pypi || 'ok-script')}/`;

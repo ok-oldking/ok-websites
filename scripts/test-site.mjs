@@ -177,6 +177,9 @@ if (!/class="button primary download-main"[^>]*href="[^"]*Global(?:-setup)?(?:-v
 if (wwEnglish.includes('data-download-chooser') || !wwEnglish.includes('class="dropdown-menu download-menu"') || !/data-download-control data-downloading-label="Downloading…"/.test(wwEnglish)) failures.push('Non-Chinese locales should keep the direct GitHub download split button.');
 if (/class="section-kicker">Capabilities|From visual perception to input/.test(wwEnglish)) failures.push('Capabilities heading copy is still visible.');
 if (wwEnglish.includes('data-copy=') || !wwEnglish.includes('class="button community-button"')) failures.push('Non-Chinese project page lists QQ groups or lacks the community button.');
+const hbrChinese = await fs.readFile(path.join(root, 'ok-hbr', 'index.html'), 'utf8');
+const hbrTraditional = await fs.readFile(path.join(root, 'ok-hbr', 'zh-TW', 'index.html'), 'utf8');
+if (!hbrChinese.includes('炽焰天穹') || !hbrChinese.includes('GitHub · 安装包') || !hbrTraditional.includes('熾焰天穹') || hbrTraditional.includes('<small>Global</small>')) failures.push('ok-hbr must show the Chinese PC edition with a single installer.');
 const managerChinese = await fs.readFile(path.join(root, 'ok-manager', 'index.html'), 'utf8');
 const managerEnglish = await fs.readFile(path.join(root, 'ok-manager', 'en', 'index.html'), 'utf8');
 if (!managerChinese.includes('交给 OK脚本管家') || !managerChinese.includes('faq-section') || !managerChinese.includes('href="../community/?project=ok-manager"')) failures.push('ok-manager Chinese landing page is incomplete.');
