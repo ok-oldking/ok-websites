@@ -414,6 +414,7 @@
       "accent": "violet",
       "type": "application",
       "icon": "oitama.jpg",
+      "license": { "openSource": false },
       "singleBuild": true,
       "fallbackMetadata": { "releaseUrl": "https://github.com/HSLix/ok-hbr/releases/latest" },
       "locales": [

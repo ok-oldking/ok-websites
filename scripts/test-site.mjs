@@ -180,6 +180,7 @@ if (wwEnglish.includes('data-copy=') || !wwEnglish.includes('class="button commu
 const hbrChinese = await fs.readFile(path.join(root, 'ok-hbr', 'index.html'), 'utf8');
 const hbrTraditional = await fs.readFile(path.join(root, 'ok-hbr', 'zh-TW', 'index.html'), 'utf8');
 if (!hbrChinese.includes('炽焰天穹') || !hbrChinese.includes('GitHub · 安装包') || !hbrTraditional.includes('熾焰天穹') || hbrTraditional.includes('<small>Global</small>')) failures.push('ok-hbr must show the Chinese PC edition with a single installer.');
+if ([hbrChinese, hbrTraditional].some(html => /agpl-3\.0/i.test(html))) failures.push('ok-hbr must not inherit the framework license.');
 const managerChinese = await fs.readFile(path.join(root, 'ok-manager', 'index.html'), 'utf8');
 const managerEnglish = await fs.readFile(path.join(root, 'ok-manager', 'en', 'index.html'), 'utf8');
 if (!managerChinese.includes('交给 OK脚本管家') || !managerChinese.includes('faq-section') || !managerChinese.includes('href="../community/?project=ok-manager"')) failures.push('ok-manager Chinese landing page is incomplete.');
