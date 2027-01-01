@@ -277,7 +277,9 @@ for (const [prefix, game] of [['', '白银之城'], ['en/', 'Silver Palace'], ['
     failures.push(`Missing OK-SP project details for ${route}`);
   }
   if (!/ok-sp-win32-Standard-setup-[\d.]+-http-update\.exe"/.test(landing)) failures.push(`Incorrect OK-SP installer for ${route}`);
-  if (!docs.includes('ok-sp.exe') || !docs.includes('daily.webp') && !docs.includes('daily.png')) failures.push(`Missing OK-SP setup guide for ${route}`);
+  const hasDailyScreenshot = [...docs.matchAll(/<img\b[^>]*\ssrc="[^"]*\/daily(-en)?\.(?:webp|png)"/g)]
+    .some(([, suffix]) => !suffix || prefix === 'en/');
+  if (!docs.includes('ok-sp.exe') || !hasDailyScreenshot) failures.push(`Missing OK-SP setup guide for ${route}`);
   if (landing.includes('agpl-3.0.html') || docs.includes('AGPL')) failures.push(`Incorrect OK-SP license for ${route}`);
 }
 if (!rootChinese.includes('href="./ok-sp/"') ||
